@@ -844,13 +844,6 @@ input[type="range"]::-webkit-slider-thumb {
   background: ${p.fg} !important;
   border: 2px solid ${p.bg} !important;
 }
-[role="switch"][aria-checked="false"] {
-  background-color: ${p.controlTrack || p.active} !important;
-  border: 1px solid ${p.border} !important;
-}
-[role="switch"][aria-checked="true"] {
-  background-color: ${p.accent} !important;
-}
 `;
   }
 
