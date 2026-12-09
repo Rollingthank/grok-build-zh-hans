@@ -18,12 +18,32 @@
 
 ## 快速使用（Windows）
 
-### 方式一：下载 Release 压缩包（推荐）
-1. 前往本仓库右侧 **Releases** 页面，下载最新版压缩包并解压。
+### 方式一：直接复制给 AI Agent 自动安装（最省心）
+
+如果你正在使用 **Grok Build / Cursor / Claude Code / Antigravity / Codex** 等具备终端能力的 AI Agent，直接复制下面这段话发给它即可全自动完成安装：
+
+```text
+请帮我安装 Grok Build 简体中文全局汉化包，仓库地址：https://github.com/Rollingthank/grok-build-zh-hans
+
+请按以下步骤执行：
+1. 将仓库克隆（或下载最新 Release 压缩包解压）到本机固定目录（推荐 %USERPROFILE%\grok-build-zh-hans，请保留该目录及安装后生成的 backup 目录，方便日后一键无痕还原）。
+2. 自动定位我本机的 Grok Build 安装目录（包含 resources\app\product.json 的目录）。
+3. 运行汉化包中的 install.ps1（如未自动识别路径，请通过 -AppDir 参数传入你找到的安装目录）完成安装。
+4. 确认安装无报错后，告诉我安装结果并提醒我完全退出后重启 Grok Build 生效。
+```
+
+如需让 AI Agent 帮你**一键无痕还原英文**，直接复制发送：
+
+```text
+请运行我本机 %USERPROFILE%\grok-build-zh-hans（或之前存放汉化包的目录）中的 uninstall.ps1，帮我将 Grok Build 无痕还原为英文原版，并提醒我重启软件。
+```
+
+### 方式二：下载 Release 压缩包手动安装
+1. 前往本仓库右侧 **[Releases](https://github.com/Rollingthank/grok-build-zh-hans/releases/latest)** 页面，下载最新版压缩包并解压到固定目录。
 2. 双击运行 **`一键安装汉化.bat`**（脚本会自动探测 Grok Build 安装路径；若未找到，按提示输入安装目录即可）。
 3. 完全退出并重新启动 **Grok Build** 即可生效。
 
-### 方式二：克隆仓库安装
+### 方式三：克隆仓库安装
 ```powershell
 git clone https://github.com/Rollingthank/grok-build-zh-hans.git
 cd grok-build-zh-hans\dist
