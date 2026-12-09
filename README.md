@@ -1,52 +1,81 @@
-# Grok Build 简体中文全局汉化包
+# Grok Build 简体中文完全汉化包 (v3.33.23)
 
-专为 **Grok Build**（当前适配 **v3.33.23**，基于 Cursor / VS Code 1.147.0 架构）打造的双引擎全局简体中文汉化项目，持续维护更新。
+[![Version](https://img.shields.io/badge/version-v3.33.23-2563EB.svg)](https://github.com/Rollingthank/grok-build-zh-hans/releases/latest)
+[![Grok Build](https://img.shields.io/badge/Grok%20Build-3.33.23%20(VS%20Code%201.147)-0F766E.svg)](https://github.com/Rollingthank/grok-build-zh-hans)
+[![Coverage](https://img.shields.io/badge/NLS%20Coverage-100%25%20(14%2C680)-16A34A.svg)](https://github.com/Rollingthank/grok-build-zh-hans)
+[![Platform](https://img.shields.io/badge/platform-Windows-lightgrey.svg)](https://github.com/Rollingthank/grok-build-zh-hans)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-覆盖从顶部多级菜单栏、命令面板、右键菜单到设置（Settings）内全部一级 / 二级 / 三级菜单及子选项，支持一键安装与一键 100% 无痕还原。
+专为 **Grok Build**（当前适配 **v3.33.23**，基于 Cursor / VS Code 1.147.0 架构）打造的双引擎全局简体中文汉化方案，采用 **Skill 引导自部署** 方式：既可复制一段话交给任意 AI Agent 全自动部署、验真与维护，也支持下载压缩包双击一键安装与 100% 无痕还原。
 
-## 核心特性
+> 供 AI Agent 读取的完整部署、验真与排障契约见仓库根目录 [`SKILL.md`](./SKILL.md)。
+
+---
+
+## ✨ 核心特性
 
 1. **原生 NLS 语言包层 (`dist/extension/translations/main.i18n.json`)**
-   - 完整覆盖全部 **14,680 条** `nls.messages.json` 词条（覆盖率 **100.0%**），补齐官方语言包缺失的 2,887 条新增项（涵盖 `vs/glass/*`、菜单栏、Composer、Agents 与 VS Code 1.147 原生设置项）。
+   - 完整覆盖全部 **14,680 条** `nls.messages.json` 词条（覆盖率 **100.0%**），补齐官方语言包缺失的 2,887 条新增项（涵盖 `vs/glass/*`、顶部多级菜单栏、命令面板、Composer、Agents 与 VS Code 1.147 原生设置项）。
    - 0 个占位符错误，严格保留 `{0}`、`{1}`、`&&` 菜单助记符、`$(icon)` 图标与命令链接。
 
 2. **运行时无侵入 UI 汉化层 (`dist/runtime/grok-zh-hans-runtime.js`)**
-   - 专门汉化未走 NLS、硬编码在 React / Glass 组件中的 **3,708 条**界面文案 + **26 条**动态模板正则。
-   - 完整覆盖多级设置页面：常规、VS Code 设置、外观、趣味功能、套餐与用量、智能体、远程控制、浏览器与网络、Tab 补全、模型、语音、源代码管理、规则/技能/子智能体、插件、自定义、代码智能、工具与 MCP、钩子、测试版功能、云端智能体、工作树、开发者等全部菜单与子项。
-   - 严格跳过代码编辑器（`.monaco-editor`）、终端（`.xterm`）、代码块（`pre`/`code`）、文件树文件名和用户输入区域，绝不误改代码或文件路径。
-   - 安装时自动重算并同步 `product.json` 的 SHA-256 校验和，无“安装似乎已损坏”警告。
+   - 专门汉化未走 NLS、直接硬编码在 React / Glass 组件中的 **3,708 条**界面文案 + **26 条**动态模板正则。
+   - 完整覆盖设置（Settings）内全部一级 / 二级 / 三级菜单及子选项：常规、VS Code 设置、外观、趣味功能、套餐与用量、智能体、远程控制、浏览器与网络、Tab 补全、模型、语音、源代码管理、规则/技能/子智能体、插件、自定义、代码智能、工具与 MCP、钩子、测试版功能、云端智能体、工作树、开发者等。
+   - **安全隔离**：严格跳过代码编辑器（`.monaco-editor`）、终端（`.xterm`）、代码块（`pre`/`code`）、文件树文件名和用户输入区域，绝不误改代码、变量名或文件路径。
+   - **无损坏弹窗**：安装时自动重算并同步 `product.json` 的 SHA-256 校验和，无“安装似乎已损坏”警告。
 
-## 快速使用（Windows）
+3. **Skill 引导自部署 + 一键无痕还原**
+   - 仓库内置面向 AI Agent 的标准 [`SKILL.md`](./SKILL.md) 契约，支持自动探测安装目录、权限识别、客观验真与防自断会话保护。
+   - 首次安装自动备份所有原始文件至 `dist/backup/`，随时可一键 100% 无痕还原英文原貌。
 
-### 方式一：直接复制给 AI Agent 自动安装（最省心）
+---
 
-如果你正在使用 **Grok Build / Cursor / Claude Code / Antigravity / Codex** 等具备终端能力的 AI Agent，直接复制下面这段话发给它即可全自动完成安装：
+## 🚀 安装、升级与日常维护
 
-```text
-请帮我安装 Grok Build 简体中文全局汉化包，仓库地址：https://github.com/Rollingthank/grok-build-zh-hans
+### 一、新用户首次安装（推荐：复制发给 AI Agent 自动部署）
 
-请按以下步骤执行：
-1. 将仓库克隆（或下载最新 Release 压缩包解压）到本机固定目录（推荐 %USERPROFILE%\grok-build-zh-hans，请保留该目录及安装后生成的 backup 目录，方便日后一键无痕还原）。
-2. 自动定位我本机的 Grok Build 安装目录（包含 resources\app\product.json 的目录）。
-3. 运行汉化包中的 install.ps1（如未自动识别路径，请通过 -AppDir 参数传入你找到的安装目录）完成安装。
-4. 确认安装无报错后，告诉我安装结果并提醒我完全退出后重启 Grok Build 生效。
-```
-
-如需让 AI Agent 帮你**一键无痕还原英文**，直接复制发送：
+直接复制下面这段引导词，发送给你正在使用的任意 AI Agent（**Grok Build / Cursor / Claude Code / Antigravity / Codex** 等）：
 
 ```text
-请运行我本机 %USERPROFILE%\grok-build-zh-hans（或之前存放汉化包的目录）中的 uninstall.ps1，帮我将 Grok Build 无痕还原为英文原版，并提醒我重启软件。
+请帮我克隆 https://github.com/Rollingthank/grok-build-zh-hans.git 到 %USERPROFILE%\grok-build-zh-hans（如果本机没有 git，请从该仓库最新 Release 下载压缩包并解压到 %USERPROFILE%\grok-build-zh-hans\dist，保留该目录以便保存 backup 备份）。
+
+请先完整阅读仓库根目录的 SKILL.md，然后按其中的契约执行：
+1. 自动定位我本机的 Grok Build 安装目录（包含 resources\app\product.json）。
+2. 运行 dist\install.ps1 完成双引擎汉化安装（若目标目录受系统权限保护导致写入被拒，请提示我以管理员权限执行）。
+3. 按 SKILL.md 第三节逐项完成安装后验真（检查 argv.json、grok-zh-hans-runtime.js、workbench.html 注入及 product.json SHA-256 校验和一致性）。
+4. 重要：如果你当前正运行在 Grok Build 内部对话中，请勿强杀进程重启客户端以免中断对话，验收通过后提醒我手动完全退出并重启 Grok Build 即可。
 ```
 
-### 方式二：下载 Release 压缩包手动安装
-1. 前往本仓库右侧 **[Releases](https://github.com/Rollingthank/grok-build-zh-hans/releases/latest)** 页面，下载最新版压缩包并解压到固定目录。
-2. 双击运行 **`一键安装汉化.bat`**（脚本会自动探测 Grok Build 安装路径；若未找到，按提示输入安装目录即可）。
+### 二、客户端自动升级 / 汉化包版本更新（一键重装）
+
+当 Grok Build 客户端自动升级覆盖了 `workbench.html` 导致恢复英文，或本仓库发布了新版汉化词条时，直接复制发送给 AI Agent：
+
+```text
+请进入我本机的 %USERPROFILE%\grok-build-zh-hans 目录，拉取最新代码（git pull --ff-only，或从 https://github.com/Rollingthank/grok-build-zh-hans/releases/latest 更新 dist 目录但保留 backup），阅读 SKILL.md 后重新运行 dist\install.ps1 并完成验真；不要强杀当前客户端进程，完成后提醒我重启 Grok Build 生效。
+```
+
+### 三、一键无痕还原英文
+
+想随时恢复英文原版，直接复制发送给 AI Agent：
+
+```text
+请按 %USERPROFILE%\grok-build-zh-hans\SKILL.md 的还原说明，运行 dist\uninstall.ps1 将 Grok Build 100% 无痕还原为英文原版，完成后提醒我重启客户端。
+```
+
+---
+
+### 四、手动安装方式（不使用 AI Agent）
+
+#### 方式 A：下载 Release 压缩包（小白推荐）
+1. 前往 **[Releases](https://github.com/Rollingthank/grok-build-zh-hans/releases/latest)** 页面，下载最新版 `grok-build-zh-hans-v*.zip` 并解压到固定目录（请勿解压后删除，内部会存放 `backup/` 备份）。
+2. 双击运行 **`一键安装汉化.bat`**（若安装目录在 `C:\Program Files`，请右键选择 **以管理员身份运行**）。
 3. 完全退出并重新启动 **Grok Build** 即可生效。
+4. 如需还原英文，双击同目录下的 **`一键还原英文.bat`**。
 
-### 方式三：克隆仓库安装
+#### 方式 B：命令行手动安装
 ```powershell
-git clone https://github.com/Rollingthank/grok-build-zh-hans.git
-cd grok-build-zh-hans\dist
+git clone https://github.com/Rollingthank/grok-build-zh-hans.git "$HOME\grok-build-zh-hans"
+cd "$HOME\grok-build-zh-hans\dist"
 .\install.ps1
 ```
 如需手动指定安装路径：
@@ -54,30 +83,30 @@ cd grok-build-zh-hans\dist
 .\install.ps1 -AppDir "C:\Path\To\cursor"
 ```
 
-### 一键无痕还原英文
-- 双击运行 **`一键还原英文.bat`**（或在 PowerShell 中运行 `.\uninstall.ps1`）。
-- 自动从安装时创建的 `backup/` 目录还原全部原始文件并清理语言包缓存。
+---
 
-## 仓库目录结构
+## 📁 仓库目录结构
 
 ```text
 .
+├── SKILL.md                # 面向 AI Agent 的标准部署、验真与运维契约
+├── README.md               # 项目说明与一键引导词
 ├── dist/                   # 可直接分发的汉化包产物与一键安装/还原脚本
-│   ├── extension/          # 原生 NLS 简体中文语言包
+│   ├── extension/          # 原生 NLS 简体中文语言包 (14,680 条 100% 覆盖)
 │   ├── runtime/            # 运行时无侵入 React/Glass UI 汉化层
-│   ├── install.ps1         # PowerShell 安装脚本（支持自动探测路径）
-│   ├── uninstall.ps1       # PowerShell 无痕还原脚本
+│   ├── install.ps1         # PowerShell 安装脚本（自动探测路径 + 校验和同步）
+│   ├── uninstall.ps1       # PowerShell 一键无痕还原脚本
 │   ├── 一键安装汉化.bat
 │   └── 一键还原英文.bat
-├── scripts/                # 提取、切块、构建与完整性校验脚本
-├── work/                   # 词条提取数据、分块与译文语料（用于后续版本增量维护）
+├── scripts/                # 词条提取、切块、构建与完整性校验脚本
+├── work/                   # 提取数据、分块与译文语料（用于后续版本增量维护）
 └── source_snapshot/        # (已忽略) 本地源程序快照目录，不上传至仓库
 ```
 
-## 注意事项
+## 📌 注意事项与反馈
 
-- 如果 Grok Build 自动升级到新版本覆盖了 `workbench.html`，重新运行一次 `一键安装汉化.bat` 即可重新启用。
-- 若新版本出现少量新增未汉化文案，欢迎提交 Issue 反馈，本项目会定期跟进维护。
+- 本项目持续随 Grok Build 版本迭代维护；若新版本出现少量新增未汉化文案或适配问题，欢迎提交 [Issue](https://github.com/Rollingthank/grok-build-zh-hans/issues) 反馈。
+- 本项目仅做本地界面语言汉化，不修改任何网络请求、账号凭据或核心业务逻辑，支持随时一键无痕还原。
 
 ## License
 
