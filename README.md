@@ -43,6 +43,41 @@
 
 ---
 
+## 🎨 原创主题实机预览
+
+在 **设置 → 外观** 顶部或点击右下角悬浮胶囊（快捷键 `Alt + Shift + T`），即可在 **`[ 原版 | 素笺 | 星雾 | 青岚 | 深空 | 暮炭 ]`** 之间 `<10ms` 秒切，支持 **`[ 中文 | EN ]`** 零重刷语言双切与面板内免重启热更新：
+
+<p align="center">
+  <a href="assets/preview-qinglan.png"><img src="assets/preview-qinglan.png" width="100%" alt="青岚 (Sage) 主题实机预览" /></a>
+  <br/>
+  <b>🌿 青岚 (Sage · 推荐主推)</b> — 淡雅灰绿雾底 + 深松墨字 + 翡翠松青点缀，低饱和久看不累。
+</p>
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="assets/preview-sujian.png"><img src="assets/preview-sujian.png" width="100%" alt="素笺 (Ivory) 主题实机预览" /></a>
+      <p><b>📜 素笺 (Ivory)</b><br/>温润米白纸感底 + 墨灰正文 + 焦糖琥珀点缀，适合白天长时间阅读对话与写文档。</p>
+    </td>
+    <td width="50%" valign="top">
+      <a href="assets/preview-xingwu.png"><img src="assets/preview-xingwu.png" width="100%" alt="星雾 (Silver) 主题实机预览" /></a>
+      <p><b>❄️ 星雾 (Silver)</b><br/>冷调银灰微蓝纸面 + 锐利墨黑 + 冰川蓝点缀，干练耐看的极简工程质感。</p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="assets/preview-shenkong.png"><img src="assets/preview-shenkong.png" width="100%" alt="深空 (Orbit) 主题实机预览" /></a>
+      <p><b>🌌 深空 (Orbit)</b><br/>Grok 宇宙黑曜石微蓝炭底 + 柔白正文 + 星轨青高亮，硬核极客深色模式。</p>
+    </td>
+    <td width="50%" valign="top">
+      <a href="assets/preview-mutan.png"><img src="assets/preview-mutan.png" width="100%" alt="暮炭 (Ash) 主题实机预览" /></a>
+      <p><b>🪵 暮炭 (Ash)</b><br/>低蓝光暖褐炭黑底 + 羊皮暖白正文 + 柔和琥珀点缀，深夜写代码极度护眼。</p>
+    </td>
+  </tr>
+</table>
+
+---
+
 ## 🚀 安装、升级与日常维护（Windows / macOS / Linux）
 
 ### 一、新用户首次安装（推荐：复制发给 AI Agent 自动部署）
