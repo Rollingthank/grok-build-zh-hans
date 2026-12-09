@@ -1,0 +1,22 @@
+# 官方程序源文件快照（体积较大且含闭源主程序，不纳入 Git 仓库）
+source_snapshot/
+
+# 本机安装时自动生成的原始文件备份
+dist/backup/
+
+# Release 打包产物
+release/
+*.zip
+
+# Python 缓存
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

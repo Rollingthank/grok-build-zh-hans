@@ -1,0 +1,621 @@
+import json
+import os
+import re
+import glob
+
+BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SRC = os.path.join(BASE, 'source_snapshot')
+WORK = os.path.join(BASE, 'work')
+DIST = os.path.join(BASE, 'dist')
+EXT_DIR = os.path.join(DIST, 'extension')
+EXT_TRANS_DIR = os.path.join(EXT_DIR, 'translations')
+RUNTIME_DIR = os.path.join(DIST, 'runtime')
+
+os.makedirs(EXT_TRANS_DIR, exist_ok=True)
+os.makedirs(RUNTIME_DIR, exist_ok=True)
+
+# 1. Load all translated chunks and reconstruct en -> zh master dictionary
+master_en2zh = {}
+
+# Load reused official translations first
+reused = json.load(open(os.path.join(WORK, 'reused_zh.json'), encoding='utf-8'))
+master_en2zh.update(reused)
+
+skipped = json.load(open(os.path.join(WORK, 'skipped_zh.json'), encoding='utf-8'))
+master_en2zh.update(skipped)
+
+chunk_files = sorted(glob.glob(os.path.join(WORK, 'chunks', 'chunk_*.json')))
+total_chunk_items = 0
+placeholder_issues = []
+
+for cf in chunk_files:
+    bn = os.path.basename(cf).replace('.json', '_zh.json')
+    zf = os.path.join(WORK, 'translated', bn)
+    assert os.path.exists(zf), f'Missing translated file: {zf}'
+    en_map = json.load(open(cf, encoding='utf-8'))
+    zh_map = json.load(open(zf, encoding='utf-8'))
+    assert set(en_map.keys()) == set(zh_map.keys()), f'Key mismatch in {bn}'
+    for k, en in en_map.items():
+        zh = zh_map[k]
+        # Verify {0}, {1}, ... placeholders
+        en_ph = sorted(re.findall(r'\{\d+\}', en))
+        zh_ph = sorted(re.findall(r'\{\d+\}', zh))
+        if en_ph != zh_ph:
+            placeholder_issues.append((bn, k, en, zh))
+            # Safe fallback to original if placeholder broken
+            zh = en
+        master_en2zh[en] = zh
+        total_chunk_items += 1
+
+print(f'Loaded {total_chunk_items} translated items from {len(chunk_files)} chunks.')
+print(f'Placeholder issues: {len(placeholder_issues)}')
+for iss in placeholder_issues[:10]:
+    print('  ISSUE:', iss)
+
+# Curated high-priority overrides for Settings multi-level menus, top menus, and common UI labels
+CURATED_OVERRIDES = {
+    'General': '常规',
+    'VS Code Settings': 'VS Code 设置',
+    'Appearance': '外观',
+    'Fun': '趣味功能',
+    'Plan & Usage': '套餐与用量',
+    'Agents': '智能体',
+    'Agent': '智能体',
+    'Remote Control': '远程控制',
+    'Browser & Network': '浏览器与网络',
+    'Tab': 'Tab 补全',
+    'Models': '模型',
+    'Voice': '语音',
+    'Source Control': '源代码管理',
+    'Rules, Skills, Subagents': '规则、技能与子智能体',
+    'Plugins': '插件',
+    'Customize': '自定义',
+    'Code Intelligence': '代码智能',
+    'Tools & MCPs': '工具与 MCP',
+    'Hooks': '钩子',
+    'Beta': '测试版功能',
+    'Network': '网络',
+    'Cloud Agents': '云端智能体',
+    'Worktrees': '工作树',
+    'Developer': '开发者',
+    'Docs': '文档',
+    'Contact': '联系我们',
+    'Cursor Settings': 'Grok Build 设置',
+    'Grok Build Settings': 'Grok Build 设置',
+    'Settings': '设置',
+    'Search settings': '搜索设置',
+    'Search settings...': '搜索设置...',
+    'Search models': '搜索模型',
+    'Search models...': '搜索模型...',
+    'Search': '搜索',
+    'Search...': '搜索...',
+    'Enabled': '已启用',
+    'Disabled': '已禁用',
+    'Enable': '启用',
+    'Disable': '禁用',
+    'On': '开启',
+    'Off': '关闭',
+    'Default': '默认',
+    'Custom': '自定义',
+    'System': '跟随系统',
+    'Light': '浅色',
+    'Dark': '深色',
+    'Auto': '自动',
+    'Always': '始终',
+    'Never': '从不',
+    'Ask': '询问',
+    'Allow': '允许',
+    'Deny': '拒绝',
+    'Save': '保存',
+    'Cancel': '取消',
+    'Close': '关闭',
+    'Done': '完成',
+    'Reset': '重置',
+    'Reset to Default': '恢复默认',
+    'Delete': '删除',
+    'Remove': '移除',
+    'Add': '添加',
+    'Edit': '编辑',
+    'Copy': '复制',
+    'Copied': '已复制',
+    'Refresh': '刷新',
+    'Reload': '重新加载',
+    'Manage': '管理',
+    'Configure': '配置',
+    'Open': '打开',
+    'View': '查看',
+    'Learn more': '了解更多',
+    'Learn More': '了解更多',
+    'Sign In': '登录',
+    'Sign Out': '退出登录',
+    'Log In': '登录',
+    'Log Out': '退出登录',
+    'Upgrade': '升级',
+    'Account': '账户',
+    'Preferences': '首选项',
+    'Keyboard Shortcuts': '键盘快捷方式',
+    'Editor Settings': '编辑器设置',
+    'Notifications': '通知',
+    'Layout': '布局',
+    'Startup': '启动',
+    'Privacy': '隐私',
+    'Security': '安全',
+    'Billing': '账单',
+    'Usage': '用量',
+    'Extensions': '扩展',
+    'Terminal': '终端',
+    'Editor': '编辑器',
+    'Files': '文件',
+    'Workspace': '工作区',
+    'User': '用户',
+    'Global': '全局',
+    'Project': '项目',
+    'Team': '团队',
+    'Local': '本地',
+    'Cloud': '云端',
+    'Advanced': '高级',
+    'Experimental': '实验性功能',
+    'All': '全部',
+    'None': '无',
+    'Active': '已激活',
+    'Inactive': '未激活',
+    'Connected': '已连接',
+    'Disconnected': '未连接',
+    'Connecting...': '正在连接...',
+    'Loading...': '正在加载...',
+    'Saving...': '正在保存...',
+    'New': '新建',
+    'Create': '创建',
+    'Import': '导入',
+    'Export': '导出',
+    'Install': '安装',
+    'Uninstall': '卸载',
+    'Update': '更新',
+    'Apply': '应用',
+    'Confirm': '确认',
+    'Continue': '继续',
+    'Back': '返回',
+    'Next': '下一步',
+    'Previous': '上一步',
+    'Skip': '跳过',
+    'Dismiss': '忽略',
+    'Retry': '重试',
+    'Clear': '清除',
+    'Clear All': '全部清除',
+    'Select All': '全选',
+    'Show More': '显示更多',
+    'Show Less': '收起',
+    'Expand': '展开',
+    'Collapse': '折叠',
+    'Filter': '筛选',
+    'Sort': '排序',
+    'Details': '详情',
+    'Overview': '概览',
+    'History': '历史记录',
+    'Logs': '日志',
+    'Status': '状态',
+    'Help': '帮助',
+    'Feedback': '反馈',
+    'Report Bug': '报告问题',
+    'Version': '版本',
+    'About': '关于',
+}
+master_en2zh.update(CURATED_OVERRIDES)
+
+# 2. Build 100% complete NLS main.i18n.json
+LEGACY_PLACEHOLDER_FIXES = {
+    ('vs/editor/common/standaloneStrings', 'chatEditing.navigation'): '在编辑器中的编辑之间导航：上一个{0}、下一个{1}，并对当前更改执行接受{2}、拒绝{3}或查看差异{4}。',
+    ('vs/editor/contrib/gotoError/browser/gotoErrorWidget', 'marker aria'): '{0}，位于 {1}。',
+    ('vs/editor/contrib/hover/browser/markdownHoverParticipant', 'stopped rendering'): '出于性能考虑，已暂停渲染过长的行。可通过 `editor.stopRenderingLineAfter` 配置此设置。',
+    ('vs/editor/contrib/hover/browser/markdownHoverParticipant', 'too many characters'): '出于性能考虑，已跳过过长行的词法分析。可通过 `editor.maxTokenizationLineLength` 配置此设置。',
+    ('vs/platform/extensionManagement/common/abstractExtensionManagementService', 'notFoundCompatibleDependency'): '无法安装“{0}”扩展，因为它与当前版本的 {1}（版本 {2}，VS Code 版本 {3}）不兼容。',
+    ('vs/platform/extensionManagement/node/extensionManagementService', 'restartCode'): '请在重新安装 {0} 之前重新启动 {1}。',
+    ('vs/platform/externalTerminal/node/externalTerminalService', 'console.title'): '{0} 控制台',
+    ('vs/platform/telemetry/common/telemetryService', 'telemetry.docsStatement'): '详细了解 [隐私政策]({0}) 和 [安全说明]({1})。',
+    ('vs/workbench/api/browser/statusBarExtensionPoint', 'text'): "要为该条目显示的文本。可使用 `$(<name>)` 语法在文本中嵌入图标，例如 'Hello $(globe)!'",
+    ('vs/workbench/browser/workbench.contribution', 'workbench.editor.editorActionsLocation.titleBar'): '在窗口标题栏中显示编辑器操作。',
+    ('vs/workbench/browser/workbench.contribution', 'navigationControlEnabled'): '控制是否在标题栏中显示导航控件。',
+    ('vs/workbench/browser/workbench.contribution', 'layoutControlEnabled'): '控制是否在标题栏中显示布局控件。',
+    ('vs/workbench/browser/workbench.contribution', 'appName'): '`${appName}`：例如 {0}。',
+    ('vs/workbench/browser/workbench.contribution', 'window.commandCenter'): '将命令启动器与窗口标题一起显示。',
+    ('vs/workbench/browser/workbench.contribution', 'window.menuBarVisibility.compact'): '菜单将在侧边栏中显示为紧凑按钮。当 {0} 为 {1} 时将忽略此值。',
+    ('vs/workbench/contrib/comments/browser/commentsAccessibility', 'escape'): '- 关闭评论 (Escape)',
+    ('vs/workbench/contrib/extensions/browser/extensionsActions', 'deprecated with alternate settings message'): '此扩展已弃用，因为该功能现已内置于 {0}。',
+    ('vs/workbench/contrib/extensions/browser/extensionsActions', 'deprecated with alternate settings tooltip'): '此扩展已弃用，因为该功能现已内置于 {1}。配置这些 {0} 以使用此功能。',
+    ('vs/workbench/contrib/files/browser/files.contribution', 'explorer.autoRevealExclude.when'): '对匹配文件的同级项进行额外检查。使用 $(basename) 作为匹配文件名的变量。',
+    ('vs/workbench/contrib/mcp/common/mcpConfiguration', 'mcp.discovery.source.cursor-global'): '{0}（全局）',
+    ('vs/workbench/contrib/mcp/common/mcpConfiguration', 'mcp.discovery.source.cursor-workspace'): '{0}（工作区）',
+    ('vs/workbench/contrib/mcp/common/mcpRegistry', 'mcp.trust.details'): '{0} 从 {1} (`{2}`) 发现了模型上下文协议 (MCP) 服务器。{0} 可以在对话中使用它们的能力。\n\n是否允许运行来自 {3} 的 MCP 服务器？',
+    ('vs/workbench/contrib/notebook/browser/contrib/cellDiagnostics/diagnosticCellStatusBarContrib', 'notebook.cell.status.diagnostic'): '快速操作 {0}',
+    ('vs/workbench/contrib/scm/browser/scmHistoryViewPane', 'scmGraphViewOutdated'): '请使用刷新操作 ($(refresh)) 刷新图形。',
+    ('vs/workbench/contrib/share/browser/share.contribution', 'experimental.share.enabled'): '控制是否启用实验性的“共享”命令。',
+    ('vs/workbench/contrib/tasks/browser/abstractTaskService', 'TerminateAction.noProcess'): '已启动的进程不再存在。如果任务生成了后台任务，退出 {0} 可能会导致出现孤立进程。',
+    ('vs/workbench/contrib/terminal/browser/terminalView', 'terminal.monospaceOnly'): '终端仅支持等宽字体。如果这是新安装的字体，请确保重新启动 {0}。',
+    ('vs/workbench/contrib/terminalContrib/suggest/common/terminalSuggestConfiguration', 'suggest.enabled'): '当 {1} 设置为 {2} 时，为受支持的 Shell ({0}) 启用终端 IntelliSense 建议（预览）。',
+    ('vs/workbench/services/auxiliaryWindow/browser/auxiliaryWindowService', 'unableToOpenWindowDetail'): '为避免将来再次出现此问题，请确保允许此网站打开弹出窗口。',
+    ('vs/workbench/services/textfile/browser/textFileService', 'fileBinaryError'): '{0}',
+    ('vs/workbench/services/userDataProfile/browser/userDataProfileManagement', 'reload message'): '切换配置文件需要重新加载 {0}。',
+}
+
+keys = json.load(open(os.path.join(SRC, 'nls.keys.json'), encoding='utf-8'))
+msgs = json.load(open(os.path.join(SRC, 'nls.messages.json'), encoding='utf-8'))
+existing_lp = json.load(open(os.path.join(SRC, 'existing_zh_main.i18n.json'), encoding='utf-8'))
+contents = existing_lp.get('contents', {})
+
+# Also build official en->zh for runtime dictionary enrichment
+official_en2zh = {}
+
+filled_count = 0
+still_missing = 0
+idx = 0
+for mod, ks in keys:
+    if mod not in contents:
+        contents[mod] = {}
+    mod_map = contents[mod]
+    for k in ks:
+        key_name = k['key'] if isinstance(k, dict) else k
+        eng = msgs[idx]
+        if (mod, key_name) in LEGACY_PLACEHOLDER_FIXES:
+            mod_map[key_name] = LEGACY_PLACEHOLDER_FIXES[(mod, key_name)]
+            filled_count += 1
+        elif key_name in mod_map:
+            if isinstance(mod_map[key_name], str) and eng not in official_en2zh:
+                official_en2zh[eng] = mod_map[key_name]
+        else:
+            if eng in master_en2zh:
+                mod_map[key_name] = master_en2zh[eng]
+                filled_count += 1
+            else:
+                mod_map[key_name] = eng
+                still_missing += 1
+        idx += 1
+
+existing_lp['contents'] = contents
+out_main_i18n = os.path.join(EXT_TRANS_DIR, 'main.i18n.json')
+json.dump(existing_lp, open(out_main_i18n, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+print(f'NLS main.i18n.json built: total={idx}, newly_filled={filled_count}, still_missing={still_missing}')
+
+# Write extension package.json
+ext_pkg = {
+    "name": "grok-build-language-pack-zh-hans",
+    "displayName": "Grok Build 中文(简体) 全局语言包",
+    "description": "Grok Build 3.33.23 (VS Code 1.147.0) 完整简体中文语言包，覆盖全部菜单、设置与 Glass/Agent 界面",
+    "version": "3.33.23",
+    "publisher": "grok-build-local",
+    "engines": {
+        "vscode": "^1.100.0"
+    },
+    "categories": [
+        "Language Packs"
+    ],
+    "contributes": {
+        "localizations": [
+            {
+                "languageId": "zh-cn",
+                "languageName": "Chinese Simplified",
+                "localizedLanguageName": "中文(简体)",
+                "translations": [
+                    {
+                        "id": "vscode",
+                        "path": "./translations/main.i18n.json"
+                    }
+                ]
+            }
+        ]
+    }
+}
+json.dump(ext_pkg, open(os.path.join(EXT_DIR, 'package.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=2)
+
+# 3. Build Runtime DOM UI Dictionary (Hardcoded React/Glass UI + Curated + clean short NLS menu/button labels)
+hardcoded_ui = json.load(open(os.path.join(WORK, 'hardcoded_ui.json'), encoding='utf-8'))
+
+runtime_dict = {}
+
+# Add curated overrides first
+for en, zh in CURATED_OVERRIDES.items():
+    runtime_dict[en] = zh
+
+# Add all hardcoded UI strings that have a Chinese translation different from English
+for item in hardcoded_ui:
+    en = item['en'].strip()
+    if not en:
+        continue
+    zh = master_en2zh.get(item['en']) or master_en2zh.get(en)
+    if zh and zh != en and re.search(r'[\u4e00-\u9fff]', zh):
+        # Skip single very short ambiguous words that might appear as code/model tokens
+        if en in {'AI', 'UI', 'OS', 'ID', 'IP', 'OK', 'PR', 'PRs', 'MCP', 'CLI', 'API', 'SDK', 'SSH', 'WSL', 'Git', 'Tab', 'Pro', 'Max', 'MAX', 'Fast', 'Slow'}:
+            if en != 'Tab':
+                continue
+        runtime_dict[en] = zh.strip()
+
+# Also add clean short menu/command/glass labels from missing_nls (no {0} placeholders, no && mnemonics)
+missing_nls = json.load(open(os.path.join(WORK, 'missing_nls.json'), encoding='utf-8'))
+for item in missing_nls:
+    en = item['en']
+    if '{0}' in en or '{1}' in en or '&&' in en or '\n' in en:
+        continue
+    en_s = en.strip()
+    if len(en_s) < 2 or len(en_s) > 220:
+        continue
+    zh = master_en2zh.get(en)
+    if zh and zh != en and re.search(r'[\u4e00-\u9fff]', zh):
+        if en_s not in runtime_dict:
+            runtime_dict[en_s] = zh.strip()
+
+# Remove overly generic single-letter or risky keys
+for risky in ['A', 'I', 'In', 'To', 'By', 'Or', 'At', 'Of', 'Up', 'Go', 'No', 'Do', 'Be', 'If', 'As', 'Is', 'It', 'My', 'Us', 'We', 'He', 'Me']:
+    runtime_dict.pop(risky, None)
+
+print(f'Runtime DOM UI dictionary entries: {len(runtime_dict)}')
+
+# 4. Generate self-contained grok-zh-hans-runtime.js
+runtime_js_template = r'''/* Grok Build Global Simplified Chinese Runtime Localization Layer (v3.33.23)
+ * Covers all hardcoded React/SolidJS UI (Settings multi-level menus, Customize, Agents, Models, Glass UI).
+ * Strictly skips code editors, terminals, code blocks, file trees, and user input values.
+ */
+(function () {
+  'use strict';
+  if (window.__GROK_ZH_HANS_ACTIVE__) return;
+  window.__GROK_ZH_HANS_ACTIVE__ = true;
+
+  const DICT = __DICT_JSON__;
+
+  // Dynamic template patterns for parameterized UI labels
+  const PATTERNS = [
+    [/^Show (\d+) more$/i, '显示其余 $1 项'],
+    [/^Hide (\d+) more$/i, '隐藏其余 $1 项'],
+    [/^(\d+) selected$/i, '已选择 $1 项'],
+    [/^(\d+) enabled$/i, '已启用 $1 项'],
+    [/^(\d+) disabled$/i, '已禁用 $1 项'],
+    [/^(\d+) active$/i, '$1 个已激活'],
+    [/^(\d+) models? enabled$/i, '已启用 $1 个模型'],
+    [/^(\d+) models?$/i, '$1 个模型'],
+    [/^(\d+) rules?$/i, '$1 条规则'],
+    [/^(\d+) skills?$/i, '$1 个技能'],
+    [/^(\d+) tools?$/i, '$1 个工具'],
+    [/^(\d+) servers?$/i, '$1 个服务器'],
+    [/^(\d+) plugins?$/i, '$1 个插件'],
+    [/^(\d+) hooks?$/i, '$1 个钩子'],
+    [/^(\d+) agents?$/i, '$1 个智能体'],
+    [/^(\d+) files?$/i, '$1 个文件'],
+    [/^(\d+) items?$/i, '$1 项'],
+    [/^(\d+) results?$/i, '$1 条结果'],
+    [/^Showing (\d+) of (\d+)$/i, '显示 $1 / $2'],
+    [/^Updated (\d+) seconds? ago$/i, '$1 秒前更新'],
+    [/^Updated (\d+) minutes? ago$/i, '$1 分钟前更新'],
+    [/^Updated (\d+) hours? ago$/i, '$1 小时前更新'],
+    [/^Updated (\d+) days? ago$/i, '$1 天前更新'],
+    [/^(\d+) seconds? ago$/i, '$1 秒前'],
+    [/^(\d+) minutes? ago$/i, '$1 分钟前'],
+    [/^(\d+) hours? ago$/i, '$1 小时前'],
+    [/^(\d+) days? ago$/i, '$1 天前'],
+    [/^Version (.+)$/i, '版本 $1'],
+    [/^Search (.+)\.\.\.$/i, (m, g1) => {
+      const sub = DICT[g1] || DICT[g1.charAt(0).toUpperCase() + g1.slice(1)];
+      return sub ? `搜索${sub}...` : m;
+    }],
+  ];
+
+  // Skip selectors: never touch code editors, terminals, code blocks, file names, or editable areas
+  const SKIP_SELECTOR = [
+    '.monaco-editor',
+    '.monaco-diff-editor',
+    '.view-lines',
+    '.view-line',
+    '.xterm',
+    '.terminal-wrapper',
+    '.explorer-folders-view .label-name',
+    '.tabs-container .label-name',
+    'pre',
+    'code',
+    'script',
+    'style',
+    'svg',
+    'canvas',
+    'textarea',
+    '[contenteditable="true"]',
+    '[data-grok-i18n-skip="1"]',
+  ].join(',');
+
+  function shouldSkipElement(el) {
+    if (!el || el.nodeType !== 1) return false;
+    const tag = el.tagName;
+    if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'SVG' || tag === 'CANVAS' || tag === 'PRE' || tag === 'CODE' || tag === 'TEXTAREA') {
+      return true;
+    }
+    try {
+      if (el.closest && el.closest(SKIP_SELECTOR)) return true;
+    } catch (_) {}
+    return false;
+  }
+
+  function lookup(raw) {
+    if (!raw || raw.length < 2 || raw.length > 360) return null;
+    // Fast skip if no ASCII letter
+    if (!/[A-Za-z]/.test(raw)) return null;
+    // Fast skip if already mostly Chinese
+    if (/[\u4e00-\u9fff]/.test(raw) && !/[A-Za-z]{4,}/.test(raw)) return null;
+
+    const trimmed = raw.trim();
+    if (!trimmed) return null;
+
+    let hit = DICT[trimmed];
+    if (hit) {
+      return raw.replace(trimmed, hit);
+    }
+
+    // Try stripping trailing colon or ellipsis
+    if (trimmed.endsWith(':')) {
+      const base = trimmed.slice(0, -1).trim();
+      hit = DICT[base];
+      if (hit) return raw.replace(trimmed, hit + '：');
+    } else if (trimmed.endsWith('...')) {
+      const base = trimmed.slice(0, -3).trim();
+      hit = DICT[base];
+      if (hit) return raw.replace(trimmed, hit + '...');
+    } else if (trimmed.endsWith('…')) {
+      const base = trimmed.slice(0, -1).trim();
+      hit = DICT[base];
+      if (hit) return raw.replace(trimmed, hit + '…');
+    }
+
+    // Try dynamic patterns
+    for (let i = 0; i < PATTERNS.length; i++) {
+      const [re, rep] = PATTERNS[i];
+      if (re.test(trimmed)) {
+        const out = trimmed.replace(re, rep);
+        if (out !== trimmed) return raw.replace(trimmed, out);
+      }
+    }
+
+    return null;
+  }
+
+  const translatedTextCache = new WeakMap();
+
+  function translateTextNode(node) {
+    const val = node.nodeValue;
+    if (!val) return;
+    if (translatedTextCache.get(node) === val) return;
+    const parent = node.parentElement;
+    if (parent && shouldSkipElement(parent)) return;
+
+    const translated = lookup(val);
+    if (translated && translated !== val) {
+      translatedTextCache.set(node, translated);
+      node.nodeValue = translated;
+    } else {
+      translatedTextCache.set(node, val);
+    }
+  }
+
+  const ATTRS = ['placeholder', 'title', 'aria-label'];
+  function translateAttributes(el) {
+    if (!el || el.nodeType !== 1) return;
+    if (shouldSkipElement(el)) return;
+    for (let i = 0; i < ATTRS.length; i++) {
+      const attr = ATTRS[i];
+      if (el.hasAttribute(attr)) {
+        const val = el.getAttribute(attr);
+        if (val) {
+          const translated = lookup(val);
+          if (translated && translated !== val) {
+            el.setAttribute(attr, translated);
+          }
+        }
+      }
+    }
+  }
+
+  function walkSubtree(root) {
+    if (!root) return;
+    if (root.nodeType === 3) {
+      translateTextNode(root);
+      return;
+    }
+    if (root.nodeType !== 1 && root.nodeType !== 11) return;
+    if (root.nodeType === 1 && shouldSkipElement(root)) return;
+
+    if (root.nodeType === 1) {
+      translateAttributes(root);
+    }
+
+    const walker = document.createTreeWalker(
+      root,
+      NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT,
+      {
+        acceptNode(node) {
+          if (node.nodeType === 1 && shouldSkipElement(node)) {
+            return NodeFilter.FILTER_REJECT;
+          }
+          return NodeFilter.FILTER_ACCEPT;
+        },
+      }
+    );
+
+    let curr;
+    while ((curr = walker.nextNode())) {
+      if (curr.nodeType === 3) {
+        translateTextNode(curr);
+      } else if (curr.nodeType === 1) {
+        translateAttributes(curr);
+      }
+    }
+  }
+
+  // Batched MutationObserver via requestAnimationFrame
+  const pendingNodes = new Set();
+  let rafScheduled = false;
+
+  function flushQueue() {
+    rafScheduled = false;
+    const batch = Array.from(pendingNodes);
+    pendingNodes.clear();
+    for (let i = 0; i < batch.length; i++) {
+      const node = batch[i];
+      if (node.isConnected) {
+        walkSubtree(node);
+      }
+    }
+  }
+
+  function scheduleNode(node) {
+    if (!node) return;
+    pendingNodes.add(node);
+    if (!rafScheduled) {
+      rafScheduled = true;
+      requestAnimationFrame(flushQueue);
+    }
+  }
+
+  function start() {
+    if (!document.body) {
+      document.addEventListener('DOMContentLoaded', start, { once: true });
+      return;
+    }
+    walkSubtree(document.body);
+
+    const observer = new MutationObserver((mutations) => {
+      for (let i = 0; i < mutations.length; i++) {
+        const m = mutations[i];
+        if (m.type === 'childList') {
+          for (let j = 0; j < m.addedNodes.length; j++) {
+            scheduleNode(m.addedNodes[j]);
+          }
+        } else if (m.type === 'characterData') {
+          scheduleNode(m.target);
+        } else if (m.type === 'attributes') {
+          scheduleNode(m.target);
+        }
+      }
+    });
+
+    observer.observe(document.body, {
+      childList: true,
+      subtree: true,
+      characterData: true,
+      attributes: true,
+      attributeFilter: ATTRS,
+    });
+
+    // Expose debug/toggle helper on window
+    window.__GROK_ZH_HANS__ = {
+      version: '3.33.23',
+      dictSize: Object.keys(DICT).length,
+      rescan: () => walkSubtree(document.body),
+    };
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', start, { once: true });
+  } else {
+    start();
+  }
+})();
+'''
+
+dict_json = json.dumps(runtime_dict, ensure_ascii=False, separators=(',', ':'))
+runtime_js = runtime_js_template.replace('__DICT_JSON__', dict_json)
+out_runtime_js = os.path.join(RUNTIME_DIR, 'grok-zh-hans-runtime.js')
+open(out_runtime_js, 'w', encoding='utf-8').write(runtime_js)
+print(f'Generated runtime script: {out_runtime_js} ({len(runtime_js):,} bytes)')

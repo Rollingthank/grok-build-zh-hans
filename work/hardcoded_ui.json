@@ -1,0 +1,8454 @@
+[
+  {
+    "en": "Switch to a high contrast theme when your OS is in a high contrast mode",
+    "src": "settings_block"
+  },
+  {
+    "en": "High Contrast Light Theme",
+    "src": "settings_block"
+  },
+  {
+    "en": "Choose the theme used when your system is in light high contrast mode",
+    "src": "settings_block"
+  },
+  {
+    "en": "High Contrast Dark Theme",
+    "src": "settings_block"
+  },
+  {
+    "en": "Choose the theme used when your system is in dark high contrast mode",
+    "src": "settings_block"
+  },
+  {
+    "en": "Manage Themes",
+    "src": "settings_block"
+  },
+  {
+    "en": "Create your own themes, tweak the vibe, and import your favorites",
+    "src": "settings_block"
+  },
+  {
+    "en": "Colors",
+    "src": "settings_block"
+  },
+  {
+    "en": "Hue",
+    "src": "settings_block"
+  },
+  {
+    "en": "Choose a tint color",
+    "src": "settings_block"
+  },
+  {
+    "en": "Intensity",
+    "src": "settings_block"
+  },
+  {
+    "en": "Control how strongly the tint is applied",
+    "src": "settings_block"
+  },
+  {
+    "en": "Reduce Transparency",
+    "src": "settings_block"
+  },
+  {
+    "en": "Replace translucent surfaces with opaque backgrounds",
+    "src": "settings_block"
+  },
+  {
+    "en": "Agent Conversations",
+    "src": "settings_block"
+  },
+  {
+    "en": "Tool Call Density",
+    "src": "settings_block"
+  },
+  {
+    "en": "Adjust how much detail is shown for tool calls",
+    "src": "settings_block"
+  },
+  {
+    "en": "Typography",
+    "src": "settings_block"
+  },
+  {
+    "en": "UI Font Size",
+    "src": "settings_block"
+  },
+  {
+    "en": "Code Font Size",
+    "src": "settings_block"
+  },
+  {
+    "en": "Font size for code editors and diffs",
+    "src": "settings_block"
+  },
+  {
+    "en": "UI Font Family",
+    "src": "settings_block"
+  },
+  {
+    "en": "Code Font Family",
+    "src": "settings_block"
+  },
+  {
+    "en": "Override the font for code editors and diffs",
+    "src": "settings_block"
+  },
+  {
+    "en": "Font Smoothing",
+    "src": "settings_block"
+  },
+  {
+    "en": "Use native macOS font anti-aliasing",
+    "src": "settings_block"
+  },
+  {
+    "en": "Motion",
+    "src": "settings_block"
+  },
+  {
+    "en": "Reduce Motion",
+    "src": "settings_block"
+  },
+  {
+    "en": "Minimize interface animations",
+    "src": "settings_block"
+  },
+  {
+    "en": "Fun",
+    "src": "settings_tab"
+  },
+  {
+    "en": "Give the Agent a Confetti Cannon",
+    "src": "settings_block"
+  },
+  {
+    "en": "Allow the agent to celebrate with a shower of confetti",
+    "src": "settings_block"
+  },
+  {
+    "en": "Privacy",
+    "src": "settings_block"
+  },
+  {
+    "en": "Hide Email Address",
+    "src": "settings_block"
+  },
+  {
+    "en": "Monthly Limit",
+    "src": "settings_block"
+  },
+  {
+    "en": "Set a fixed amount or make on-demand usage unlimited",
+    "src": "settings_block"
+  },
+  {
+    "en": "Context-aware, multi-line suggestions around your cursor based on recent edits",
+    "src": "settings_block"
+  },
+  {
+    "en": "Conversation",
+    "src": "settings_block"
+  },
+  {
+    "en": "Usage Summary",
+    "src": "settings_block"
+  },
+  {
+    "en": "When to show the usage summary at the bottom of the chat pane",
+    "src": "settings_block"
+  },
+  {
+    "en": "Text Size",
+    "src": "settings_block"
+  },
+  {
+    "en": "Adjust the conversation text size",
+    "src": "settings_block"
+  },
+  {
+    "en": "Default Environment",
+    "src": "settings_block"
+  },
+  {
+    "en": "Where new agents start by default",
+    "src": "settings_block"
+  },
+  {
+    "en": "Queue Messages",
+    "src": "settings_block"
+  },
+  {
+    "en": "Adjust the default behavior of sending a message while Agent is running",
+    "src": "settings_block"
+  },
+  {
+    "en": "New Messages",
+    "src": "settings_block"
+  },
+  {
+    "en": "What sending a message while Agent is running does",
+    "src": "settings_block"
+  },
+  {
+    "en": "Manually Sent Messages from Queue",
+    "src": "settings_block"
+  },
+  {
+    "en": "What the queued-message Send Now action does",
+    "src": "settings_block"
+  },
+  {
+    "en": "Agent Autocomplete",
+    "src": "settings_block"
+  },
+  {
+    "en": "Contextual suggestions while prompting Agent",
+    "src": "settings_block"
+  },
+  {
+    "en": "Auto-Approve Mode Transitions",
+    "src": "settings_block"
+  },
+  {
+    "en": "Allow agent to switch to modes without asking. When off, skips if unanswered within 15 seconds.",
+    "src": "settings_block"
+  },
+  {
+    "en": "Voice Submit Keywords",
+    "src": "settings_block"
+  },
+  {
+    "en": "Default voice for voice chats",
+    "src": "settings_block"
+  },
+  {
+    "en": "Speed",
+    "src": "settings_block"
+  },
+  {
+    "en": "How quickly the voice speaks in voice chats",
+    "src": "settings_block"
+  },
+  {
+    "en": "Language",
+    "src": "settings_block"
+  },
+  {
+    "en": "Language used in voice chats",
+    "src": "settings_block"
+  },
+  {
+    "en": "Submit Keywords",
+    "src": "settings_block"
+  },
+  {
+    "en": "Words that send your prompt while you dictate",
+    "src": "settings_block"
+  },
+  {
+    "en": "Context and Tools",
+    "src": "settings_block"
+  },
+  {
+    "en": "Web Search Tool",
+    "src": "settings_block"
+  },
+  {
+    "en": "Allow Agent to search the web for relevant information",
+    "src": "settings_block"
+  },
+  {
+    "en": "Web Fetch Tool",
+    "src": "settings_block"
+  },
+  {
+    "en": "Allow Agent to fetch content from URLs",
+    "src": "settings_block"
+  },
+  {
+    "en": "Wait for MCP Authentication",
+    "src": "settings_block"
+  },
+  {
+    "en": "Wait indefinitely; otherwise skip prompts after 30 seconds",
+    "src": "settings_block"
+  },
+  {
+    "en": "Execution and Approvals",
+    "src": "settings_block"
+  },
+  {
+    "en": "Run Mode",
+    "src": "settings_block"
+  },
+  {
+    "en": "Read Access",
+    "src": "settings_block"
+  },
+  {
+    "en": "Control whether agents can read files outside the workspace without approval.",
+    "src": "settings_block"
+  },
+  {
+    "en": "Read Allowlist",
+    "src": "settings_block"
+  },
+  {
+    "en": "File paths and glob patterns agents can read without approval.",
+    "src": "settings_block"
+  },
+  {
+    "en": "Terminal and Editing",
+    "src": "settings_block"
+  },
+  {
+    "en": "Legacy Terminal Tool",
+    "src": "settings_block"
+  },
+  {
+    "en": "Use legacy terminal tool on unsupported shells",
+    "src": "settings_block"
+  },
+  {
+    "en": "Enable LSPs",
+    "src": "settings_block"
+  },
+  {
+    "en": "Enable language server by default to provide code intelligence in workspaces",
+    "src": "settings_block"
+  },
+  {
+    "en": "Enable LSPs for Worktrees",
+    "src": "settings_block"
+  },
+  {
+    "en": "Enable language server by default to provide code intelligence in agent worktree workspaces",
+    "src": "settings_block"
+  },
+  {
+    "en": "Maximum Local LSP Workspaces",
+    "src": "settings_block"
+  },
+  {
+    "en": "Maximum local workspaces that can run language servers at the same time",
+    "src": "settings_block"
+  },
+  {
+    "en": "Maximum Remote LSP Workspaces",
+    "src": "settings_block"
+  },
+  {
+    "en": "Maximum remote workspaces that can run language servers at the same time",
+    "src": "settings_block"
+  },
+  {
+    "en": "Inline Diffs",
+    "src": "settings_block"
+  },
+  {
+    "en": "Show inline diff decorations in the editor",
+    "src": "settings_block"
+  },
+  {
+    "en": "Auto Format on Agent Finish",
+    "src": "settings_block"
+  },
+  {
+    "en": "Automatically format files when Agent finishes",
+    "src": "settings_block"
+  },
+  {
+    "en": "Sync Skills for Cloud Agents",
+    "src": "settings_block"
+  },
+  {
+    "en": "Toolbar on Selection",
+    "src": "settings_block"
+  },
+  {
+    "en": "Show the Add to Chat button",
+    "src": "settings_block"
+  },
+  {
+    "en": "Terminal Hint",
+    "src": "settings_block"
+  },
+  {
+    "en": "Show the Open worktree link in Terminal",
+    "src": "settings_block"
+  },
+  {
+    "en": "Task Models",
+    "src": "settings_block"
+  },
+  {
+    "en": "Explore Subagent Model",
+    "src": "settings_block"
+  },
+  {
+    "en": "Choose the model used by Explore subagent for initial research",
+    "src": "settings_block"
+  },
+  {
+    "en": "Gateway",
+    "src": "settings_block"
+  },
+  {
+    "en": "Configure the local agent LLM gateway",
+    "src": "settings_block"
+  },
+  {
+    "en": "Pull Requests",
+    "src": "settings_block"
+  },
+  {
+    "en": "Review Provider",
+    "src": "settings_block"
+  },
+  {
+    "en": "PR Link Destination",
+    "src": "settings_block"
+  },
+  {
+    "en": "Attribution",
+    "src": "settings_block"
+  },
+  {
+    "en": "Commit Attribution",
+    "src": "settings_block"
+  },
+  {
+    "en": "PR Attribution",
+    "src": "settings_block"
+  },
+  {
+    "en": "Branches",
+    "src": "settings_block"
+  },
+  {
+    "en": "Branch Prefix",
+    "src": "settings_block"
+  },
+  {
+    "en": "Prefix for new Agent branches",
+    "src": "settings_block"
+  },
+  {
+    "en": "Include Third-Party Plugins, Skills, and Other Configs",
+    "src": "settings_block"
+  },
+  {
+    "en": "Automatically import agent configs from other tools",
+    "src": "settings_block"
+  },
+  {
+    "en": "Import Claude Code Conversations",
+    "src": "settings_block"
+  },
+  {
+    "en": "Codebase",
+    "src": "settings_block"
+  },
+  {
+    "en": "Ignore Files in .cursorignore",
+    "src": "settings_block"
+  },
+  {
+    "en": "Files to exclude from indexing in addition to .gitignore",
+    "src": "settings_block"
+  },
+  {
+    "en": "Ignore Files",
+    "src": "settings_block"
+  },
+  {
+    "en": "Hierarchical .cursorignore",
+    "src": "settings_block"
+  },
+  {
+    "en": "Apply .cursorignore files to subdirectories",
+    "src": "settings_block"
+  },
+  {
+    "en": "Ignore Symlinks in .cursorignore Search",
+    "src": "settings_block"
+  },
+  {
+    "en": "Skip symlinks during discovery",
+    "src": "settings_block"
+  },
+  {
+    "en": "HTTP Compatibility Mode",
+    "src": "settings_block"
+  },
+  {
+    "en": "Configure HTTP compatibility for proxies and VPNs",
+    "src": "settings_block"
+  },
+  {
+    "en": "Required Domains",
+    "src": "settings_block"
+  },
+  {
+    "en": "Network Diagnostics",
+    "src": "settings_block"
+  },
+  {
+    "en": "Update Access",
+    "src": "settings_block"
+  },
+  {
+    "en": "Dedicated Agent Runtime",
+    "src": "settings_block"
+  },
+  {
+    "en": "Worktree Cleanup",
+    "src": "settings_block"
+  },
+  {
+    "en": "Max Worktrees",
+    "src": "settings_block"
+  },
+  {
+    "en": "Max Total Size (GB)",
+    "src": "settings_block"
+  },
+  {
+    "en": "Maximum aggregate worktree size",
+    "src": "settings_block"
+  },
+  {
+    "en": "Tracing",
+    "src": "settings_block"
+  },
+  {
+    "en": "Local Trace Mode",
+    "src": "settings_block"
+  },
+  {
+    "en": "Continuous RPC File Recording",
+    "src": "settings_block"
+  },
+  {
+    "en": "Copy",
+    "src": "settings_block"
+  },
+  {
+    "en": "1px solid var(--vscode-commandCenter-inactiveBorder)",
+    "src": "settings_block"
+  },
+  {
+    "en": "Refer friends, earn usage credits",
+    "src": "settings_block"
+  },
+  {
+    "en": "Invite by email",
+    "src": "settings_block"
+  },
+  {
+    "en": "Add emails, separated by commas",
+    "src": "settings_block"
+  },
+  {
+    "en": "Referral link",
+    "src": "settings_block"
+  },
+  {
+    "en": "We couldn't generate your referral link. Try again.",
+    "src": "settings_block"
+  },
+  {
+    "en": "Done",
+    "src": "settings_block"
+  },
+  {
+    "en": "Dismiss",
+    "src": "settings_block"
+  },
+  {
+    "en": "Enter",
+    "src": "settings_block"
+  },
+  {
+    "en": " (controlled by admin)",
+    "src": "settings_block"
+  },
+  {
+    "en": "Small",
+    "src": "settings_block"
+  },
+  {
+    "en": "Default",
+    "src": "settings_block"
+  },
+  {
+    "en": "Large",
+    "src": "settings_block"
+  },
+  {
+    "en": "Extra Large",
+    "src": "settings_block"
+  },
+  {
+    "en": "Send After Current Message",
+    "src": "settings_block"
+  },
+  {
+    "en": "Send Right Away",
+    "src": "settings_block"
+  },
+  {
+    "en": "Auto",
+    "src": "settings_block"
+  },
+  {
+    "en": "Always",
+    "src": "settings_block"
+  },
+  {
+    "en": "Never",
+    "src": "settings_block"
+  },
+  {
+    "en": "Allow All",
+    "src": "settings_block"
+  },
+  {
+    "en": "System",
+    "src": "settings_block"
+  },
+  {
+    "en": "Workspace",
+    "src": "settings_block"
+  },
+  {
+    "en": "Run Everything",
+    "src": "settings_block"
+  },
+  {
+    "en": "Ask Every Time",
+    "src": "settings_block"
+  },
+  {
+    "en": "Agent will ask for approval before running tools.",
+    "src": "settings_block"
+  },
+  {
+    "en": "Commands that are allowlisted will run automatically.",
+    "src": "settings_block"
+  },
+  {
+    "en": "Many commands will run automatically inside the sandbox, and you can also allowlist other actions.",
+    "src": "settings_block"
+  },
+  {
+    "en": "A classifier will run for each action and decide whether it's safe to execute this command. Allowlists are still respected.",
+    "src": "settings_block"
+  },
+  {
+    "en": "Many commands will run automatically inside the sandbox, and a classifier will run for the actions that cannot run in the sandbox. Allowlists are still respected.",
+    "src": "settings_block"
+  },
+  {
+    "en": "All commands will run without approval, classification or sandboxing.",
+    "src": "settings_block"
+  },
+  {
+    "en": "Entry cannot be empty",
+    "src": "settings_block"
+  },
+  {
+    "en": "Entry must specify both a server and a tool separated by a colon (format: server:tool, server:*, *:tool, or *:*)",
+    "src": "settings_block"
+  },
+  {
+    "en": "Both server and tool parts must be non-empty",
+    "src": "settings_block"
+  },
+  {
+    "en": "Auto-Run Network Access",
+    "src": "settings_block"
+  },
+  {
+    "en": "Sandboxed network access is disabled by your admin.",
+    "src": "settings_block"
+  },
+  {
+    "en": "Sandboxed network access is controlled by your admin. You can still edit allowed/denied domains in sandbox.json in your workspace, but admin policy takes precedence.",
+    "src": "settings_block"
+  },
+  {
+    "en": "Control which network requests are allowed when commands run in the sandbox. Edit allowed/denied domains in sandbox.json in your workspace.",
+    "src": "settings_block"
+  },
+  {
+    "en": "Smart Allowlist",
+    "src": "settings_block"
+  },
+  {
+    "en": "Use AI-powered command classification to intelligently match commands against allowlist patterns and suggest sandbox modes",
+    "src": "settings_block"
+  },
+  {
+    "en": "Command Allowlist",
+    "src": "settings_block"
+  },
+  {
+    "en": "Add commands...",
+    "src": "settings_block"
+  },
+  {
+    "en": "Add Suggestions",
+    "src": "settings_block"
+  },
+  {
+    "en": "MCP Allowlist",
+    "src": "settings_block"
+  },
+  {
+    "en": "Add MCP tools...",
+    "src": "settings_block"
+  },
+  {
+    "en": "Fetch Domain Allowlist",
+    "src": "settings_block"
+  },
+  {
+    "en": "Domains that Agent can fetch from automatically. Use '*' for all domains, '*.example.com' for wildcard subdomains.",
+    "src": "settings_block"
+  },
+  {
+    "en": "Edit Fetch Domain Allowlist, one domain per line",
+    "src": "settings_block"
+  },
+  {
+    "en": " (your team's allowlist also applies)",
+    "src": "settings_block"
+  },
+  {
+    "en": "Add paths or globs (for example, /tmp/*)",
+    "src": "settings_block"
+  },
+  {
+    "en": "MCP Tools Protection",
+    "src": "settings_block"
+  },
+  {
+    "en": "You can configure Shell, MCP, Fetch, and Read allowlists for Auto mode. However, Auto works well without these.",
+    "src": "settings_block"
+  },
+  {
+    "en": "You can configure Shell, MCP and Fetch allowlists for Auto mode. However, Auto works well without these.",
+    "src": "settings_block"
+  },
+  {
+    "en": "Allowlist Options",
+    "src": "settings_block"
+  },
+  {
+    "en": "Run Mode Disabled by Team Admin",
+    "src": "settings_block"
+  },
+  {
+    "en": "Run Mode Controlled by Team Admin (Sandbox Enabled)",
+    "src": "settings_block"
+  },
+  {
+    "en": "Run Mode Controlled by Team Admin",
+    "src": "settings_block"
+  },
+  {
+    "en": "Sandboxing is disabled by your admin.",
+    "src": "settings_block"
+  },
+  {
+    "en": "Use your skills with Cloud Agents",
+    "src": "settings_block"
+  },
+  {
+    "en": "Sync your local skills to use them with Cloud Agents. Any changes will update automatically.",
+    "src": "settings_block"
+  },
+  {
+    "en": "Sync",
+    "src": "settings_block"
+  },
+  {
+    "en": "Not now",
+    "src": "settings_block"
+  },
+  {
+    "en": "Syncing your skills…",
+    "src": "settings_block"
+  },
+  {
+    "en": "Moving your skills back to this machine…",
+    "src": "settings_block"
+  },
+  {
+    "en": "Cancel",
+    "src": "settings_block"
+  },
+  {
+    "en": "Couldn't finish syncing your skills",
+    "src": "settings_block"
+  },
+  {
+    "en": "Couldn't finish moving your skills back",
+    "src": "settings_block"
+  },
+  {
+    "en": "Your local skills are unchanged. Cancel, then try again.",
+    "src": "settings_block"
+  },
+  {
+    "en": "Your synced skills are unchanged. Cancel, then try again.",
+    "src": "settings_block"
+  },
+  {
+    "en": "Skills synced. Manage setting ",
+    "src": "settings_block"
+  },
+  {
+    "en": "Disabled by your team admin.",
+    "src": "settings_block"
+  },
+  {
+    "en": "Moving your skills. This takes a moment.",
+    "src": "settings_block"
+  },
+  {
+    "en": "The last move didn't finish. Cancel it to try again.",
+    "src": "settings_block"
+  },
+  {
+    "en": "Sync stopped at",
+    "src": "settings_block"
+  },
+  {
+    "en": "Restore stopped at",
+    "src": "settings_block"
+  },
+  {
+    "en": "Syncing",
+    "src": "settings_block"
+  },
+  {
+    "en": "Restoring",
+    "src": "settings_block"
+  },
+  {
+    "en": "Auto-Accept Web Search",
+    "src": "settings_block"
+  },
+  {
+    "en": "Enabled by Run Everything Auto-Run Mode: Agent bypasses approval prompts for tools including Web Search.",
+    "src": "settings_block"
+  },
+  {
+    "en": "Skip approval dialog; Agent may run web searches automatically",
+    "src": "settings_block"
+  },
+  {
+    "en": "Enabled by Run Everything Auto-Run Mode.",
+    "src": "settings_block"
+  },
+  {
+    "en": "Wait indefinitely to authenticate when prompted. When off, skip authentication prompts after 30 seconds.",
+    "src": "settings_block"
+  },
+  {
+    "en": "Custom words that submit a voice prompt. Spaces and punctuation are ignored.",
+    "src": "settings_block"
+  },
+  {
+    "en": "Words that send your prompt while you dictate. Voice chats ignore them.",
+    "src": "settings_block"
+  },
+  {
+    "en": "Voice mode submit keywords must be single words without spaces or punctuation; duplicates, spaces, and empty entries are removed automatically",
+    "src": "settings_block"
+  },
+  {
+    "en": "Steer",
+    "src": "settings_block"
+  },
+  {
+    "en": "Steer the agent without stopping it",
+    "src": "settings_block"
+  },
+  {
+    "en": "Interrupt",
+    "src": "settings_block"
+  },
+  {
+    "en": "Stop the agent and send the message",
+    "src": "settings_block"
+  },
+  {
+    "en": "Queue",
+    "src": "settings_block"
+  },
+  {
+    "en": "Send after Agent finishes",
+    "src": "settings_block"
+  },
+  {
+    "en": "Ctrl + ",
+    "src": "settings_block"
+  },
+  {
+    "en": "Default Model",
+    "src": "settings_block"
+  },
+  {
+    "en": "What model new agents use by default",
+    "src": "settings_block"
+  },
+  {
+    "en": "Last Used",
+    "src": "settings_block"
+  },
+  {
+    "en": "Choose the default behavior of messages sent while Agent is working",
+    "src": "settings_block"
+  },
+  {
+    "en": "Choose the default behavior of messages sent from the queue",
+    "src": "settings_block"
+  },
+  {
+    "en": "Allow agent to switch to modes like Plan or Debug without asking. When off,",
+    "src": "settings_block"
+  },
+  {
+    "en": "Applying Changes",
+    "src": "settings_block"
+  },
+  {
+    "en": "Show inline diff decorations in the editor instead of only showing changes in the review panel",
+    "src": "settings_block"
+  },
+  {
+    "en": "Jump to Next Diff on Accept",
+    "src": "settings_block"
+  },
+  {
+    "en": "Automatically format files when the agent finishes",
+    "src": "settings_block"
+  },
+  {
+    "en": "Use the legacy terminal tool in agent mode, for use on systems with unsupported shell configurations",
+    "src": "settings_block"
+  },
+  {
+    "en": "Show the Add to Chat button when selecting code",
+    "src": "settings_block"
+  },
+  {
+    "en": "Show an Open worktree link in the Terminal when the Agent works in a worktree",
+    "src": "settings_block"
+  },
+  {
+    "en": "Third-Party Imports",
+    "src": "settings_block"
+  },
+  {
+    "en": "Sync chats and continue them in ",
+    "src": "settings_block"
+  },
+  {
+    "en": "Sandbox",
+    "src": "settings_block"
+  },
+  {
+    "en": "Allowlist",
+    "src": "settings_block"
+  },
+  {
+    "en": "Continue",
+    "src": "settings_block"
+  },
+  {
+    "en": "Agents",
+    "src": "settings_tab"
+  },
+  {
+    "en": "Please open a folder to use background agents.",
+    "src": "settings_block"
+  },
+  {
+    "en": "Background agents only work in folders with a git repository. Please open a folder that contains a git repository to use this feature.",
+    "src": "settings_block"
+  },
+  {
+    "en": "Failed to get Slack install URL",
+    "src": "settings_block"
+  },
+  {
+    "en": "Reconnect",
+    "src": "settings_block"
+  },
+  {
+    "en": "Connect",
+    "src": "settings_block"
+  },
+  {
+    "en": "Loading",
+    "src": "settings_block"
+  },
+  {
+    "en": "Loading Cloud Agents settings...",
+    "src": "settings_block"
+  },
+  {
+    "en": "Cloud Agents",
+    "src": "settings_tab"
+  },
+  {
+    "en": "Loading Cloud Agents settings",
+    "src": "settings_block"
+  },
+  {
+    "en": "Cloud Agents Unavailable",
+    "src": "settings_block"
+  },
+  {
+    "en": "Cloud Agents require data storage to function.",
+    "src": "settings_block"
+  },
+  {
+    "en": "Open Privacy Settings",
+    "src": "settings_block"
+  },
+  {
+    "en": "Cloud Agents are not available when your privacy mode is set to disable data storage. To use Cloud Agents, please update your privacy settings to allow data storage.",
+    "src": "settings_block"
+  },
+  {
+    "en": "Privacy Mode Enabled",
+    "src": "settings_block"
+  },
+  {
+    "en": "Get Started",
+    "src": "settings_block"
+  },
+  {
+    "en": "Cloud Agents require a Git repository in an open folder.",
+    "src": "settings_block"
+  },
+  {
+    "en": "Open Folder",
+    "src": "settings_block"
+  },
+  {
+    "en": "Open a Git repository",
+    "src": "settings_block"
+  },
+  {
+    "en": "Manage Settings",
+    "src": "settings_block"
+  },
+  {
+    "en": "Connect GitHub/GitLab, manage team and user settings, and configure environments",
+    "src": "settings_block"
+  },
+  {
+    "en": "Open",
+    "src": "settings_block"
+  },
+  {
+    "en": "Connect Slack",
+    "src": "settings_block"
+  },
+  {
+    "en": "Work with Cloud Agents from Slack",
+    "src": "settings_block"
+  },
+  {
+    "en": "Integrations",
+    "src": "settings_block"
+  },
+  {
+    "en": "An organization policy turns off updates on this device.",
+    "src": "settings_block"
+  },
+  {
+    "en": "An organization policy turns off automatic update checks on this device. Use Check for Updates to get new versions.",
+    "src": "settings_block"
+  },
+  {
+    "en": "Early Access",
+    "src": "settings_block"
+  },
+  {
+    "en": "Nightly",
+    "src": "settings_block"
+  },
+  {
+    "en": "Dogfood",
+    "src": "settings_block"
+  },
+  {
+    "en": "Candidate",
+    "src": "settings_block"
+  },
+  {
+    "en": "Update Access is managed by internal release-track policy.",
+    "src": "settings_block"
+  },
+  {
+    "en": "Automatic Updates",
+    "src": "settings_block"
+  },
+  {
+    "en": "By default, get notifications for stable updates. In Early Access, pre-release builds may be unstable for production work.",
+    "src": "settings_block"
+  },
+  {
+    "en": "Enterprise users can only be notified on stable updates.",
+    "src": "settings_block"
+  },
+  {
+    "en": "Updates Managed by Organization Policy",
+    "src": "settings_block"
+  },
+  {
+    "en": "Updates will apply automatically on quit",
+    "src": "settings_block"
+  },
+  {
+    "en": "This track will download and install updates automatically whenever",
+    "src": "settings_block"
+  },
+  {
+    "en": "Turn Off Private Inference",
+    "src": "settings_block"
+  },
+  {
+    "en": "Turn On Private Inference",
+    "src": "settings_block"
+  },
+  {
+    "en": "Turn Off Private Inference?",
+    "src": "settings_block"
+  },
+  {
+    "en": "Turn Off and Restart",
+    "src": "settings_block"
+  },
+  {
+    "en": "Turn On Private Inference?",
+    "src": "settings_block"
+  },
+  {
+    "en": "Turn On and Restart",
+    "src": "settings_block"
+  },
+  {
+    "en": "Beta",
+    "src": "settings_tab"
+  },
+  {
+    "en": "Restart required",
+    "src": "settings_block"
+  },
+  {
+    "en": "Restart Now",
+    "src": "settings_block"
+  },
+  {
+    "en": "Agents Window Type",
+    "src": "settings_block"
+  },
+  {
+    "en": "Private Inference Implementation (Experimental)",
+    "src": "settings_block"
+  },
+  {
+    "en": "Local agent runtime",
+    "src": "settings_block"
+  },
+  {
+    "en": "Desktop Bridge",
+    "src": "settings_block"
+  },
+  {
+    "en": "Enable the",
+    "src": "settings_block"
+  },
+  {
+    "en": "CLI command, which lists and sends messages to agent threads open in this desktop app. Restart ",
+    "src": "settings_block"
+  },
+  {
+    "en": "Allow CLI to access desktop agents",
+    "src": "settings_block"
+  },
+  {
+    "en": "Off",
+    "src": "settings_block"
+  },
+  {
+    "en": "Browser Tab",
+    "src": "settings_block"
+  },
+  {
+    "en": "Browser Mode",
+    "src": "settings_block"
+  },
+  {
+    "en": "Automatically open localhost links in the Browser Tab",
+    "src": "settings_block"
+  },
+  {
+    "en": "Automatically open http and https links in the Browser Tab",
+    "src": "settings_block"
+  },
+  {
+    "en": "Warning",
+    "src": "settings_block"
+  },
+  {
+    "en": "API requests",
+    "src": "settings_block"
+  },
+  {
+    "en": "Agent requests",
+    "src": "settings_block"
+  },
+  {
+    "en": "Training telemetry",
+    "src": "settings_block"
+  },
+  {
+    "en": "Authentication",
+    "src": "settings_block"
+  },
+  {
+    "en": "Authentication UI (login page)",
+    "src": "settings_block"
+  },
+  {
+    "en": "Extension marketplace",
+    "src": "settings_block"
+  },
+  {
+    "en": "Marketplace CDN",
+    "src": "settings_block"
+  },
+  {
+    "en": "Client updates",
+    "src": "settings_block"
+  },
+  {
+    "en": "Ping",
+    "src": "settings_block"
+  },
+  {
+    "en": "Chat",
+    "src": "settings_block"
+  },
+  {
+    "en": "Agent",
+    "src": "settings_block"
+  },
+  {
+    "en": "Marketplace",
+    "src": "settings_block"
+  },
+  {
+    "en": "Authentication UI",
+    "src": "settings_block"
+  },
+  {
+    "en": "Agent Endpoint",
+    "src": "settings_block"
+  },
+  {
+    "en": "Downloads",
+    "src": "settings_block"
+  },
+  {
+    "en": "CDN",
+    "src": "settings_block"
+  },
+  {
+    "en": "Not run",
+    "src": "settings_block"
+  },
+  {
+    "en": "Running",
+    "src": "settings_block"
+  },
+  {
+    "en": "Success",
+    "src": "settings_block"
+  },
+  {
+    "en": "Failed",
+    "src": "settings_block"
+  },
+  {
+    "en": "No response",
+    "src": "settings_block"
+  },
+  {
+    "en": "Start",
+    "src": "settings_block"
+  },
+  {
+    "en": "Google Trust Services",
+    "src": "settings_block"
+  },
+  {
+    "en": "Amazon RSA",
+    "src": "settings_block"
+  },
+  {
+    "en": "Skipped: this build has no extension marketplace",
+    "src": "settings_block"
+  },
+  {
+    "en": "ERROR",
+    "src": "settings_block"
+  },
+  {
+    "en": "Streaming responses are being buffered by a proxy in your network environment",
+    "src": "settings_block"
+  },
+  {
+    "en": "Starting stream",
+    "src": "settings_block"
+  },
+  {
+    "en": "Pushing first message",
+    "src": "settings_block"
+  },
+  {
+    "en": "Pushing next message",
+    "src": "settings_block"
+  },
+  {
+    "en": "HTTP/1.1 SSE responses are being buffered by a proxy in your network environment",
+    "src": "settings_block"
+  },
+  {
+    "en": "Bidirectional streaming is not supported by the http2 proxy in your network environment",
+    "src": "settings_block"
+  },
+  {
+    "en": "GET",
+    "src": "settings_block"
+  },
+  {
+    "en": "Error: No response",
+    "src": "settings_block"
+  },
+  {
+    "en": "No response from DNS lookup",
+    "src": "settings_block"
+  },
+  {
+    "en": "Network",
+    "src": "settings_tab"
+  },
+  {
+    "en": "HTTP/2 is recommended for low-latency streaming. In some corporate proxy and VPN environments, the compatibility mode may need to be lowered.",
+    "src": "settings_block"
+  },
+  {
+    "en": "These domains must be accessible for ",
+    "src": "settings_block"
+  },
+  {
+    "en": "Copied",
+    "src": "settings_block"
+  },
+  {
+    "en": "Copy Domains",
+    "src": "settings_block"
+  },
+  {
+    "en": "Hide",
+    "src": "settings_block"
+  },
+  {
+    "en": "Show",
+    "src": "settings_block"
+  },
+  {
+    "en": "Required domains",
+    "src": "settings_block"
+  },
+  {
+    "en": "Check network connectivity to all ",
+    "src": "settings_block"
+  },
+  {
+    "en": "Running Diagnostic",
+    "src": "settings_block"
+  },
+  {
+    "en": "Run Diagnostic",
+    "src": "settings_block"
+  },
+  {
+    "en": "Copy results",
+    "src": "settings_block"
+  },
+  {
+    "en": "Hide Logs",
+    "src": "settings_block"
+  },
+  {
+    "en": "Show Logs",
+    "src": "settings_block"
+  },
+  {
+    "en": "Network diagnostics",
+    "src": "settings_block"
+  },
+  {
+    "en": "NetworkDiagnostics: run failed",
+    "src": "settings_block"
+  },
+  {
+    "en": "No local overrides are set. Feature flag, experiment, and dynamic config values all come from Statsig.",
+    "src": "settings_block"
+  },
+  {
+    "en": "Feature Flags",
+    "src": "settings_block"
+  },
+  {
+    "en": "Reset All Feature Flag Overrides",
+    "src": "settings_block"
+  },
+  {
+    "en": "Reset",
+    "src": "settings_block"
+  },
+  {
+    "en": "Escape",
+    "src": "settings_block"
+  },
+  {
+    "en": "Mirror VS Code RPCs into the DevTools Network tab and record local performance marks. Adds overhead, so leave it off unless you're debugging.",
+    "src": "settings_block"
+  },
+  {
+    "en": "Log extension host RPC messages to JSON files viewable in Perfetto for performance analysis. Requires a restart to take effect.",
+    "src": "settings_block"
+  },
+  {
+    "en": "RPC Log Folder",
+    "src": "settings_block"
+  },
+  {
+    "en": "Optional folder for RPC logs (defaults to logs/exthost).",
+    "src": "settings_block"
+  },
+  {
+    "en": "Optional folder for RPC logs (defaults to logs/exthost)",
+    "src": "settings_block"
+  },
+  {
+    "en": "Development",
+    "src": "settings_block"
+  },
+  {
+    "en": "Show View Zone When Preview Box Is Clipped",
+    "src": "settings_block"
+  },
+  {
+    "en": "Show a view zone when the preview box is clipped",
+    "src": "settings_block"
+  },
+  {
+    "en": "Disposable Tracking",
+    "src": "settings_block"
+  },
+  {
+    "en": "Solid Dev Tools",
+    "src": "settings_block"
+  },
+  {
+    "en": "Enable Solid Dev Tools",
+    "src": "settings_block"
+  },
+  {
+    "en": "React DevTools",
+    "src": "settings_block"
+  },
+  {
+    "en": "Load React Developer Tools so Chrome DevTools shows the Components and Profiler tabs. It slows every React commit, so it's off by default. Restarts",
+    "src": "settings_block"
+  },
+  {
+    "en": "React Performance Tracks",
+    "src": "settings_block"
+  },
+  {
+    "en": "Show React's component render tracks in the Chrome DevTools Performance panel. They cost time on every commit even when nothing is recording, so turn them on only to profile. Reloads the window.",
+    "src": "settings_block"
+  },
+  {
+    "en": "Leak Detection",
+    "src": "settings_block"
+  },
+  {
+    "en": "Enable leak detection console output",
+    "src": "settings_block"
+  },
+  {
+    "en": "Force View Zones",
+    "src": "settings_block"
+  },
+  {
+    "en": "Force the display of view zones in the editor",
+    "src": "settings_block"
+  },
+  {
+    "en": "Embedding Model",
+    "src": "settings_block"
+  },
+  {
+    "en": "Select your preferred embedding model. Delete your index and reload to use it.",
+    "src": "settings_block"
+  },
+  {
+    "en": "Cpp Control Token",
+    "src": "settings_block"
+  },
+  {
+    "en": "Control tokens control how likely the model is to produce no-ops. Will be replaced with auto-selection",
+    "src": "settings_block"
+  },
+  {
+    "en": "Dev login failed. Try dev start backend.",
+    "src": "settings_block"
+  },
+  {
+    "en": "Dev Auto Login (Free)",
+    "src": "settings_block"
+  },
+  {
+    "en": "Dev Login (Free)",
+    "src": "settings_block"
+  },
+  {
+    "en": "Login with Free for local development",
+    "src": "settings_block"
+  },
+  {
+    "en": "Free Login",
+    "src": "settings_block"
+  },
+  {
+    "en": "Dev Auto Login (Pro Trial)",
+    "src": "settings_block"
+  },
+  {
+    "en": "Dev Login (Pro Trial)",
+    "src": "settings_block"
+  },
+  {
+    "en": "Login with Pro Trial for local development",
+    "src": "settings_block"
+  },
+  {
+    "en": "Pro Trial Login",
+    "src": "settings_block"
+  },
+  {
+    "en": "Dev Auto Login (Pro)",
+    "src": "settings_block"
+  },
+  {
+    "en": "Dev Login (Pro)",
+    "src": "settings_block"
+  },
+  {
+    "en": "Login with Pro plan for local development",
+    "src": "settings_block"
+  },
+  {
+    "en": "Pro Login",
+    "src": "settings_block"
+  },
+  {
+    "en": "Dev Auto Login (Pro Plus Trial)",
+    "src": "settings_block"
+  },
+  {
+    "en": "Dev Login (Pro Plus Trial)",
+    "src": "settings_block"
+  },
+  {
+    "en": "Login with Pro Plus Trial for local development",
+    "src": "settings_block"
+  },
+  {
+    "en": "Pro Plus Trial Login",
+    "src": "settings_block"
+  },
+  {
+    "en": "Dev Auto Login (Pro Plus)",
+    "src": "settings_block"
+  },
+  {
+    "en": "Dev Login (Pro Plus)",
+    "src": "settings_block"
+  },
+  {
+    "en": "Login with Pro Plus for local development",
+    "src": "settings_block"
+  },
+  {
+    "en": "Pro Plus Login",
+    "src": "settings_block"
+  },
+  {
+    "en": "Dev Auto Login (Ultra)",
+    "src": "settings_block"
+  },
+  {
+    "en": "Dev Login (Ultra)",
+    "src": "settings_block"
+  },
+  {
+    "en": "Login with Ultra plan for local development",
+    "src": "settings_block"
+  },
+  {
+    "en": "Ultra Login",
+    "src": "settings_block"
+  },
+  {
+    "en": "Dev Auto Login (Enterprise)",
+    "src": "settings_block"
+  },
+  {
+    "en": "Dev Login (Enterprise)",
+    "src": "settings_block"
+  },
+  {
+    "en": "Login with Enterprise (team) for local development",
+    "src": "settings_block"
+  },
+  {
+    "en": "Enterprise Login",
+    "src": "settings_block"
+  },
+  {
+    "en": "Dev Auto Login (Fake Tokens for Testing)",
+    "src": "settings_block"
+  },
+  {
+    "en": "All Files",
+    "src": "settings_block"
+  },
+  {
+    "en": "Completion Sound",
+    "src": "settings_block"
+  },
+  {
+    "en": "Play a sound when agents finish or need attention",
+    "src": "settings_block"
+  },
+  {
+    "en": "Choose Custom Sound...",
+    "src": "settings_block"
+  },
+  {
+    "en": "Preview",
+    "src": "settings_block"
+  },
+  {
+    "en": "Default Sound",
+    "src": "settings_block"
+  },
+  {
+    "en": "Reset to default sound",
+    "src": "settings_block"
+  },
+  {
+    "en": "Upgrade",
+    "src": "settings_block"
+  },
+  {
+    "en": "Verify Extension Signatures",
+    "src": "settings_block"
+  },
+  {
+    "en": "Editor",
+    "src": "settings_block"
+  },
+  {
+    "en": "Window Layout",
+    "src": "settings_block"
+  },
+  {
+    "en": "Open chat as editor tabs is unavailable while non-chat content is placed in the Secondary Side Bar.",
+    "src": "settings_block"
+  },
+  {
+    "en": "Compact",
+    "src": "settings_block"
+  },
+  {
+    "en": "Balanced",
+    "src": "settings_block"
+  },
+  {
+    "en": "Detailed",
+    "src": "settings_block"
+  },
+  {
+    "en": "Breadcrumb",
+    "src": "settings_block"
+  },
+  {
+    "en": "Island",
+    "src": "settings_block"
+  },
+  {
+    "en": "Layout",
+    "src": "settings_block"
+  },
+  {
+    "en": "Switch between Agent and Editor default layouts",
+    "src": "settings_block"
+  },
+  {
+    "en": "Conversation Density",
+    "src": "settings_block"
+  },
+  {
+    "en": "Choose how much detail Agent tool calls show in the conversation",
+    "src": "settings_block"
+  },
+  {
+    "en": "Title Bar",
+    "src": "settings_block"
+  },
+  {
+    "en": "Show title bar in agent layout",
+    "src": "settings_block"
+  },
+  {
+    "en": "Status Bar",
+    "src": "settings_block"
+  },
+  {
+    "en": "Show status bar at the bottom of the window",
+    "src": "settings_block"
+  },
+  {
+    "en": "Review Control Location",
+    "src": "settings_block"
+  },
+  {
+    "en": "Show inline diff review controls in top level breadcrumbs or floating island",
+    "src": "settings_block"
+  },
+  {
+    "en": "Auto-Hide Editor When Empty",
+    "src": "settings_block"
+  },
+  {
+    "en": "When all editors are closed, hide the editor area and maximize chat",
+    "src": "settings_block"
+  },
+  {
+    "en": "Open Chat as Editor Tabs",
+    "src": "settings_block"
+  },
+  {
+    "en": "Show chats as editor tabs inside the chat area instead of the legacy stacked view",
+    "src": "settings_block"
+  },
+  {
+    "en": "Are you sure? This replaces your settings and extensions with your vscode ones. This cannot be undone.",
+    "src": "settings_block"
+  },
+  {
+    "en": "Don’t ask again",
+    "src": "settings_block"
+  },
+  {
+    "en": "Don’t Ask Again",
+    "src": "settings_block"
+  },
+  {
+    "en": "About Allowlist",
+    "src": "settings_block"
+  },
+  {
+    "en": "Run Everything Mode Warning",
+    "src": "settings_block"
+  },
+  {
+    "en": "Preferences",
+    "src": "settings_block"
+  },
+  {
+    "en": "Editor Settings",
+    "src": "settings_block"
+  },
+  {
+    "en": "Configure font, formatting, minimap and more",
+    "src": "settings_block"
+  },
+  {
+    "en": "Keyboard Shortcuts",
+    "src": "settings_block"
+  },
+  {
+    "en": "Configure keyboard shortcuts",
+    "src": "settings_block"
+  },
+  {
+    "en": "VS Code import completed!",
+    "src": "settings_block"
+  },
+  {
+    "en": "Import Settings from VS Code",
+    "src": "settings_block"
+  },
+  {
+    "en": "Import settings, extensions, and keybindings from VS Code",
+    "src": "settings_block"
+  },
+  {
+    "en": "Importing",
+    "src": "settings_block"
+  },
+  {
+    "en": "Import",
+    "src": "settings_block"
+  },
+  {
+    "en": "Confirm VS Code import",
+    "src": "settings_block"
+  },
+  {
+    "en": "Confirm",
+    "src": "settings_block"
+  },
+  {
+    "en": "See warnings and tips that you’ve hidden",
+    "src": "settings_block"
+  },
+  {
+    "en": "Switch Privacy Mode?",
+    "src": "settings_block"
+  },
+  {
+    "en": "You won’t be able to switch back to Privacy Mode (Legacy).",
+    "src": "settings_block"
+  },
+  {
+    "en": "Switch",
+    "src": "settings_block"
+  },
+  {
+    "en": "Failed to update privacy settings",
+    "src": "settings_block"
+  },
+  {
+    "en": "OK",
+    "src": "settings_block"
+  },
+  {
+    "en": "Share Data",
+    "src": "settings_block"
+  },
+  {
+    "en": "Improve ",
+    "src": "settings_block"
+  },
+  {
+    "en": "Privacy Mode",
+    "src": "settings_block"
+  },
+  {
+    "en": "No training. Code may be stored for Background Agent and other features.",
+    "src": "settings_block"
+  },
+  {
+    "en": "Privacy Mode (Legacy)",
+    "src": "settings_block"
+  },
+  {
+    "en": "No training and no storage. Background Agent and other features that require code storage will be disabled.",
+    "src": "settings_block"
+  },
+  {
+    "en": "Data Sharing Enabled",
+    "src": "settings_block"
+  },
+  {
+    "en": "Your prompts, edits and other usage data will be stored and trained on by",
+    "src": "settings_block"
+  },
+  {
+    "en": "Updating privacy settings",
+    "src": "settings_block"
+  },
+  {
+    "en": "Configure",
+    "src": "settings_block"
+  },
+  {
+    "en": "Privacy Mode (Legacy) is enabled. Cloud Agents and some features are not available.",
+    "src": "settings_block"
+  },
+  {
+    "en": "Learn more about Data Sharing.",
+    "src": "settings_block"
+  },
+  {
+    "en": "Sharing will activate in ",
+    "src": "settings_block"
+  },
+  {
+    "en": "Log Out",
+    "src": "settings_block"
+  },
+  {
+    "en": "General",
+    "src": "settings_tab"
+  },
+  {
+    "en": "Copy sign in link",
+    "src": "settings_block"
+  },
+  {
+    "en": "Sign in link copied to clipboard",
+    "src": "settings_block"
+  },
+  {
+    "en": "Failed to copy to clipboard:",
+    "src": "settings_block"
+  },
+  {
+    "en": "Failed to copy link to clipboard",
+    "src": "settings_block"
+  },
+  {
+    "en": "Account",
+    "src": "settings_block"
+  },
+  {
+    "en": "Sign In",
+    "src": "settings_block"
+  },
+  {
+    "en": "Sign in to get started with ",
+    "src": "settings_block"
+  },
+  {
+    "en": "'s AI features",
+    "src": "settings_block"
+  },
+  {
+    "en": "Manage your account and billing",
+    "src": "settings_block"
+  },
+  {
+    "en": "Open Account",
+    "src": "settings_block"
+  },
+  {
+    "en": "Invite Team Members",
+    "src": "settings_block"
+  },
+  {
+    "en": "Accelerate development, shared knowledge, and context across your team",
+    "src": "settings_block"
+  },
+  {
+    "en": "Invite",
+    "src": "settings_block"
+  },
+  {
+    "en": "Startup",
+    "src": "settings_block"
+  },
+  {
+    "en": "Tips",
+    "src": "settings_block"
+  },
+  {
+    "en": "Show rotating tips on the empty screen",
+    "src": "settings_block"
+  },
+  {
+    "en": "Window Restoration",
+    "src": "settings_block"
+  },
+  {
+    "en": "Controls which windows ",
+    "src": "settings_block"
+  },
+  {
+    "en": "Continue Interrupted Agents",
+    "src": "settings_block"
+  },
+  {
+    "en": "Automatically resume working on agents and their subagents after a reload or restart",
+    "src": "settings_block"
+  },
+  {
+    "en": "Notifications",
+    "src": "settings_block"
+  },
+  {
+    "en": "System Notifications",
+    "src": "settings_block"
+  },
+  {
+    "en": "Show system notifications when Agent completes or needs attention",
+    "src": "settings_block"
+  },
+  {
+    "en": "Warning Notifications",
+    "src": "settings_block"
+  },
+  {
+    "en": "Show notifications for less urgent issues",
+    "src": "settings_block"
+  },
+  {
+    "en": "Menu Bar Icon",
+    "src": "settings_block"
+  },
+  {
+    "en": "System Tray Icon",
+    "src": "settings_block"
+  },
+  {
+    "en": "Open Settings",
+    "src": "settings_block"
+  },
+  {
+    "en": "Failed to request notification permission",
+    "src": "settings_block"
+  },
+  {
+    "en": "Choose Origin (cursor.com/codebase) or GitHub for GitHub pull request links on web and desktop",
+    "src": "settings_block"
+  },
+  {
+    "en": "Choose Origin (cursor.com/codebase), GitHub, or Graphite for pull request links on web and desktop",
+    "src": "settings_block"
+  },
+  {
+    "en": "Team Default",
+    "src": "settings_block"
+  },
+  {
+    "en": "Origin",
+    "src": "settings_block"
+  },
+  {
+    "en": "Graphite",
+    "src": "settings_block"
+  },
+  {
+    "en": "Default Browser",
+    "src": "settings_block"
+  },
+  {
+    "en": "Failed to save",
+    "src": "settings_block"
+  },
+  {
+    "en": "Manage Origin Settings",
+    "src": "settings_block"
+  },
+  {
+    "en": "Open Origin Settings",
+    "src": "settings_block"
+  },
+  {
+    "en": "Maximum number of ",
+    "src": "settings_block"
+  },
+  {
+    "en": "Maximum worktree count",
+    "src": "settings_block"
+  },
+  {
+    "en": "Maximum total size in GB across all ",
+    "src": "settings_block"
+  },
+  {
+    "en": "Maximum total worktree size in gigabytes",
+    "src": "settings_block"
+  },
+  {
+    "en": "Source repository unknown",
+    "src": "settings_block"
+  },
+  {
+    "en": "Untitled agent",
+    "src": "settings_block"
+  },
+  {
+    "en": "Created timestamp unavailable",
+    "src": "settings_block"
+  },
+  {
+    "en": "Timestamp unavailable",
+    "src": "settings_block"
+  },
+  {
+    "en": "Source Control",
+    "src": "settings_tab"
+  },
+  {
+    "en": "Agent Review",
+    "src": "settings_block"
+  },
+  {
+    "en": "Start Agent Review on Commit",
+    "src": "settings_block"
+  },
+  {
+    "en": "Automatically review your changes for issues after each commit",
+    "src": "settings_block"
+  },
+  {
+    "en": "Include Submodules in Agent Review",
+    "src": "settings_block"
+  },
+  {
+    "en": "Include changes from Git submodules in the review",
+    "src": "settings_block"
+  },
+  {
+    "en": "Include Untracked Files in Agent Review",
+    "src": "settings_block"
+  },
+  {
+    "en": "Include untracked files (new files not yet added to Git) in the review",
+    "src": "settings_block"
+  },
+  {
+    "en": "Default Approach",
+    "src": "settings_block"
+  },
+  {
+    "en": "Choose between quick or more thorough, higher-cost analysis",
+    "src": "settings_block"
+  },
+  {
+    "en": "Prefix for new branches created by Agent (e.g., cursor/, username/)",
+    "src": "settings_block"
+  },
+  {
+    "en": "TypeScript and Python",
+    "src": "settings_block"
+  },
+  {
+    "en": "CPP and auto-imports are temporarily disabled",
+    "src": "settings_block"
+  },
+  {
+    "en": "CPP is temporarily disabled",
+    "src": "settings_block"
+  },
+  {
+    "en": "Auto-imports are temporarily disabled",
+    "src": "settings_block"
+  },
+  {
+    "en": " Tab",
+    "src": "settings_block"
+  },
+  {
+    "en": "Partial Accepts",
+    "src": "settings_block"
+  },
+  {
+    "en": "Suggestions While Commenting",
+    "src": "settings_block"
+  },
+  {
+    "en": "Allow Tab to trigger while in a comment region",
+    "src": "settings_block"
+  },
+  {
+    "en": "Whitespace-Only Suggestions",
+    "src": "settings_block"
+  },
+  {
+    "en": "Suggest edits like new lines and indentation that modify whitespace only",
+    "src": "settings_block"
+  },
+  {
+    "en": "Imports",
+    "src": "settings_block"
+  },
+  {
+    "en": "Auto Import for Python",
+    "src": "settings_block"
+  },
+  {
+    "en": "BETA",
+    "src": "settings_block"
+  },
+  {
+    "en": "Enable auto import for Python. This is a beta feature.",
+    "src": "settings_block"
+  },
+  {
+    "en": "Ignored Files",
+    "src": "settings_block"
+  },
+  {
+    "en": "Glob patterns for files where ",
+    "src": "settings_block"
+  },
+  {
+    "en": " Tab will not suggest",
+    "src": "settings_block"
+  },
+  {
+    "en": "Tab",
+    "src": "settings_tab"
+  },
+  {
+    "en": "Files to exclude from indexing in addition to .gitignore.",
+    "src": "settings_block"
+  },
+  {
+    "en": "Team-Level Repository Control",
+    "src": "settings_block"
+  },
+  {
+    "en": "Disable AI features in specific repositories based on file pattern",
+    "src": "settings_block"
+  },
+  {
+    "en": "Edit",
+    "src": "settings_block"
+  },
+  {
+    "en": "Index Repositories for Instant Grep",
+    "src": "settings_block"
+  },
+  {
+    "en": "Automatically index repositories to speed up Grep searches. All data is stored locally.",
+    "src": "settings_block"
+  },
+  {
+    "en": "Codebase options",
+    "src": "settings_block"
+  },
+  {
+    "en": "Model name looks like a URL or secret. Please enter only the model name.",
+    "src": "settings_block"
+  },
+  {
+    "en": "Pro ",
+    "src": "settings_block"
+  },
+  {
+    "en": "Pro+ Trial ",
+    "src": "settings_block"
+  },
+  {
+    "en": "Ultra ",
+    "src": "settings_block"
+  },
+  {
+    "en": "Enterprise ",
+    "src": "settings_block"
+  },
+  {
+    "en": "Pro Trial ",
+    "src": "settings_block"
+  },
+  {
+    "en": "Student ",
+    "src": "settings_block"
+  },
+  {
+    "en": "Express ",
+    "src": "settings_block"
+  },
+  {
+    "en": "Premium ",
+    "src": "settings_block"
+  },
+  {
+    "en": "Plus ",
+    "src": "settings_block"
+  },
+  {
+    "en": "Super ",
+    "src": "settings_block"
+  },
+  {
+    "en": "Show less",
+    "src": "settings_block"
+  },
+  {
+    "en": "Add or search model",
+    "src": "settings_block"
+  },
+  {
+    "en": "Refreshing model list",
+    "src": "settings_block"
+  },
+  {
+    "en": "Refresh model list",
+    "src": "settings_block"
+  },
+  {
+    "en": "No models available",
+    "src": "settings_block"
+  },
+  {
+    "en": "Add Custom Model",
+    "src": "settings_block"
+  },
+  {
+    "en": "Custom model name",
+    "src": "settings_block"
+  },
+  {
+    "en": "Enter model name",
+    "src": "settings_block"
+  },
+  {
+    "en": "Add",
+    "src": "settings_block"
+  },
+  {
+    "en": "Models",
+    "src": "settings_tab"
+  },
+  {
+    "en": "Reset to default",
+    "src": "settings_block"
+  },
+  {
+    "en": "Disable",
+    "src": "settings_block"
+  },
+  {
+    "en": "Disabled",
+    "src": "settings_block"
+  },
+  {
+    "en": "Inherit from parent",
+    "src": "settings_block"
+  },
+  {
+    "en": "Subagent model overrides will only be used in Max Mode",
+    "src": "settings_block"
+  },
+  {
+    "en": "Default chooses an Explore model based on availability and cost",
+    "src": "settings_block"
+  },
+  {
+    "en": "Max Mode required",
+    "src": "settings_block"
+  },
+  {
+    "en": "About the default Explore model",
+    "src": "settings_block"
+  },
+  {
+    "en": "Configure gateway",
+    "src": "settings_block"
+  },
+  {
+    "en": "Private Inference sends requests to your organization's inference gateway. Enter your API key for it.",
+    "src": "settings_block"
+  },
+  {
+    "en": "Private Inference sends requests to your organization's inference gateway.",
+    "src": "settings_block"
+  },
+  {
+    "en": "Gateway URL from your Private Inference configuration.",
+    "src": "settings_block"
+  },
+  {
+    "en": "API Key",
+    "src": "settings_block"
+  },
+  {
+    "en": "You can put in",
+    "src": "settings_block"
+  },
+  {
+    "en": "Google",
+    "src": "settings_block"
+  },
+  {
+    "en": "Azure OpenAI",
+    "src": "settings_block"
+  },
+  {
+    "en": "Configure Azure OpenAI to use OpenAI models through your Azure account.",
+    "src": "settings_block"
+  },
+  {
+    "en": "Use Azure OpenAI",
+    "src": "settings_block"
+  },
+  {
+    "en": "Base URL",
+    "src": "settings_block"
+  },
+  {
+    "en": "Azure OpenAI base URL",
+    "src": "settings_block"
+  },
+  {
+    "en": "AWS Bedrock",
+    "src": "settings_block"
+  },
+  {
+    "en": "Your team has configured AWS Bedrock access. You can use your teams Bedrock instance without any additional configuration.",
+    "src": "settings_block"
+  },
+  {
+    "en": "AWS Bedrock team configuration",
+    "src": "settings_block"
+  },
+  {
+    "en": "Use Team AWS Bedrock",
+    "src": "settings_block"
+  },
+  {
+    "en": "Region",
+    "src": "settings_block"
+  },
+  {
+    "en": "AWS region used by your team's Bedrock configuration.",
+    "src": "settings_block"
+  },
+  {
+    "en": "AWS Bedrock region",
+    "src": "settings_block"
+  },
+  {
+    "en": "Not configured",
+    "src": "settings_block"
+  },
+  {
+    "en": "Configuration",
+    "src": "settings_block"
+  },
+  {
+    "en": "Remove",
+    "src": "settings_block"
+  },
+  {
+    "en": "Remove model",
+    "src": "settings_block"
+  },
+  {
+    "en": "This model is blocked by your administrator and cannot be enabled.",
+    "src": "settings_block"
+  },
+  {
+    "en": "API Keys",
+    "src": "settings_block"
+  },
+  {
+    "en": "Choose which models appear in the model picker",
+    "src": "settings_block"
+  },
+  {
+    "en": "USD",
+    "src": "settings_block"
+  },
+  {
+    "en": "Current cycle",
+    "src": "settings_block"
+  },
+  {
+    "en": "Previous cycle",
+    "src": "settings_block"
+  },
+  {
+    "en": "Spend limit",
+    "src": "settings_block"
+  },
+  {
+    "en": "No usage data found for this billing period.",
+    "src": "settings_block"
+  },
+  {
+    "en": "Showing cached usage data because the latest refresh failed.",
+    "src": "settings_block"
+  },
+  {
+    "en": "Showing cached chart data because the latest refresh failed.",
+    "src": "settings_block"
+  },
+  {
+    "en": "Failed to load usage data.",
+    "src": "settings_block"
+  },
+  {
+    "en": "Failed to load chart data.",
+    "src": "settings_block"
+  },
+  {
+    "en": "Personal Usage",
+    "src": "settings_block"
+  },
+  {
+    "en": "We were unable to load your usage metrics. Please try again later.",
+    "src": "settings_block"
+  },
+  {
+    "en": "Retry",
+    "src": "settings_block"
+  },
+  {
+    "en": "Showing cached usage data",
+    "src": "settings_block"
+  },
+  {
+    "en": "The latest refresh failed. Retry to fetch the newest usage.",
+    "src": "settings_block"
+  },
+  {
+    "en": "We could not determine your primary enterprise team or dashboard user ID. You can still review usage in the",
+    "src": "settings_block"
+  },
+  {
+    "en": "Loading usage",
+    "src": "settings_block"
+  },
+  {
+    "en": "Loading usage chart",
+    "src": "settings_block"
+  },
+  {
+    "en": "Track your spend against last month and your limit.",
+    "src": "settings_block"
+  },
+  {
+    "en": "Track your spend against last month.",
+    "src": "settings_block"
+  },
+  {
+    "en": "Cumulative Spend",
+    "src": "settings_block"
+  },
+  {
+    "en": "This chart shows on-demand usage only for request-based users. Included usage is not shown.",
+    "src": "settings_block"
+  },
+  {
+    "en": "View more advanced analytics in the",
+    "src": "settings_block"
+  },
+  {
+    "en": "Credits",
+    "src": "settings_block"
+  },
+  {
+    "en": "Total",
+    "src": "settings_block"
+  },
+  {
+    "en": "Total included usage",
+    "src": "settings_block"
+  },
+  {
+    "en": "Fixed",
+    "src": "settings_block"
+  },
+  {
+    "en": "Unlimited",
+    "src": "settings_block"
+  },
+  {
+    "en": "Usage past your limit is billed later as on-demand.",
+    "src": "settings_block"
+  },
+  {
+    "en": "Requests stop at this limit. Overage from requests already running isn't billed unless the limit is raised this billing cycle.",
+    "src": "settings_block"
+  },
+  {
+    "en": "On-Demand Usage",
+    "src": "settings_block"
+  },
+  {
+    "en": "Loading on-demand limit",
+    "src": "settings_block"
+  },
+  {
+    "en": "Enable on-demand usage to go beyond your plan's included usage. Requires a paid plan.",
+    "src": "settings_block"
+  },
+  {
+    "en": "On-Demand Spending",
+    "src": "settings_block"
+  },
+  {
+    "en": "On-demand spending is currently disabled",
+    "src": "settings_block"
+  },
+  {
+    "en": "On-Demand",
+    "src": "settings_block"
+  },
+  {
+    "en": "On-demand usage",
+    "src": "settings_block"
+  },
+  {
+    "en": "Spend limits for team plans are managed by team admins in the dashboard",
+    "src": "settings_block"
+  },
+  {
+    "en": "Set a fixed amount or make it unlimited.",
+    "src": "settings_block"
+  },
+  {
+    "en": "Mode",
+    "src": "settings_block"
+  },
+  {
+    "en": "Monthly limit amount",
+    "src": "settings_block"
+  },
+  {
+    "en": "Save",
+    "src": "settings_block"
+  },
+  {
+    "en": "Pro",
+    "src": "settings_block"
+  },
+  {
+    "en": "Entry-level plan with access to premium models, unlimited Tab completions, and more.",
+    "src": "settings_block"
+  },
+  {
+    "en": "Included Usage",
+    "src": "settings_block"
+  },
+  {
+    "en": "Current Plan",
+    "src": "settings_block"
+  },
+  {
+    "en": "Adjust Plan",
+    "src": "settings_block"
+  },
+  {
+    "en": "Voice",
+    "src": "settings_tab"
+  },
+  {
+    "en": "Default voice for voice chats. Changing the voice plays a short sample.",
+    "src": "settings_block"
+  },
+  {
+    "en": "Choose a voice",
+    "src": "settings_block"
+  },
+  {
+    "en": "Stop voice sample",
+    "src": "settings_block"
+  },
+  {
+    "en": "Play voice sample",
+    "src": "settings_block"
+  },
+  {
+    "en": "How quickly the voice speaks in voice chats.",
+    "src": "settings_block"
+  },
+  {
+    "en": "Language used in voice chats.",
+    "src": "settings_block"
+  },
+  {
+    "en": "Microphone",
+    "src": "settings_block"
+  },
+  {
+    "en": "Microphone used in voice chats.",
+    "src": "settings_block"
+  },
+  {
+    "en": "Icon of the settings editor label.",
+    "src": "settings_block"
+  },
+  {
+    "en": "MCP authorization complete.",
+    "src": "settings_block"
+  },
+  {
+    "en": "User",
+    "src": "settings_block"
+  },
+  {
+    "en": "Project",
+    "src": "settings_block"
+  },
+  {
+    "en": "Enterprise",
+    "src": "settings_block"
+  },
+  {
+    "en": "Team",
+    "src": "settings_block"
+  },
+  {
+    "en": "Plugin",
+    "src": "settings_block"
+  },
+  {
+    "en": "Claude User",
+    "src": "settings_block"
+  },
+  {
+    "en": "Claude Project",
+    "src": "settings_block"
+  },
+  {
+    "en": "Claude Project (Local)",
+    "src": "settings_block"
+  },
+  {
+    "en": "Input",
+    "src": "settings_block"
+  },
+  {
+    "en": "Output",
+    "src": "settings_block"
+  },
+  {
+    "en": "Your account holds remote servers only. Add a command server to this computer instead.",
+    "src": "settings_block"
+  },
+  {
+    "en": "The MCP server could not be added to your account.",
+    "src": "settings_block"
+  },
+  {
+    "en": "A team or plugin server already uses this URL, so the copy on this computer was kept.",
+    "src": "settings_block"
+  },
+  {
+    "en": "The MCP server in your account could not be saved.",
+    "src": "settings_block"
+  },
+  {
+    "en": "STDIO",
+    "src": "settings_block"
+  },
+  {
+    "en": "Install MCP server?",
+    "src": "settings_block"
+  },
+  {
+    "en": "Review the configuration before adding it to your MCP servers.",
+    "src": "settings_block"
+  },
+  {
+    "en": "Installing an MCP server will execute commands with the same privileges as your user. Only proceed if you fully trust the server source and understand the implications.",
+    "src": "settings_block"
+  },
+  {
+    "en": "Install",
+    "src": "settings_block"
+  },
+  {
+    "en": "Customize catalog fetch outlived a team switch",
+    "src": "settings_block"
+  },
+  {
+    "en": "Customize team name fetch outlived a team switch",
+    "src": "settings_block"
+  },
+  {
+    "en": "Customize team permission fetch outlived a team switch",
+    "src": "settings_block"
+  },
+  {
+    "en": "CreatePlugin returned no plugin",
+    "src": "settings_block"
+  },
+  {
+    "en": "Open a folder to configure workspace hooks.",
+    "src": "settings_block"
+  },
+  {
+    "en": "Could not determine the hooks config location.",
+    "src": "settings_block"
+  },
+  {
+    "en": "Could not open the hooks config file.",
+    "src": "settings_block"
+  },
+  {
+    "en": "Extension",
+    "src": "settings_block"
+  },
+  {
+    "en": "Managed by Team Admin",
+    "src": "settings_block"
+  },
+  {
+    "en": "Manage on cursor.com",
+    "src": "settings_block"
+  },
+  {
+    "en": "Authentication required",
+    "src": "settings_block"
+  },
+  {
+    "en": "Cursor's backend does not connect to",
+    "src": "settings_block"
+  },
+  {
+    "en": "Sign In Again",
+    "src": "settings_block"
+  },
+  {
+    "en": "Sign-in unavailable",
+    "src": "settings_block"
+  },
+  {
+    "en": "Connected",
+    "src": "settings_block"
+  },
+  {
+    "en": "Needs Authentication",
+    "src": "settings_block"
+  },
+  {
+    "en": "Connected (managed credential)",
+    "src": "settings_block"
+  },
+  {
+    "en": "Connected (no sign-in needed)",
+    "src": "settings_block"
+  },
+  {
+    "en": "Let Cursor Decide",
+    "src": "settings_block"
+  },
+  {
+    "en": "Run on Members' Computers",
+    "src": "settings_block"
+  },
+  {
+    "en": "Run on This Computer",
+    "src": "settings_block"
+  },
+  {
+    "en": "Cursor won't move it back to its servers for 24 hours.",
+    "src": "settings_block"
+  },
+  {
+    "en": "Grok Bot and cloud agents aren't affected.",
+    "src": "settings_block"
+  },
+  {
+    "en": "To undo, turn the switch off again.",
+    "src": "settings_block"
+  },
+  {
+    "en": "Local",
+    "src": "settings_block"
+  },
+  {
+    "en": "Needs attention",
+    "src": "settings_block"
+  },
+  {
+    "en": "Degraded",
+    "src": "settings_block"
+  },
+  {
+    "en": "Disconnected",
+    "src": "settings_block"
+  },
+  {
+    "en": "Not running on this computer",
+    "src": "settings_block"
+  },
+  {
+    "en": "This computer",
+    "src": "settings_block"
+  },
+  {
+    "en": "Runs in windows on this computer",
+    "src": "settings_block"
+  },
+  {
+    "en": "Sign in on this computer",
+    "src": "settings_block"
+  },
+  {
+    "en": "Starting on this computer…",
+    "src": "settings_block"
+  },
+  {
+    "en": "Connected on this computer",
+    "src": "settings_block"
+  },
+  {
+    "en": "Connecting on this computer…",
+    "src": "settings_block"
+  },
+  {
+    "en": "Degraded on this computer",
+    "src": "settings_block"
+  },
+  {
+    "en": "Not connected on this computer",
+    "src": "settings_block"
+  },
+  {
+    "en": "Client Secret",
+    "src": "settings_block"
+  },
+  {
+    "en": "Authentication URL unavailable for this MCP server.",
+    "src": "settings_block"
+  },
+  {
+    "en": "Failed to open the MCP authentication flow.",
+    "src": "settings_block"
+  },
+  {
+    "en": "Failed to log out of MCP server.",
+    "src": "settings_block"
+  },
+  {
+    "en": "An account with this name already exists.",
+    "src": "settings_block"
+  },
+  {
+    "en": "Failed to add an MCP account.",
+    "src": "settings_block"
+  },
+  {
+    "en": "Failed to remove MCP account.",
+    "src": "settings_block"
+  },
+  {
+    "en": "Failed to rename MCP account.",
+    "src": "settings_block"
+  },
+  {
+    "en": "This connector's configuration sets where it runs. Change it there.",
+    "src": "settings_block"
+  },
+  {
+    "en": "This can't be changed yet. Try again after the next update.",
+    "src": "settings_block"
+  },
+  {
+    "en": "This can't be reset yet. Try again after the next update.",
+    "src": "settings_block"
+  },
+  {
+    "en": "Only a team MCP admin can do this.",
+    "src": "settings_block"
+  },
+  {
+    "en": "Now runs on this computer, but its sign-in isn't ready yet. It will be after the next check.",
+    "src": "settings_block"
+  },
+  {
+    "en": "Keep both",
+    "src": "settings_block"
+  },
+  {
+    "en": "Server name",
+    "src": "settings_block"
+  },
+  {
+    "en": "Move",
+    "src": "settings_block"
+  },
+  {
+    "en": "Could not open MCP server configuration.",
+    "src": "settings_block"
+  },
+  {
+    "en": "Could not open the MCP configuration file.",
+    "src": "settings_block"
+  },
+  {
+    "en": "Could not start MCP authentication.",
+    "src": "settings_block"
+  },
+  {
+    "en": "Could not log out of MCP server.",
+    "src": "settings_block"
+  },
+  {
+    "en": "Enable this MCP server before reloading it.",
+    "src": "settings_block"
+  },
+  {
+    "en": "Could not reload MCP server.",
+    "src": "settings_block"
+  },
+  {
+    "en": "The skills CLI command is not available yet. Try again in a moment.",
+    "src": "settings_block"
+  },
+  {
+    "en": "Installing skills from a command is disabled by your team admin",
+    "src": "settings_block"
+  },
+  {
+    "en": "Use lowercase letters, numbers, and hyphens (must start with a letter or number)",
+    "src": "settings_block"
+  },
+  {
+    "en": "Skill",
+    "src": "settings_block"
+  },
+  {
+    "en": "New User Skill",
+    "src": "settings_block"
+  },
+  {
+    "en": "Enter a name, or paste an install command from skills.sh",
+    "src": "settings_block"
+  },
+  {
+    "en": "Enter a name for the new skill",
+    "src": "settings_block"
+  },
+  {
+    "en": "Subagent",
+    "src": "settings_block"
+  },
+  {
+    "en": "Select workspace folder for MCP configuration",
+    "src": "settings_block"
+  },
+  {
+    "en": "New User Rule",
+    "src": "settings_block"
+  },
+  {
+    "en": "Style request, response language, tone...",
+    "src": "settings_block"
+  },
+  {
+    "en": "User Rules apply to all of your chats",
+    "src": "settings_block"
+  },
+  {
+    "en": "Could not delete rule.",
+    "src": "settings_block"
+  },
+  {
+    "en": "Delete",
+    "src": "settings_block"
+  },
+  {
+    "en": "Could not update team rule.",
+    "src": "settings_block"
+  },
+  {
+    "en": "Team Rules can be created and edited in the Cursor Dashboard.",
+    "src": "settings_block"
+  },
+  {
+    "en": "Open Dashboard",
+    "src": "settings_block"
+  },
+  {
+    "en": "Select a local plugin repo",
+    "src": "settings_block"
+  },
+  {
+    "en": "Add Plugins",
+    "src": "settings_block"
+  },
+  {
+    "en": "Remove local plugin",
+    "src": "settings_block"
+  },
+  {
+    "en": "MCP servers",
+    "src": "settings_block"
+  },
+  {
+    "en": "Open connector",
+    "src": "settings_block"
+  },
+  {
+    "en": "Manage team connectors",
+    "src": "settings_block"
+  },
+  {
+    "en": "Not connected",
+    "src": "settings_block"
+  },
+  {
+    "en": "Expired",
+    "src": "settings_block"
+  },
+  {
+    "en": "Not approved",
+    "src": "settings_block"
+  },
+  {
+    "en": "Couldn't check",
+    "src": "settings_block"
+  },
+  {
+    "en": "Blocked by your team admin",
+    "src": "settings_block"
+  },
+  {
+    "en": "Not available",
+    "src": "settings_block"
+  },
+  {
+    "en": "Grok's team connector settings",
+    "src": "settings_block"
+  },
+  {
+    "en": "More than one team connector uses this server's URL, so none is used. Ask your admin to keep one.",
+    "src": "settings_block"
+  },
+  {
+    "en": "No team connector uses this server's URL. Ask your admin to add it.",
+    "src": "settings_block"
+  },
+  {
+    "en": "Couldn't check your connectors. Try again in a moment.",
+    "src": "settings_block"
+  },
+  {
+    "en": "This team isn't linked to a Grok team, so its connectors can't be checked.",
+    "src": "settings_block"
+  },
+  {
+    "en": "Your account isn't linked to a Grok account, so your connectors can't be checked.",
+    "src": "settings_block"
+  },
+  {
+    "en": "You aren't a member of the Grok team this team is linked to, so your connectors can't be checked.",
+    "src": "settings_block"
+  },
+  {
+    "en": "Your connectors can't be checked for this team.",
+    "src": "settings_block"
+  },
+  {
+    "en": "This server runs as a local command, which isn't supported.",
+    "src": "settings_block"
+  },
+  {
+    "en": "This server's URL can't be linked to a connector.",
+    "src": "settings_block"
+  },
+  {
+    "en": "This server isn't available here.",
+    "src": "settings_block"
+  },
+  {
+    "en": "Unknown",
+    "src": "settings_block"
+  },
+  {
+    "en": "Get Grok Bot",
+    "src": "settings_block"
+  },
+  {
+    "en": "Meet Grok Bot",
+    "src": "settings_block"
+  },
+  {
+    "en": "Workbench",
+    "src": "settings_block"
+  },
+  {
+    "en": "Current Workspace",
+    "src": "settings_block"
+  },
+  {
+    "en": "This skill is not linked to a published plugin, so it cannot be synced.",
+    "src": "settings_block"
+  },
+  {
+    "en": "This skill is not linked to a published plugin, so it cannot be unpublished.",
+    "src": "settings_block"
+  },
+  {
+    "en": "This skill is not linked to a published plugin, so it has no link to copy.",
+    "src": "settings_block"
+  },
+  {
+    "en": "Icon of the customize editor label.",
+    "src": "settings_block"
+  },
+  {
+    "en": "Customize",
+    "src": "settings_tab"
+  },
+  {
+    "en": "Open Customize",
+    "src": "settings_block"
+  },
+  {
+    "en": "Focus Customize Search",
+    "src": "settings_block"
+  },
+  {
+    "en": "Open Skill Publishing Logs",
+    "src": "settings_block"
+  },
+  {
+    "en": "Clear Primitive Authorship Cache",
+    "src": "settings_block"
+  },
+  {
+    "en": "Clear Primitive Source Cache",
+    "src": "settings_block"
+  },
+  {
+    "en": "Force Skill Migration Banner",
+    "src": "settings_block"
+  },
+  {
+    "en": "Clear Forced Skill Migration Banner",
+    "src": "settings_block"
+  },
+  {
+    "en": "Icon of the automations editor label.",
+    "src": "settings_block"
+  },
+  {
+    "en": "Automations",
+    "src": "settings_block"
+  },
+  {
+    "en": "Open Automations",
+    "src": "settings_block"
+  },
+  {
+    "en": "Save Automation",
+    "src": "settings_block"
+  },
+  {
+    "en": "Icon for closing the feedback pane.",
+    "src": "settings_block"
+  },
+  {
+    "en": "Idea",
+    "src": "settings_block"
+  },
+  {
+    "en": "Feature request",
+    "src": "settings_block"
+  },
+  {
+    "en": "Bug",
+    "src": "settings_block"
+  },
+  {
+    "en": "Something is off",
+    "src": "settings_block"
+  },
+  {
+    "en": "Urgent",
+    "src": "settings_block"
+  },
+  {
+    "en": "Describe the issue...",
+    "src": "settings_block"
+  },
+  {
+    "en": "Send",
+    "src": "settings_block"
+  },
+  {
+    "en": "Tab actions found",
+    "src": "settings_block"
+  },
+  {
+    "en": "Select a",
+    "src": "settings_block"
+  },
+  {
+    "en": "Tab request (last 20 requests)",
+    "src": "settings_block"
+  },
+  {
+    "en": "Report Good",
+    "src": "settings_block"
+  },
+  {
+    "en": "Report Bad",
+    "src": "settings_block"
+  },
+  {
+    "en": "Report with Comment",
+    "src": "settings_block"
+  },
+  {
+    "en": "Copy Request ID",
+    "src": "settings_block"
+  },
+  {
+    "en": "Disabled in privacy mode",
+    "src": "settings_block"
+  },
+  {
+    "en": "Open in Prompt Quality",
+    "src": "settings_block"
+  },
+  {
+    "en": "Choose an action",
+    "src": "settings_block"
+  },
+  {
+    "en": "Tab Actions",
+    "src": "settings_block"
+  },
+  {
+    "en": "Copy Recent Cursor Tab Actions",
+    "src": "settings_block"
+  },
+  {
+    "en": "No",
+    "src": "settings_block"
+  },
+  {
+    "en": "(no diff available)",
+    "src": "settings_block"
+  },
+  {
+    "en": "Tab request IDs + diffs to clipboard",
+    "src": "settings_block"
+  },
+  {
+    "en": "Developer: Copy Recent Cursor Tab Actions",
+    "src": "settings_block"
+  },
+  {
+    "en": "Developer: Report",
+    "src": "settings_block"
+  },
+  {
+    "en": "Tab Action",
+    "src": "settings_block"
+  },
+  {
+    "en": "See Recent Cursor Tab Actions",
+    "src": "settings_block"
+  },
+  {
+    "en": "Developer: Report Cursor Tab Action",
+    "src": "settings_block"
+  },
+  {
+    "en": "No AI action generation found, cannot report bad action.",
+    "src": "settings_block"
+  },
+  {
+    "en": "Developer: Report Bad AI Action",
+    "src": "settings_block"
+  },
+  {
+    "en": "No AI action generation found, cannot report good action.",
+    "src": "settings_block"
+  },
+  {
+    "en": "Developer: Report Good AI Action",
+    "src": "settings_block"
+  },
+  {
+    "en": "Get Last Running AI Action ID",
+    "src": "settings_block"
+  },
+  {
+    "en": "No running AI generation found.",
+    "src": "settings_block"
+  },
+  {
+    "en": "Developer: Get Last Running AI Action ID",
+    "src": "settings_block"
+  },
+  {
+    "en": "Sign up link copied to clipboard",
+    "src": "settings_block"
+  },
+  {
+    "en": "8px 12px",
+    "src": "settings_block"
+  },
+  {
+    "en": "Log In",
+    "src": "settings_block"
+  },
+  {
+    "en": "1px solid transparent",
+    "src": "settings_block"
+  },
+  {
+    "en": "Sign Up",
+    "src": "settings_block"
+  },
+  {
+    "en": "1px solid var(--vscode-settings-dropdownBorder)",
+    "src": "settings_block"
+  },
+  {
+    "en": "Are you sure you want to skip login? You can log in later, but it takes less than a minute now, and without it, you won't be able to use any of the AI features.",
+    "src": "settings_block"
+  },
+  {
+    "en": "Enter your OpenAI API Key",
+    "src": "settings_block"
+  },
+  {
+    "en": "Many Slow Requests",
+    "src": "settings_block"
+  },
+  {
+    "en": "Limit Reached",
+    "src": "settings_block"
+  },
+  {
+    "en": "Login",
+    "src": "settings_block"
+  },
+  {
+    "en": "0px 20px",
+    "src": "settings_block"
+  },
+  {
+    "en": "Free 7-day trial",
+    "src": "settings_block"
+  },
+  {
+    "en": "Upgrade to Pro",
+    "src": "settings_block"
+  },
+  {
+    "en": "Switch to Auto",
+    "src": "settings_block"
+  },
+  {
+    "en": "Upgrade to Pro & Get unlimited cursor-small",
+    "src": "settings_block"
+  },
+  {
+    "en": "1fr 1fr",
+    "src": "settings_block"
+  },
+  {
+    "en": "10px 20px",
+    "src": "settings_block"
+  },
+  {
+    "en": "As a safety measure for our users, please login to use AI agents.",
+    "src": "settings_block"
+  },
+  {
+    "en": "Sign-in on this device is restricted by your organization's device policy. Sign in with an allowed account to continue.",
+    "src": "settings_block"
+  },
+  {
+    "en": "POST",
+    "src": "settings_block"
+  },
+  {
+    "en": "Content-Type",
+    "src": "settings_block"
+  },
+  {
+    "en": "(Canceled: Canceled)",
+    "src": "settings_block"
+  },
+  {
+    "en": "The main process has not read the xAI portal client; sending the revocation from this window",
+    "src": "settings_block"
+  },
+  {
+    "en": "Failed to mirror server privacy mode to reactive storage",
+    "src": "settings_block"
+  },
+  {
+    "en": "Failed to fetch stripe profile",
+    "src": "settings_block"
+  },
+  {
+    "en": "Failed to fetch has valid payment method:",
+    "src": "settings_block"
+  },
+  {
+    "en": "Failed to call logout endpoint",
+    "src": "settings_block"
+  },
+  {
+    "en": "Cursor Auth Debug",
+    "src": "settings_block"
+  },
+  {
+    "en": "GetTeams is unavailable on this pre-teams backend",
+    "src": "settings_block"
+  },
+  {
+    "en": "Failed to get current repository URL:",
+    "src": "settings_block"
+  },
+  {
+    "en": "Failed to get Slack install URL:",
+    "src": "settings_block"
+  },
+  {
+    "en": "'crypto.subtle' is not available so webviews will not work. This is likely because the editor is not running in a secure context (https://developer.mozilla.org/en-US/docs/Web/Security/Secure_Contexts).",
+    "src": "settings_block"
+  },
+  {
+    "en": "Not authenticated",
+    "src": "settings_block"
+  },
+  {
+    "en": "Failed to refresh membership, scheduling next attempt",
+    "src": "settings_block"
+  },
+  {
+    "en": "Sign-in restricted",
+    "src": "settings_block"
+  },
+  {
+    "en": "Not in Cursor Enterprise team",
+    "src": "settings_block"
+  },
+  {
+    "en": "Mandate reauthorization response is missing checkoutUrl",
+    "src": "settings_block"
+  },
+  {
+    "en": "Failed to resolve repo blocklist paths:",
+    "src": "settings_block"
+  },
+  {
+    "en": "BLOCK",
+    "src": "settings_block"
+  },
+  {
+    "en": "ALLOW",
+    "src": "settings_block"
+  },
+  {
+    "en": "Failed to poll repo blocklist:",
+    "src": "settings_block"
+  },
+  {
+    "en": "Trigger Token Refresh",
+    "src": "settings_block"
+  },
+  {
+    "en": "Developer: Toggle Auth Debugging",
+    "src": "settings_block"
+  },
+  {
+    "en": "1px solid var(--border-color)",
+    "src": "settings_block"
+  },
+  {
+    "en": "Multi File Edits",
+    "src": "settings_block"
+  },
+  {
+    "en": "Detect Language from Content",
+    "src": "settings_block"
+  },
+  {
+    "en": "Reset Language Status Interaction Counter",
+    "src": "settings_block"
+  },
+  {
+    "en": "Manage Trusted Extensions For Account",
+    "src": "settings_block"
+  },
+  {
+    "en": "Accounts",
+    "src": "settings_block"
+  },
+  {
+    "en": "Manage Extension Account Preferences",
+    "src": "settings_block"
+  },
+  {
+    "en": "Glass early preview: failed to migrate legacy release track",
+    "src": "settings_block"
+  },
+  {
+    "en": "ExistingProfileResourceTreeRenderer can only render existing profile element",
+    "src": "settings_block"
+  },
+  {
+    "en": "NewProfileResourceTreeRenderer can only render new profile element",
+    "src": "settings_block"
+  },
+  {
+    "en": "New Window with Profile...",
+    "src": "settings_block"
+  },
+  {
+    "en": "Profiles",
+    "src": "settings_block"
+  },
+  {
+    "en": "Open Profiles (UI)",
+    "src": "settings_block"
+  },
+  {
+    "en": "Export Profile...",
+    "src": "settings_block"
+  },
+  {
+    "en": "Save Current Profile As...",
+    "src": "settings_block"
+  },
+  {
+    "en": "New Profile...",
+    "src": "settings_block"
+  },
+  {
+    "en": "Delete Profile...",
+    "src": "settings_block"
+  },
+  {
+    "en": "Create a Temporary Profile",
+    "src": "settings_block"
+  },
+  {
+    "en": "Cleanup Profiles",
+    "src": "settings_block"
+  },
+  {
+    "en": "Reset Workspace Profiles Associations",
+    "src": "settings_block"
+  },
+  {
+    "en": "Timeline",
+    "src": "settings_block"
+  },
+  {
+    "en": "Refresh",
+    "src": "settings_block"
+  },
+  {
+    "en": "Pin Workspace Timeline",
+    "src": "settings_block"
+  },
+  {
+    "en": "Compare Selected",
+    "src": "settings_block"
+  },
+  {
+    "en": "Pin Current Timeline",
+    "src": "settings_block"
+  },
+  {
+    "en": "Unpin Current Timeline",
+    "src": "settings_block"
+  },
+  {
+    "en": "Find Entry to Restore",
+    "src": "settings_block"
+  },
+  {
+    "en": "Local History: Find Entry to Restore...",
+    "src": "settings_block"
+  },
+  {
+    "en": "Rename",
+    "src": "settings_block"
+  },
+  {
+    "en": "Delete All",
+    "src": "settings_block"
+  },
+  {
+    "en": "Create Entry",
+    "src": "settings_block"
+  },
+  {
+    "en": "Workspaces",
+    "src": "settings_block"
+  },
+  {
+    "en": "Configure Workspace Trust Settings",
+    "src": "settings_block"
+  },
+  {
+    "en": "Manage Workspace Trust",
+    "src": "settings_block"
+  },
+  {
+    "en": "Manage",
+    "src": "settings_block"
+  },
+  {
+    "en": "Open Workspace",
+    "src": "settings_block"
+  },
+  {
+    "en": "Details",
+    "src": "settings_block"
+  },
+  {
+    "en": "Learn more",
+    "src": "settings_block"
+  },
+  {
+    "en": "Reload",
+    "src": "settings_block"
+  },
+  {
+    "en": "Resize Column",
+    "src": "settings_block"
+  },
+  {
+    "en": "List",
+    "src": "settings_block"
+  },
+  {
+    "en": "Help: List Signal Sounds",
+    "src": "settings_block"
+  },
+  {
+    "en": "Help: List Signal Announcements",
+    "src": "settings_block"
+  },
+  {
+    "en": "No content provided for the accessibility help dialog",
+    "src": "settings_block"
+  },
+  {
+    "en": "Scrolled pane not tracked",
+    "src": "settings_block"
+  },
+  {
+    "en": "Scrolled pane does not support scrolling",
+    "src": "settings_block"
+  },
+  {
+    "en": "Could not find initial offset for pane",
+    "src": "settings_block"
+  },
+  {
+    "en": "Not Now",
+    "src": "settings_block"
+  },
+  {
+    "en": "Sign in again to keep using it.",
+    "src": "settings_block"
+  },
+  {
+    "en": "Sign in on this computer to keep using it.",
+    "src": "settings_block"
+  },
+  {
+    "en": "Run it on this computer",
+    "src": "settings_block"
+  },
+  {
+    "en": "Clear All MCP Tokens",
+    "src": "settings_block"
+  },
+  {
+    "en": "Migrate MCP Grants To Server",
+    "src": "settings_block"
+  },
+  {
+    "en": "Setup to run inside a newly created worktree (generic fallback). Either an array of shell commands or a path to a script file relative to this JSON file.",
+    "src": "settings_block"
+  },
+  {
+    "en": "UNIX (macOS/Linux) specific setup. Either an array of shell commands or a path to a script file relative to this JSON file. Takes precedence over setup-worktree on UNIX.",
+    "src": "settings_block"
+  },
+  {
+    "en": "Windows specific setup. Either an array of commands or a path to a script file relative to this JSON file. Takes precedence over setup-worktree on Windows.",
+    "src": "settings_block"
+  },
+  {
+    "en": "Sparse checkout profiles for new worktrees. A profile lists the folders to check out; files at the repository root are always included.",
+    "src": "settings_block"
+  },
+  {
+    "en": "Folders added to every profile, such as folders that git hooks need. Paths are relative to the repository root.",
+    "src": "settings_block"
+  },
+  {
+    "en": "Named checkout profiles.",
+    "src": "settings_block"
+  },
+  {
+    "en": "Folders to check out, relative to the repository root.",
+    "src": "settings_block"
+  },
+  {
+    "en": "Giant JSON.parse detected",
+    "src": "settings_block"
+  },
+  {
+    "en": "Reactive storage size report",
+    "src": "settings_block"
+  },
+  {
+    "en": "Giant VSBuffer decode detected",
+    "src": "settings_block"
+  },
+  {
+    "en": "Giant VSBuffer allocation still live",
+    "src": "settings_block"
+  },
+  {
+    "en": "Giant blob URL still live",
+    "src": "settings_block"
+  },
+  {
+    "en": "Redacted",
+    "src": "settings_block"
+  },
+  {
+    "en": "Untitled",
+    "src": "settings_block"
+  },
+  {
+    "en": "Sign in to Cursor before connecting this server.",
+    "src": "settings_block"
+  },
+  {
+    "en": "This server does not sign in through a Cursor-managed OAuth app.",
+    "src": "settings_block"
+  },
+  {
+    "en": "NONE",
+    "src": "settings_block"
+  },
+  {
+    "en": "Remote Control account changed while unregistering computers",
+    "src": "settings_block"
+  },
+  {
+    "en": "Could not load Remote Control settings",
+    "src": "settings_block"
+  },
+  {
+    "en": "Could not save Remote Control settings",
+    "src": "settings_block"
+  },
+  {
+    "en": "Cloud agent repository is disabled outside Glass",
+    "src": "settings_block"
+  },
+  {
+    "en": "Today",
+    "src": "settings_block"
+  },
+  {
+    "en": "Yesterday",
+    "src": "settings_block"
+  },
+  {
+    "en": "Last 7 Days",
+    "src": "settings_block"
+  },
+  {
+    "en": "Last 30 Days",
+    "src": "settings_block"
+  },
+  {
+    "en": "Older",
+    "src": "settings_block"
+  },
+  {
+    "en": "Pinned",
+    "src": "settings_block"
+  },
+  {
+    "en": "Archived",
+    "src": "settings_block"
+  },
+  {
+    "en": "In progress",
+    "src": "settings_block"
+  },
+  {
+    "en": "Draft",
+    "src": "settings_block"
+  },
+  {
+    "en": "Completed, unread",
+    "src": "settings_block"
+  },
+  {
+    "en": "Completed",
+    "src": "settings_block"
+  },
+  {
+    "en": "Cloud",
+    "src": "settings_block"
+  },
+  {
+    "en": "Filter by Environment",
+    "src": "settings_block"
+  },
+  {
+    "en": "Environment filters",
+    "src": "settings_block"
+  },
+  {
+    "en": "Switch and Reload",
+    "src": "settings_block"
+  },
+  {
+    "en": "Switch Accounts",
+    "src": "settings_block"
+  },
+  {
+    "en": "Teams",
+    "src": "settings_block"
+  },
+  {
+    "en": "Search",
+    "src": "settings_block"
+  },
+  {
+    "en": "New Agent",
+    "src": "settings_block"
+  },
+  {
+    "en": "Toggle Agents Side Bar",
+    "src": "settings_block"
+  },
+  {
+    "en": "Keyed composer row changed item kind",
+    "src": "settings_block"
+  },
+  {
+    "en": "Move cursor to a logical position in the view",
+    "src": "react_prop"
+  },
+  {
+    "en": "Scroll editor in the given direction",
+    "src": "react_prop"
+  },
+  {
+    "en": "Reveal the given line at the given logical position",
+    "src": "react_prop"
+  },
+  {
+    "en": "Go to End",
+    "src": "react_prop"
+  },
+  {
+    "en": "Select to End",
+    "src": "react_prop"
+  },
+  {
+    "en": "Type",
+    "src": "react_prop"
+  },
+  {
+    "en": "Register Close Tooltip",
+    "src": "react_prop"
+  },
+  {
+    "en": "Monaco rectangle renderer render pass",
+    "src": "react_prop"
+  },
+  {
+    "en": "Monaco rectangle renderer uniform buffer",
+    "src": "react_prop"
+  },
+  {
+    "en": "Monaco rectangle renderer scroll offset buffer",
+    "src": "react_prop"
+  },
+  {
+    "en": "Monaco rectangle renderer shape buffer",
+    "src": "react_prop"
+  },
+  {
+    "en": "Monaco rectangle renderer vertex buffer",
+    "src": "react_prop"
+  },
+  {
+    "en": "Monaco rectangle renderer shader module",
+    "src": "react_prop"
+  },
+  {
+    "en": "Monaco rectangle renderer render pipeline",
+    "src": "react_prop"
+  },
+  {
+    "en": "Monaco rectangle renderer bind group",
+    "src": "react_prop"
+  },
+  {
+    "en": "Monaco rectangle renderer command encoder",
+    "src": "react_prop"
+  },
+  {
+    "en": "Monaco scroll offset buffer",
+    "src": "react_prop"
+  },
+  {
+    "en": "Monaco full file cell buffer",
+    "src": "react_prop"
+  },
+  {
+    "en": "Monaco render pass",
+    "src": "react_prop"
+  },
+  {
+    "en": "Monaco uniform buffer",
+    "src": "react_prop"
+  },
+  {
+    "en": "Monaco atlas info uniform buffer",
+    "src": "react_prop"
+  },
+  {
+    "en": "Monaco glyph storage buffer",
+    "src": "react_prop"
+  },
+  {
+    "en": "Monaco atlas texture",
+    "src": "react_prop"
+  },
+  {
+    "en": "Monaco vertex buffer",
+    "src": "react_prop"
+  },
+  {
+    "en": "Monaco shader module",
+    "src": "react_prop"
+  },
+  {
+    "en": "Monaco render pipeline",
+    "src": "react_prop"
+  },
+  {
+    "en": "Monaco bind group",
+    "src": "react_prop"
+  },
+  {
+    "en": "Monaco atlas sampler",
+    "src": "react_prop"
+  },
+  {
+    "en": "Monaco command encoder",
+    "src": "react_prop"
+  },
+  {
+    "en": "Monaco canvas texture view",
+    "src": "react_prop"
+  },
+  {
+    "en": "Find and Replace",
+    "src": "react_prop"
+  },
+  {
+    "en": "Fold Unchanged",
+    "src": "react_prop"
+  },
+  {
+    "en": "Go to locations from a position in a file",
+    "src": "react_prop"
+  },
+  {
+    "en": "The text document in which to start",
+    "src": "react_prop"
+  },
+  {
+    "en": "The position at which to start",
+    "src": "react_prop"
+  },
+  {
+    "en": "An array of locations.",
+    "src": "react_prop"
+  },
+  {
+    "en": "Human readable message that shows when locations is empty.",
+    "src": "react_prop"
+  },
+  {
+    "en": "Peek locations from a position in a file",
+    "src": "react_prop"
+  },
+  {
+    "en": "Open a new In-Editor Find Widget.",
+    "src": "react_prop"
+  },
+  {
+    "en": "Plan, search, make edits, run commands",
+    "src": "react_prop"
+  },
+  {
+    "en": "Coordinate long-horizon tasks with delegated subagents",
+    "src": "react_prop"
+  },
+  {
+    "en": "Create detailed plans for accomplishing tasks",
+    "src": "react_prop"
+  },
+  {
+    "en": "Create structured plans with implementation steps",
+    "src": "react_prop"
+  },
+  {
+    "en": "Systematically diagnose and fix bugs using runtime traces",
+    "src": "react_prop"
+  },
+  {
+    "en": "Run and coordinate multiple tasks in parallel",
+    "src": "react_prop"
+  },
+  {
+    "en": "Duration of InMemoryBlobStore getBlob operations in milliseconds",
+    "src": "react_prop"
+  },
+  {
+    "en": "Duration of InMemoryBlobStore setBlob operations in milliseconds",
+    "src": "react_prop"
+  },
+  {
+    "en": "Duration of ControlledKvManager getBlob operations in milliseconds",
+    "src": "react_prop"
+  },
+  {
+    "en": "Duration of ControlledKvManager setBlob operations in milliseconds",
+    "src": "react_prop"
+  },
+  {
+    "en": "Bubble Data Map",
+    "src": "react_prop"
+  },
+  {
+    "en": "Map of bubble IDs to their associated data",
+    "src": "react_prop"
+  },
+  {
+    "en": "Enable auto-keep",
+    "src": "react_prop"
+  },
+  {
+    "en": "Grok Bot can do this for you",
+    "src": "react_prop"
+  },
+  {
+    "en": "An AI teammate that works in your tools and comes back with finished work.",
+    "src": "react_prop"
+  },
+  {
+    "en": "Duration of controlled exec operations in milliseconds",
+    "src": "react_prop"
+  },
+  {
+    "en": "Duration of grep, shell and hook execs by coarse machine profile",
+    "src": "react_prop"
+  },
+  {
+    "en": "Count of successful controlled exec operations",
+    "src": "react_prop"
+  },
+  {
+    "en": "Count of failed controlled exec operations",
+    "src": "react_prop"
+  },
+  {
+    "en": "Hook additional_context carriers drained into the caller collector",
+    "src": "react_prop"
+  },
+  {
+    "en": "Cursor & User Rules",
+    "src": "react_prop"
+  },
+  {
+    "en": "Earlier conversation",
+    "src": "react_prop"
+  },
+  {
+    "en": "Before first user message",
+    "src": "react_prop"
+  },
+  {
+    "en": "Other",
+    "src": "react_prop"
+  },
+  {
+    "en": "User Message",
+    "src": "react_prop"
+  },
+  {
+    "en": "Context Message",
+    "src": "react_prop"
+  },
+  {
+    "en": "Agent Message",
+    "src": "react_prop"
+  },
+  {
+    "en": "Tool Message",
+    "src": "react_prop"
+  },
+  {
+    "en": "Thinking",
+    "src": "react_prop"
+  },
+  {
+    "en": "Conversation data missing",
+    "src": "react_prop"
+  },
+  {
+    "en": "Context summarization failed",
+    "src": "react_prop"
+  },
+  {
+    "en": "Model called an unavailable tool",
+    "src": "react_prop"
+  },
+  {
+    "en": "Out of disk space",
+    "src": "react_prop"
+  },
+  {
+    "en": "Proxy sign-in required",
+    "src": "react_prop"
+  },
+  {
+    "en": "Connection blocked by proxy",
+    "src": "react_prop"
+  },
+  {
+    "en": "Connection stalled",
+    "src": "react_prop"
+  },
+  {
+    "en": "Connection failed",
+    "src": "react_prop"
+  },
+  {
+    "en": "Step limit not supported",
+    "src": "react_prop"
+  },
+  {
+    "en": "Unsupported Model",
+    "src": "react_prop"
+  },
+  {
+    "en": "Number of bidirectional stream stalls detected",
+    "src": "react_prop"
+  },
+  {
+    "en": "Duration of stream stalls in milliseconds",
+    "src": "react_prop"
+  },
+  {
+    "en": "Number of streams that experienced at least one stall",
+    "src": "react_prop"
+  },
+  {
+    "en": "Total number of streams monitored",
+    "src": "react_prop"
+  },
+  {
+    "en": "Longest event-loop block between the network phase start and the first server message of a run's first attempt",
+    "src": "react_prop"
+  },
+  {
+    "en": "Summed event-loop blocking between the network phase start and the first server message of a run's first attempt",
+    "src": "react_prop"
+  },
+  {
+    "en": "Time from the network phase start to the first server message of a run's first attempt, on attempts that sampled event-loop lag",
+    "src": "react_prop"
+  },
+  {
+    "en": "Prepared RequestContext blob references",
+    "src": "react_prop"
+  },
+  {
+    "en": "Time from a detected agent stream drop to the next model output on the recovered turn",
+    "src": "react_prop"
+  },
+  {
+    "en": "Agent stopped retrying",
+    "src": "react_prop"
+  },
+  {
+    "en": "Turn attempts retried by the turn runner",
+    "src": "react_prop"
+  },
+  {
+    "en": "Turns that gave up after exhausting a retry budget or hitting the no-progress guard",
+    "src": "react_prop"
+  },
+  {
+    "en": "Checkpoint persistence failed",
+    "src": "react_prop"
+  },
+  {
+    "en": "Upgrade to unlock Automations",
+    "src": "react_prop"
+  },
+  {
+    "en": "Results",
+    "src": "react_prop"
+  },
+  {
+    "en": "Context Usage",
+    "src": "react_prop"
+  },
+  {
+    "en": "Extend Cursor with Plugins",
+    "src": "react_prop"
+  },
+  {
+    "en": "Plugins bundle rules, skills, subagents, commands, MCP servers, and hooks into one installable package.",
+    "src": "react_prop"
+  },
+  {
+    "en": "Connect External Tools with MCP",
+    "src": "react_prop"
+  },
+  {
+    "en": "Teach Cursor New Skills",
+    "src": "react_prop"
+  },
+  {
+    "en": "Skills package domain-specific knowledge and workflows that Agent applies automatically when relevant.",
+    "src": "react_prop"
+  },
+  {
+    "en": "Delegate Work to Subagents",
+    "src": "react_prop"
+  },
+  {
+    "en": "Subagents are specialized assistants that run in their own context window so Agent can parallelize and stay focused.",
+    "src": "react_prop"
+  },
+  {
+    "en": "Guide Agent with Rules",
+    "src": "react_prop"
+  },
+  {
+    "en": "Rules give Agent persistent, system-level instructions for your coding standards and workflows.",
+    "src": "react_prop"
+  },
+  {
+    "en": "Create Reusable Commands",
+    "src": "react_prop"
+  },
+  {
+    "en": "Commands are reusable prompts you invoke with /name to standardize common workflows across your team.",
+    "src": "react_prop"
+  },
+  {
+    "en": "Automate with Hooks",
+    "src": "react_prop"
+  },
+  {
+    "en": "Hooks run custom scripts at lifecycle events to observe, control, and extend the agent loop.",
+    "src": "react_prop"
+  },
+  {
+    "en": "Get",
+    "src": "react_prop"
+  },
+  {
+    "en": "Auth",
+    "src": "react_prop"
+  },
+  {
+    "en": "Authenticate this plugin",
+    "src": "react_prop"
+  },
+  {
+    "en": "Try",
+    "src": "react_prop"
+  },
+  {
+    "en": "Try this plugin in chat",
+    "src": "react_prop"
+  },
+  {
+    "en": "Skills",
+    "src": "react_prop"
+  },
+  {
+    "en": "Subagents",
+    "src": "react_prop"
+  },
+  {
+    "en": "Rules",
+    "src": "react_prop"
+  },
+  {
+    "en": "Commands",
+    "src": "react_prop"
+  },
+  {
+    "en": "Hooks",
+    "src": "settings_tab"
+  },
+  {
+    "en": "Automation name",
+    "src": "react_prop"
+  },
+  {
+    "en": "Optional search text matched only against returned Cursor Automations list fields, such as automation ID, trigger/action types, scope, enabled state, URL, and timestamps.",
+    "src": "react_prop"
+  },
+  {
+    "en": "Optional numeric team id used to scope team-visible automations.",
+    "src": "react_prop"
+  },
+  {
+    "en": "When true, disabled automations are included. Omitted or false returns only enabled automations.",
+    "src": "react_prop"
+  },
+  {
+    "en": "Display name for the Cursor Automation.",
+    "src": "react_prop"
+  },
+  {
+    "en": "Optional short description shown in the Cursor Automations UI.",
+    "src": "react_prop"
+  },
+  {
+    "en": "Optional template id when creating from a template-like draft.",
+    "src": "react_prop"
+  },
+  {
+    "en": "Optional numeric team id for team-scoped creation.",
+    "src": "react_prop"
+  },
+  {
+    "en": "Optional display name carried into the prefilled Automations form.",
+    "src": "react_prop"
+  },
+  {
+    "en": "Optional short description carried into the prefilled Automations form.",
+    "src": "react_prop"
+  },
+  {
+    "en": "Optional template id; passed through to the Automations form when prefilling from a template-like draft.",
+    "src": "react_prop"
+  },
+  {
+    "en": "Optional new display name for the Cursor Automation.",
+    "src": "react_prop"
+  },
+  {
+    "en": "Optional new description shown in the Cursor Automations UI.",
+    "src": "react_prop"
+  },
+  {
+    "en": "Must be true when workflow is provided, acknowledging that workflow replaces the entire stored workflow instead of patching it.",
+    "src": "react_prop"
+  },
+  {
+    "en": "Optional enabled state for the automation.",
+    "src": "react_prop"
+  },
+  {
+    "en": "List Cursor Automations product entries visible to the current user. Use only when the user explicitly asks about Cursor Automations. Returns compact summaries and only searches fields included in those summaries.",
+    "src": "react_prop"
+  },
+  {
+    "en": "Fetch one Cursor Automations product entry by automationId. Use only when the user explicitly asks about Cursor Automations. Stored author text is redacted and workflow values are returned only as a redacted shape before entering chat context.",
+    "src": "react_prop"
+  },
+  {
+    "en": "Build a cursor.com Automations prefill URL from a reviewed Cursor Automation workflow JSON. Use only when the user explicitly asks for Cursor Automations. Returns the URL as plain text; the caller is expected to open it via open_resource or surface it to the user. Read-only: does not call the backend or create any automation.",
+    "src": "react_prop"
+  },
+  {
+    "en": "No deployment",
+    "src": "react_prop"
+  },
+  {
+    "en": "Click to switch backend server",
+    "src": "react_prop"
+  },
+  {
+    "en": "Get More Usage",
+    "src": "react_prop"
+  },
+  {
+    "en": "Environment unavailable",
+    "src": "react_prop"
+  },
+  {
+    "en": "Connect your Notion workspace to search, update, and trigger workflows across tools.",
+    "src": "react_prop"
+  },
+  {
+    "en": "Clear the conversation and start fresh",
+    "src": "react_prop"
+  },
+  {
+    "en": "Summarize the conversation",
+    "src": "react_prop"
+  },
+  {
+    "en": "Request an agent to review your code",
+    "src": "react_prop"
+  },
+  {
+    "en": "Open a browser for web interactions",
+    "src": "react_prop"
+  },
+  {
+    "en": "Enable Run Everything for this agent",
+    "src": "react_prop"
+  },
+  {
+    "en": "Install a plugin from the marketplace",
+    "src": "react_prop"
+  },
+  {
+    "en": "Browse and install plugins from the Cursor marketplace. Type a search query after the command to find plugins.",
+    "src": "react_prop"
+  },
+  {
+    "en": "Uninstall an installed plugin",
+    "src": "react_prop"
+  },
+  {
+    "en": "Remove an installed plugin. Type a search query after the command to find plugins to uninstall.",
+    "src": "react_prop"
+  },
+  {
+    "en": "Create a document, diagram, or small website to express an idea.",
+    "src": "react_prop"
+  },
+  {
+    "en": "Duplicate the current repository in a new workspace.",
+    "src": "react_prop"
+  },
+  {
+    "en": "Trigger an agent to run based on a trigger or schedule.",
+    "src": "react_prop"
+  },
+  {
+    "en": "Trigger an action to run when a certain event occurs.",
+    "src": "react_prop"
+  },
+  {
+    "en": "Integrate your app with the Cursor SDK.",
+    "src": "react_prop"
+  },
+  {
+    "en": "Set up or troubleshoot a Cursor Cloud Agent environment.",
+    "src": "react_prop"
+  },
+  {
+    "en": "Turn a recorded demonstration into a reusable skill.",
+    "src": "react_prop"
+  },
+  {
+    "en": "Run a shell command in the terminal.",
+    "src": "react_prop"
+  },
+  {
+    "en": "Wait for CI, PR, Slack, or Linear events instead of polling.",
+    "src": "react_prop"
+  },
+  {
+    "en": "Customize the Cursor CLI status line.",
+    "src": "react_prop"
+  },
+  {
+    "en": "Change Cursor CLI preferences.",
+    "src": "react_prop"
+  },
+  {
+    "en": "Google API Key",
+    "src": "react_prop"
+  },
+  {
+    "en": "Slack Token",
+    "src": "react_prop"
+  },
+  {
+    "en": "GitHub Token",
+    "src": "react_prop"
+  },
+  {
+    "en": "Generic Secret",
+    "src": "react_prop"
+  },
+  {
+    "en": "CLI Credentials",
+    "src": "react_prop"
+  },
+  {
+    "en": "Microsoft Entra ID",
+    "src": "react_prop"
+  },
+  {
+    "en": "Email",
+    "src": "react_prop"
+  },
+  {
+    "en": "Ready",
+    "src": "react_prop"
+  },
+  {
+    "en": "Delays for all signals besides error and warning at position",
+    "src": "react_prop"
+  },
+  {
+    "en": "Canvas",
+    "src": "react_prop"
+  },
+  {
+    "en": "Enable browser tools",
+    "src": "react_prop"
+  },
+  {
+    "en": "Past Chat",
+    "src": "react_prop"
+  },
+  {
+    "en": "Myself",
+    "src": "react_prop"
+  },
+  {
+    "en": "Extension host stopped unexpectedly",
+    "src": "react_prop"
+  },
+  {
+    "en": "Open Plugins",
+    "src": "react_prop"
+  },
+  {
+    "en": "Open MCPs",
+    "src": "react_prop"
+  },
+  {
+    "en": "Open Skills",
+    "src": "react_prop"
+  },
+  {
+    "en": "Open Subagents",
+    "src": "react_prop"
+  },
+  {
+    "en": "Open Rules",
+    "src": "react_prop"
+  },
+  {
+    "en": "Open Commands",
+    "src": "react_prop"
+  },
+  {
+    "en": "Open Hooks",
+    "src": "react_prop"
+  },
+  {
+    "en": "Balanced quality and speed, recommended for most tasks",
+    "src": "react_prop"
+  },
+  {
+    "en": "Editing queued message...",
+    "src": "react_prop"
+  },
+  {
+    "en": "Editing goal...",
+    "src": "react_prop"
+  },
+  {
+    "en": "Discard all changes up to this checkpoint?",
+    "src": "react_prop"
+  },
+  {
+    "en": "Some changes exceed the Redo limit",
+    "src": "react_prop"
+  },
+  {
+    "en": "Chat Too Old",
+    "src": "react_prop"
+  },
+  {
+    "en": "New Chat",
+    "src": "react_prop"
+  },
+  {
+    "en": "Git Required",
+    "src": "react_prop"
+  },
+  {
+    "en": "Download Git",
+    "src": "react_prop"
+  },
+  {
+    "en": "Resume",
+    "src": "react_prop"
+  },
+  {
+    "en": "Reload Window",
+    "src": "react_prop"
+  },
+  {
+    "en": "Workspace Disconnected",
+    "src": "react_prop"
+  },
+  {
+    "en": "Stash Changes",
+    "src": "react_prop"
+  },
+  {
+    "en": "Save changes to a stash and restore them later",
+    "src": "react_prop"
+  },
+  {
+    "en": "Commit Changes",
+    "src": "react_prop"
+  },
+  {
+    "en": "Create a checkpoint commit with your current changes",
+    "src": "react_prop"
+  },
+  {
+    "en": "Discard Changes",
+    "src": "react_prop"
+  },
+  {
+    "en": "Permanently discard your current changes before switching branches",
+    "src": "react_prop"
+  },
+  {
+    "en": "Cancel the checkout operation",
+    "src": "react_prop"
+  },
+  {
+    "en": "Submission blocked by hook",
+    "src": "react_prop"
+  },
+  {
+    "en": "Enable Run Everything?",
+    "src": "react_prop"
+  },
+  {
+    "en": "Enable",
+    "src": "react_prop"
+  },
+  {
+    "en": "Leave Ask Every Time?",
+    "src": "react_prop"
+  },
+  {
+    "en": "Command to start the stdio-based MCP server",
+    "src": "react_prop"
+  },
+  {
+    "en": "Arguments to pass to the command",
+    "src": "react_prop"
+  },
+  {
+    "en": "Environment variables to set for the server process",
+    "src": "react_prop"
+  },
+  {
+    "en": "List of tool names that are enabled for this server. If not specified, all tools are enabled by default.",
+    "src": "react_prop"
+  },
+  {
+    "en": "URL of the SSE-based MCP server",
+    "src": "react_prop"
+  },
+  {
+    "en": "Optional HTTP headers to include with every request to the server",
+    "src": "react_prop"
+  },
+  {
+    "en": "Static OAuth client credentials for this server (optional)",
+    "src": "react_prop"
+  },
+  {
+    "en": "OAuth 2.0 Client ID",
+    "src": "react_prop"
+  },
+  {
+    "en": "OAuth 2.0 Client Secret (optional)",
+    "src": "react_prop"
+  },
+  {
+    "en": "OAuth 2.0 scopes to request (optional, auto-fetched from server if not provided)",
+    "src": "react_prop"
+  },
+  {
+    "en": "New MCP Configuration",
+    "src": "react_prop"
+  },
+  {
+    "en": "Creates a new MCP configuration with example servers",
+    "src": "react_prop"
+  },
+  {
+    "en": "The schema to use for this file",
+    "src": "react_prop"
+  },
+  {
+    "en": "Skip",
+    "src": "react_prop"
+  },
+  {
+    "en": "Ignore",
+    "src": "react_prop"
+  },
+  {
+    "en": "Migrated User Rules",
+    "src": "react_prop"
+  },
+  {
+    "en": "Conversation unavailable",
+    "src": "react_prop"
+  },
+  {
+    "en": "Agent connection lost",
+    "src": "react_prop"
+  },
+  {
+    "en": "Plan",
+    "src": "react_prop"
+  },
+  {
+    "en": "Payment failed",
+    "src": "react_prop"
+  },
+  {
+    "en": "Payment Method Update Required",
+    "src": "react_prop"
+  },
+  {
+    "en": "Re-authorize your UPI payment method to restore automatic payments",
+    "src": "react_prop"
+  },
+  {
+    "en": "Plan ending soon",
+    "src": "react_prop"
+  },
+  {
+    "en": "This site can&#39;t be reached",
+    "src": "react_prop"
+  },
+  {
+    "en": "Restart Browser",
+    "src": "react_prop"
+  },
+  {
+    "en": "Connection Failed",
+    "src": "react_prop"
+  },
+  {
+    "en": "Reset zoom to 100%",
+    "src": "react_prop"
+  },
+  {
+    "en": "Zoom",
+    "src": "react_prop"
+  },
+  {
+    "en": "Clear",
+    "src": "react_prop"
+  },
+  {
+    "en": "Show Bookmark Bar",
+    "src": "react_prop"
+  },
+  {
+    "en": "Clear Browsing History",
+    "src": "react_prop"
+  },
+  {
+    "en": "Clear Cookies",
+    "src": "react_prop"
+  },
+  {
+    "en": "Clear Cache",
+    "src": "react_prop"
+  },
+  {
+    "en": "Clear Accepted Certificates",
+    "src": "react_prop"
+  },
+  {
+    "en": "Copy URL",
+    "src": "react_prop"
+  },
+  {
+    "en": "Capture Screenshot",
+    "src": "react_prop"
+  },
+  {
+    "en": "Capture Area Screenshot",
+    "src": "react_prop"
+  },
+  {
+    "en": "Hard Reload",
+    "src": "react_prop"
+  },
+  {
+    "en": "Take Screenshot",
+    "src": "react_prop"
+  },
+  {
+    "en": "Copy Current URL",
+    "src": "react_prop"
+  },
+  {
+    "en": "Browser Menu",
+    "src": "react_prop"
+  },
+  {
+    "en": "This will remove all browsing history entries.",
+    "src": "react_prop"
+  },
+  {
+    "en": "This will remove all cookies. You may be signed out of websites.",
+    "src": "react_prop"
+  },
+  {
+    "en": "This will clear the browser cache.",
+    "src": "react_prop"
+  },
+  {
+    "en": "This will remove all manually accepted certificates.",
+    "src": "react_prop"
+  },
+  {
+    "en": "Take control",
+    "src": "react_prop"
+  },
+  {
+    "en": "Browser",
+    "src": "react_prop"
+  },
+  {
+    "en": "View All Changes",
+    "src": "react_prop"
+  },
+  {
+    "en": "Accept Edits",
+    "src": "react_prop"
+  },
+  {
+    "en": "Accept Partial Edit",
+    "src": "react_prop"
+  },
+  {
+    "en": "Reject All Edits",
+    "src": "react_prop"
+  },
+  {
+    "en": "Undo Edits",
+    "src": "react_prop"
+  },
+  {
+    "en": "Reject Partial Edit",
+    "src": "react_prop"
+  },
+  {
+    "en": "Cancel Edits",
+    "src": "react_prop"
+  },
+  {
+    "en": "Go to Next Change",
+    "src": "react_prop"
+  },
+  {
+    "en": "Go to Previous Change",
+    "src": "react_prop"
+  },
+  {
+    "en": "Go to Previous Diff File",
+    "src": "react_prop"
+  },
+  {
+    "en": "Go to Next Diff File",
+    "src": "react_prop"
+  },
+  {
+    "en": "Undo File",
+    "src": "react_prop"
+  },
+  {
+    "en": "Keep File",
+    "src": "react_prop"
+  },
+  {
+    "en": "Keep all changes",
+    "src": "react_prop"
+  },
+  {
+    "en": "Review Next File",
+    "src": "react_prop"
+  },
+  {
+    "en": "Review next file",
+    "src": "react_prop"
+  },
+  {
+    "en": "Add to Chat",
+    "src": "react_prop"
+  },
+  {
+    "en": "Open a folder or workspace in the current window or new window depending on the newWindow argument. Note that opening in the same window will shutdown the current extension host process and start a new one on the given folder/workspace unless the newWindow parameter is set to true.",
+    "src": "react_prop"
+  },
+  {
+    "en": "(optional) Uri of the folder or workspace file to open. If not provided, a native dialog will ask the user for the folder",
+    "src": "react_prop"
+  },
+  {
+    "en": "Opens an new window depending on the newWindow argument.",
+    "src": "react_prop"
+  },
+  {
+    "en": "Removes an entry with the given path from the recently opened list.",
+    "src": "react_prop"
+  },
+  {
+    "en": "URI or URI string to remove from recently opened.",
+    "src": "react_prop"
+  },
+  {
+    "en": "The orientation of the root group in the layout. 0 for horizontal, 1 for vertical.",
+    "src": "react_prop"
+  },
+  {
+    "en": "Get Editor Layout",
+    "src": "react_prop"
+  },
+  {
+    "en": "Opens the provided resource in the editor.",
+    "src": "react_prop"
+  },
+  {
+    "en": "Opens the provided resources in the diff editor to compare their contents.",
+    "src": "react_prop"
+  },
+  {
+    "en": "Left-hand side resource of the diff editor",
+    "src": "react_prop"
+  },
+  {
+    "en": "Right-hand side resource of the diff editor",
+    "src": "react_prop"
+  },
+  {
+    "en": "Human readable title for the diff editor",
+    "src": "react_prop"
+  },
+  {
+    "en": "Opens a list of resources in the changes editor to compare their contents.",
+    "src": "react_prop"
+  },
+  {
+    "en": "List of resources to open in the changes editor",
+    "src": "react_prop"
+  },
+  {
+    "en": "Reload the window",
+    "src": "react_prop"
+  },
+  {
+    "en": "Altair",
+    "src": "react_prop"
+  },
+  {
+    "en": "Ara",
+    "src": "react_prop"
+  },
+  {
+    "en": "Atlas",
+    "src": "react_prop"
+  },
+  {
+    "en": "Aurora",
+    "src": "react_prop"
+  },
+  {
+    "en": "Carina",
+    "src": "react_prop"
+  },
+  {
+    "en": "Castor",
+    "src": "react_prop"
+  },
+  {
+    "en": "Celeste",
+    "src": "react_prop"
+  },
+  {
+    "en": "Cosmo",
+    "src": "react_prop"
+  },
+  {
+    "en": "Eve",
+    "src": "react_prop"
+  },
+  {
+    "en": "Helios",
+    "src": "react_prop"
+  },
+  {
+    "en": "Helix",
+    "src": "react_prop"
+  },
+  {
+    "en": "Iris",
+    "src": "react_prop"
+  },
+  {
+    "en": "Kepler",
+    "src": "react_prop"
+  },
+  {
+    "en": "Leo",
+    "src": "react_prop"
+  },
+  {
+    "en": "Liora",
+    "src": "react_prop"
+  },
+  {
+    "en": "Lumen",
+    "src": "react_prop"
+  },
+  {
+    "en": "Luna",
+    "src": "react_prop"
+  },
+  {
+    "en": "Lux",
+    "src": "react_prop"
+  },
+  {
+    "en": "Naksh",
+    "src": "react_prop"
+  },
+  {
+    "en": "Orion",
+    "src": "react_prop"
+  },
+  {
+    "en": "Perseus",
+    "src": "react_prop"
+  },
+  {
+    "en": "Rex",
+    "src": "react_prop"
+  },
+  {
+    "en": "Rigel",
+    "src": "react_prop"
+  },
+  {
+    "en": "Sal",
+    "src": "react_prop"
+  },
+  {
+    "en": "Sirius",
+    "src": "react_prop"
+  },
+  {
+    "en": "Ursa",
+    "src": "react_prop"
+  },
+  {
+    "en": "Zagan",
+    "src": "react_prop"
+  },
+  {
+    "en": "Zenith",
+    "src": "react_prop"
+  },
+  {
+    "en": "Task Sent",
+    "src": "react_prop"
+  },
+  {
+    "en": "Plays when a task is sent.",
+    "src": "react_prop"
+  },
+  {
+    "en": "Result Arrives",
+    "src": "react_prop"
+  },
+  {
+    "en": "Plays when a result arrives after silence.",
+    "src": "react_prop"
+  },
+  {
+    "en": "Needs Decision",
+    "src": "react_prop"
+  },
+  {
+    "en": "Plays when the agent needs a decision.",
+    "src": "react_prop"
+  },
+  {
+    "en": "Plays when an error occurs.",
+    "src": "react_prop"
+  },
+  {
+    "en": "Only lines numbered below this. Omit to read back from the newest line.",
+    "src": "react_prop"
+  },
+  {
+    "en": "Case-insensitive words every returned line contains.",
+    "src": "react_prop"
+  },
+  {
+    "en": "A participant's display name; returns only their lines.",
+    "src": "react_prop"
+  },
+  {
+    "en": "True returns only lines typed in the meeting's text chat.",
+    "src": "react_prop"
+  },
+  {
+    "en": "Stop listening until someone next speaks to you. Use it once the people who spoke to you are done with you: they thank you and move on, say that is all, or ask you to stop listening. Say any goodbye out loud first. You stay in the meeting. Never while a request to you is still open.",
+    "src": "react_prop"
+  },
+  {
+    "en": "A coding agent in the open workspace.",
+    "src": "react_prop"
+  },
+  {
+    "en": "Sending the voice chat's last rows",
+    "src": "react_prop"
+  },
+  {
+    "en": "No Automations Yet",
+    "src": "react_prop"
+  },
+  {
+    "en": "Files changed outside of conversations",
+    "src": "react_prop"
+  },
+  {
+    "en": "Powered by Sentry",
+    "src": "react_prop"
+  },
+  {
+    "en": "Discard",
+    "src": "react_prop"
+  },
+  {
+    "en": "View Automation",
+    "src": "react_prop"
+  },
+  {
+    "en": "No Runs Yet",
+    "src": "react_prop"
+  },
+  {
+    "en": "No Results",
+    "src": "react_prop"
+  },
+  {
+    "en": "Try different filters",
+    "src": "react_prop"
+  },
+  {
+    "en": "Runs",
+    "src": "react_prop"
+  },
+  {
+    "en": "Mine",
+    "src": "react_prop"
+  },
+  {
+    "en": "Search runs...",
+    "src": "react_prop"
+  },
+  {
+    "en": "Run history",
+    "src": "react_prop"
+  },
+  {
+    "en": "You don't have access to this automation's run history.",
+    "src": "react_prop"
+  },
+  {
+    "en": "Back to automations",
+    "src": "react_prop"
+  },
+  {
+    "en": "Settings",
+    "src": "react_prop"
+  },
+  {
+    "en": "Run History",
+    "src": "react_prop"
+  },
+  {
+    "en": "Cancel all runs",
+    "src": "react_prop"
+  },
+  {
+    "en": "Go back",
+    "src": "react_prop"
+  },
+  {
+    "en": "This automation is private",
+    "src": "react_prop"
+  },
+  {
+    "en": "This automation can only be viewed by the creator and team admins.",
+    "src": "react_prop"
+  },
+  {
+    "en": "Delete automation",
+    "src": "react_prop"
+  },
+  {
+    "en": "Add a Custom MCP",
+    "src": "react_prop"
+  },
+  {
+    "en": "Access",
+    "src": "react_prop"
+  },
+  {
+    "en": "Back",
+    "src": "react_prop"
+  },
+  {
+    "en": "Loading plugin configuration...",
+    "src": "react_prop"
+  },
+  {
+    "en": "All MCP servers from this plugin are already added.",
+    "src": "react_prop"
+  },
+  {
+    "en": "Browse MCPs",
+    "src": "react_prop"
+  },
+  {
+    "en": "Search anything",
+    "src": "react_prop"
+  },
+  {
+    "en": "Loading plugins...",
+    "src": "react_prop"
+  },
+  {
+    "en": "Custom MCP",
+    "src": "react_prop"
+  },
+  {
+    "en": "Add your own MCP server",
+    "src": "react_prop"
+  },
+  {
+    "en": "Installed",
+    "src": "react_prop"
+  },
+  {
+    "en": "GitHub is not connected",
+    "src": "react_prop"
+  },
+  {
+    "en": "Connect GitHub",
+    "src": "react_prop"
+  },
+  {
+    "en": "No organizations available",
+    "src": "react_prop"
+  },
+  {
+    "en": "No organizations found",
+    "src": "react_prop"
+  },
+  {
+    "en": "Search organizations...",
+    "src": "react_prop"
+  },
+  {
+    "en": "Selected",
+    "src": "react_prop"
+  },
+  {
+    "en": "Microsoft Teams is not connected",
+    "src": "react_prop"
+  },
+  {
+    "en": "Connect Microsoft Teams",
+    "src": "react_prop"
+  },
+  {
+    "en": "Edit Privacy Settings",
+    "src": "react_prop"
+  },
+  {
+    "en": "Learn More",
+    "src": "react_prop"
+  },
+  {
+    "en": "Unable to load templates.",
+    "src": "react_prop"
+  },
+  {
+    "en": "Evals",
+    "src": "react_prop"
+  },
+  {
+    "en": "View details",
+    "src": "react_prop"
+  },
+  {
+    "en": "View source",
+    "src": "react_prop"
+  },
+  {
+    "en": "Copy as JSON",
+    "src": "react_prop"
+  },
+  {
+    "en": "New Eval",
+    "src": "react_prop"
+  },
+  {
+    "en": "Customer Evals UI is not enabled for your account.",
+    "src": "react_prop"
+  },
+  {
+    "en": "Loading eval…",
+    "src": "react_prop"
+  },
+  {
+    "en": "Eval not found.",
+    "src": "react_prop"
+  },
+  {
+    "en": "Run Eval",
+    "src": "react_prop"
+  },
+  {
+    "en": "Schedule saved.",
+    "src": "react_prop"
+  },
+  {
+    "en": "Trigger a code action",
+    "src": "react_prop"
+  },
+  {
+    "en": "Source Action...",
+    "src": "react_prop"
+  },
+  {
+    "en": "Paste as",
+    "src": "react_prop"
+  },
+  {
+    "en": "Unfold the content in the editor",
+    "src": "react_prop"
+  },
+  {
+    "en": "Fold the content in the editor",
+    "src": "react_prop"
+  },
+  {
+    "en": "Controls if and when the hover should take focus upon being triggered by this action.",
+    "src": "react_prop"
+  },
+  {
+    "en": "Update Ghost Text",
+    "src": "react_prop"
+  },
+  {
+    "en": "Add Symbol to Current Chat...",
+    "src": "react_prop"
+  },
+  {
+    "en": "Add Symbol to New Chat...",
+    "src": "react_prop"
+  },
+  {
+    "en": "Create a cursor rule from the highlighted text",
+    "src": "react_prop"
+  },
+  {
+    "en": "Open Rule",
+    "src": "react_prop"
+  },
+  {
+    "en": "Open the generated rule file",
+    "src": "react_prop"
+  },
+  {
+    "en": "View Status Page",
+    "src": "react_prop"
+  },
+  {
+    "en": "Renderer-side health snapshot captured by the process reporting the extension-host unresponsive Sentry event. Long-task, GC, and event-loop-lag arrays are ordered oldest to newest.",
+    "src": "react_prop"
+  },
+  {
+    "en": "Resource counter samples selected around the extension-host unresponsive window. Targets are T-1s before detection, T+0 at detection, and T+5s after detection; null samples mean no buffered ext-host update was available near that target.",
+    "src": "react_prop"
+  },
+  {
+    "en": "Name of the debug visualizer",
+    "src": "react_prop"
+  },
+  {
+    "en": "Condition when the debug visualizer is applicable",
+    "src": "react_prop"
+  },
+  {
+    "en": "Quick access",
+    "src": "react_prop"
+  },
+  {
+    "en": "Submenu",
+    "src": "react_prop"
+  },
+  {
+    "en": "Connect Your Repos",
+    "src": "react_prop"
+  },
+  {
+    "en": "Open Bugbot Fix?",
+    "src": "react_prop"
+  },
+  {
+    "en": "Refresh Plan?",
+    "src": "react_prop"
+  },
+  {
+    "en": "Open Shared Chat?",
+    "src": "react_prop"
+  },
+  {
+    "en": "Open Project Link?",
+    "src": "react_prop"
+  },
+  {
+    "en": "Rewrite Now",
+    "src": "react_prop"
+  },
+  {
+    "en": "Show History",
+    "src": "react_prop"
+  },
+  {
+    "en": "Open as Editor",
+    "src": "react_prop"
+  },
+  {
+    "en": "Open as Pane",
+    "src": "react_prop"
+  },
+  {
+    "en": "Reset Position",
+    "src": "react_prop"
+  },
+  {
+    "en": "Reset Composer Position",
+    "src": "react_prop"
+  },
+  {
+    "en": "Open Composer Settings",
+    "src": "react_prop"
+  },
+  {
+    "en": "Collapse",
+    "src": "react_prop"
+  },
+  {
+    "en": "Collapse Composer",
+    "src": "react_prop"
+  },
+  {
+    "en": "Mark as fixed",
+    "src": "react_prop"
+  },
+  {
+    "en": "Potential issue detected (FAKE DEV MODE)",
+    "src": "react_prop"
+  },
+  {
+    "en": "This is a fake bug generated for frontend development. The agent_review_fake_dev feature flag is enabled.",
+    "src": "react_prop"
+  },
+  {
+    "en": "No sign-in required",
+    "src": "react_prop"
+  },
+  {
+    "en": "Anyone with the link",
+    "src": "react_prop"
+  },
+  {
+    "en": "Save Image As...",
+    "src": "react_prop"
+  },
+  {
+    "en": "Copy Image",
+    "src": "react_prop"
+  },
+  {
+    "en": "Download",
+    "src": "react_prop"
+  },
+  {
+    "en": "Image actions",
+    "src": "react_prop"
+  },
+  {
+    "en": "Undo",
+    "src": "react_prop"
+  },
+  {
+    "en": "Zoom out",
+    "src": "react_prop"
+  },
+  {
+    "en": "Zoom in",
+    "src": "react_prop"
+  },
+  {
+    "en": "Reset zoom",
+    "src": "react_prop"
+  },
+  {
+    "en": "Close",
+    "src": "react_prop"
+  },
+  {
+    "en": "Previous image",
+    "src": "react_prop"
+  },
+  {
+    "en": "Next image",
+    "src": "react_prop"
+  },
+  {
+    "en": "True",
+    "src": "react_prop"
+  },
+  {
+    "en": "False",
+    "src": "react_prop"
+  },
+  {
+    "en": "Skip this parameter",
+    "src": "react_prop"
+  },
+  {
+    "en": "Diff with Main Branch",
+    "src": "react_prop"
+  },
+  {
+    "en": "Create",
+    "src": "react_prop"
+  },
+  {
+    "en": "Define a new skill for the agent to use",
+    "src": "react_prop"
+  },
+  {
+    "en": "Open Existing",
+    "src": "react_prop"
+  },
+  {
+    "en": "Set new limit",
+    "src": "react_prop"
+  },
+  {
+    "en": "Request limit increase",
+    "src": "react_prop"
+  },
+  {
+    "en": "Drag to adjust maximum",
+    "src": "react_prop"
+  },
+  {
+    "en": "Upgrade to Pro+",
+    "src": "react_prop"
+  },
+  {
+    "en": "Upgrade to Ultra",
+    "src": "react_prop"
+  },
+  {
+    "en": "Auto has significantly higher usage limits",
+    "src": "react_prop"
+  },
+  {
+    "en": "Switched to Auto, which provides significantly higher usage limits.",
+    "src": "react_prop"
+  },
+  {
+    "en": "Press",
+    "src": "react_prop"
+  },
+  {
+    "en": "Log in",
+    "src": "react_prop"
+  },
+  {
+    "en": "Plan changes",
+    "src": "react_prop"
+  },
+  {
+    "en": "Generate an implementation plan",
+    "src": "react_prop"
+  },
+  {
+    "en": "Debug",
+    "src": "react_prop"
+  },
+  {
+    "en": "Debug issues",
+    "src": "react_prop"
+  },
+  {
+    "en": "Pinpoint the root cause of an issue",
+    "src": "react_prop"
+  },
+  {
+    "en": "Ask",
+    "src": "react_prop"
+  },
+  {
+    "en": "Ask questions",
+    "src": "react_prop"
+  },
+  {
+    "en": "Answer questions without making edits",
+    "src": "react_prop"
+  },
+  {
+    "en": "Multitask",
+    "src": "react_prop"
+  },
+  {
+    "en": "Coordinate tasks",
+    "src": "react_prop"
+  },
+  {
+    "en": "Orchestrate multiple subagents in parallel",
+    "src": "react_prop"
+  },
+  {
+    "en": "MAX Mode",
+    "src": "react_prop"
+  },
+  {
+    "en": "Enable MAX Mode",
+    "src": "react_prop"
+  },
+  {
+    "en": "Show all models…",
+    "src": "react_prop"
+  },
+  {
+    "en": "More Models",
+    "src": "react_prop"
+  },
+  {
+    "en": "Unlock 3x more usage on Agent & more",
+    "src": "react_prop"
+  },
+  {
+    "en": "View Pricing",
+    "src": "react_prop"
+  },
+  {
+    "en": "MAX",
+    "src": "react_prop"
+  },
+  {
+    "en": "Auto-Detect",
+    "src": "react_prop"
+  },
+  {
+    "en": "Allow network access",
+    "src": "react_prop"
+  },
+  {
+    "en": "Connect GitHub/GitLab",
+    "src": "react_prop"
+  },
+  {
+    "en": "Conversation Corrupted",
+    "src": "react_prop"
+  },
+  {
+    "en": "Start New Chat",
+    "src": "react_prop"
+  },
+  {
+    "en": "Revert files to this message?",
+    "src": "react_prop"
+  },
+  {
+    "en": "Revert Files",
+    "src": "react_prop"
+  },
+  {
+    "en": "Keep Files",
+    "src": "react_prop"
+  },
+  {
+    "en": "Resubmit",
+    "src": "react_prop"
+  },
+  {
+    "en": "Resubmit for all agents",
+    "src": "react_prop"
+  },
+  {
+    "en": "Disable Inline Diffs",
+    "src": "react_prop"
+  },
+  {
+    "en": "Model Status",
+    "src": "react_prop"
+  },
+  {
+    "en": "Use External Browser",
+    "src": "react_prop"
+  },
+  {
+    "en": "Do not use browser",
+    "src": "react_prop"
+  },
+  {
+    "en": "Resume goal",
+    "src": "react_prop"
+  },
+  {
+    "en": "Pause goal",
+    "src": "react_prop"
+  },
+  {
+    "en": "Steer New Messages?",
+    "src": "react_prop"
+  },
+  {
+    "en": "Steering sends new messages to Agent while it works, without stopping it. Open Settings to turn it on.",
+    "src": "react_prop"
+  },
+  {
+    "en": "Keep Queuing",
+    "src": "react_prop"
+  },
+  {
+    "en": "Generating",
+    "src": "react_prop"
+  },
+  {
+    "en": "Applying",
+    "src": "react_prop"
+  },
+  {
+    "en": "Running Capabilities",
+    "src": "react_prop"
+  },
+  {
+    "en": "Stopped",
+    "src": "react_prop"
+  },
+  {
+    "en": "Move to New Chat",
+    "src": "react_prop"
+  },
+  {
+    "en": "New Message Settings",
+    "src": "react_prop"
+  },
+  {
+    "en": "Stop",
+    "src": "react_prop"
+  },
+  {
+    "en": "Undo Apply",
+    "src": "react_prop"
+  },
+  {
+    "en": "Keep",
+    "src": "react_prop"
+  },
+  {
+    "en": "Apply",
+    "src": "react_prop"
+  },
+  {
+    "en": "Claude Code",
+    "src": "react_prop"
+  },
+  {
+    "en": "New Project",
+    "src": "react_prop"
+  },
+  {
+    "en": "Remote Control Agent",
+    "src": "react_prop"
+  },
+  {
+    "en": "Worktree",
+    "src": "react_prop"
+  },
+  {
+    "en": "Cloud Agent",
+    "src": "react_prop"
+  },
+  {
+    "en": "Try Again",
+    "src": "react_prop"
+  },
+  {
+    "en": "Open Desktop",
+    "src": "react_prop"
+  },
+  {
+    "en": "Review changes",
+    "src": "react_prop"
+  },
+  {
+    "en": "Waiting for upload...",
+    "src": "react_prop"
+  },
+  {
+    "en": "Failed to load artifact",
+    "src": "react_prop"
+  },
+  {
+    "en": "Choose Where to Download",
+    "src": "react_prop"
+  },
+  {
+    "en": "File actions",
+    "src": "react_prop"
+  },
+  {
+    "en": "Copy Table",
+    "src": "react_prop"
+  },
+  {
+    "en": "Copy as Markdown",
+    "src": "react_prop"
+  },
+  {
+    "en": "Copy Message",
+    "src": "react_prop"
+  },
+  {
+    "en": "Media actions",
+    "src": "react_prop"
+  },
+  {
+    "en": "Transcript actions",
+    "src": "react_prop"
+  },
+  {
+    "en": "Select All",
+    "src": "react_prop"
+  },
+  {
+    "en": "Search with Google",
+    "src": "react_prop"
+  },
+  {
+    "en": "Table actions",
+    "src": "react_prop"
+  },
+  {
+    "en": "Link actions",
+    "src": "react_prop"
+  },
+  {
+    "en": "Copy Link",
+    "src": "react_prop"
+  },
+  {
+    "en": "Open in External Browser",
+    "src": "react_prop"
+  },
+  {
+    "en": "Open Pull Request",
+    "src": "react_prop"
+  },
+  {
+    "en": "Open Canvas",
+    "src": "react_prop"
+  },
+  {
+    "en": "Open Agent",
+    "src": "react_prop"
+  },
+  {
+    "en": "Open Terminal",
+    "src": "react_prop"
+  },
+  {
+    "en": "Copy Path",
+    "src": "react_prop"
+  },
+  {
+    "en": "Open in Slack",
+    "src": "react_prop"
+  },
+  {
+    "en": "Save edit",
+    "src": "react_prop"
+  },
+  {
+    "en": "Processing voice input…",
+    "src": "react_prop"
+  },
+  {
+    "en": "Voice input unavailable",
+    "src": "react_prop"
+  },
+  {
+    "en": "Dictate",
+    "src": "react_prop"
+  },
+  {
+    "en": "Cancel recording",
+    "src": "react_prop"
+  },
+  {
+    "en": "Stop recording",
+    "src": "react_prop"
+  },
+  {
+    "en": "Trending",
+    "src": "react_prop"
+  },
+  {
+    "en": "Add agents, context, tools",
+    "src": "react_prop"
+  },
+  {
+    "en": "Files & Folders",
+    "src": "react_prop"
+  },
+  {
+    "en": "Past Chats",
+    "src": "react_prop"
+  },
+  {
+    "en": "Slash commands",
+    "src": "react_prop"
+  },
+  {
+    "en": "Mentions",
+    "src": "react_prop"
+  },
+  {
+    "en": "Pull requests",
+    "src": "react_prop"
+  },
+  {
+    "en": "View Source",
+    "src": "react_prop"
+  },
+  {
+    "en": "Cut",
+    "src": "react_prop"
+  },
+  {
+    "en": "Paste",
+    "src": "react_prop"
+  },
+  {
+    "en": "Prompt input actions",
+    "src": "react_prop"
+  },
+  {
+    "en": "Unable to load this step.",
+    "src": "react_prop"
+  },
+  {
+    "en": "Prompt actions",
+    "src": "react_prop"
+  },
+  {
+    "en": "Request received",
+    "src": "react_prop"
+  },
+  {
+    "en": "Received prewarmed pod",
+    "src": "react_prop"
+  },
+  {
+    "en": "Stale snapshot from warm fork",
+    "src": "react_prop"
+  },
+  {
+    "en": "Pod requested",
+    "src": "react_prop"
+  },
+  {
+    "en": "Pod ready",
+    "src": "react_prop"
+  },
+  {
+    "en": "First token",
+    "src": "react_prop"
+  },
+  {
+    "en": "Timeline [internal]",
+    "src": "react_prop"
+  },
+  {
+    "en": "Waiting for environment…",
+    "src": "react_prop"
+  },
+  {
+    "en": "Loading conversation",
+    "src": "react_prop"
+  },
+  {
+    "en": "Copy Prompt",
+    "src": "react_prop"
+  },
+  {
+    "en": "No branches",
+    "src": "react_prop"
+  },
+  {
+    "en": "Quick",
+    "src": "react_prop"
+  },
+  {
+    "en": "Deep",
+    "src": "react_prop"
+  },
+  {
+    "en": "Fix with Agent",
+    "src": "react_prop"
+  },
+  {
+    "en": "Thumbs Up",
+    "src": "react_prop"
+  },
+  {
+    "en": "Thumbs Down",
+    "src": "react_prop"
+  },
+  {
+    "en": "Push",
+    "src": "react_prop"
+  },
+  {
+    "en": "Create PR",
+    "src": "react_prop"
+  },
+  {
+    "en": "Commit",
+    "src": "react_prop"
+  },
+  {
+    "en": "Commit on Main Branch",
+    "src": "react_prop"
+  },
+  {
+    "en": "Create New Branch",
+    "src": "react_prop"
+  },
+  {
+    "en": "Commit on Main",
+    "src": "react_prop"
+  },
+  {
+    "en": "Commit & Open Pull Request",
+    "src": "react_prop"
+  },
+  {
+    "en": "Keep All",
+    "src": "react_prop"
+  },
+  {
+    "en": "Fix All",
+    "src": "react_prop"
+  },
+  {
+    "en": "View Plan",
+    "src": "react_prop"
+  },
+  {
+    "en": "Incorrect",
+    "src": "react_prop"
+  },
+  {
+    "en": "Incomplete",
+    "src": "react_prop"
+  },
+  {
+    "en": "Too slow",
+    "src": "react_prop"
+  },
+  {
+    "en": "Build in Parallel",
+    "src": "react_prop"
+  },
+  {
+    "en": "New",
+    "src": "react_prop"
+  },
+  {
+    "en": "Add an agent to get started",
+    "src": "react_prop"
+  },
+  {
+    "en": "Todo description...",
+    "src": "react_prop"
+  },
+  {
+    "en": "Build in New Agent",
+    "src": "react_prop"
+  },
+  {
+    "en": "Add a to-do to get started",
+    "src": "react_prop"
+  },
+  {
+    "en": "Start writing your plan...",
+    "src": "react_prop"
+  },
+  {
+    "en": "MCP App",
+    "src": "react_prop"
+  },
+  {
+    "en": "Always allow",
+    "src": "react_prop"
+  },
+  {
+    "en": "Tool call",
+    "src": "react_prop"
+  },
+  {
+    "en": "Await",
+    "src": "react_prop"
+  },
+  {
+    "en": "Await task",
+    "src": "react_prop"
+  },
+  {
+    "en": "Delete file",
+    "src": "react_prop"
+  },
+  {
+    "en": "Edit file",
+    "src": "react_prop"
+  },
+  {
+    "en": "Get MCP tools",
+    "src": "react_prop"
+  },
+  {
+    "en": "Find files",
+    "src": "react_prop"
+  },
+  {
+    "en": "List directory",
+    "src": "react_prop"
+  },
+  {
+    "en": "Read file",
+    "src": "react_prop"
+  },
+  {
+    "en": "Read lints",
+    "src": "react_prop"
+  },
+  {
+    "en": "Run command",
+    "src": "react_prop"
+  },
+  {
+    "en": "Semantic search",
+    "src": "react_prop"
+  },
+  {
+    "en": "Task",
+    "src": "react_prop"
+  },
+  {
+    "en": "Update todos",
+    "src": "react_prop"
+  },
+  {
+    "en": "Fetch webpage",
+    "src": "react_prop"
+  },
+  {
+    "en": "Search web",
+    "src": "react_prop"
+  },
+  {
+    "en": "Ask question",
+    "src": "react_prop"
+  },
+  {
+    "en": "Computer use",
+    "src": "react_prop"
+  },
+  {
+    "en": "Create plan",
+    "src": "react_prop"
+  },
+  {
+    "en": "Generate image",
+    "src": "react_prop"
+  },
+  {
+    "en": "Authenticate MCP",
+    "src": "react_prop"
+  },
+  {
+    "en": "Read MCP resource",
+    "src": "react_prop"
+  },
+  {
+    "en": "Screen recording",
+    "src": "react_prop"
+  },
+  {
+    "en": "Switch mode",
+    "src": "react_prop"
+  },
+  {
+    "en": "Visualization options",
+    "src": "react_prop"
+  },
+  {
+    "en": "Internal",
+    "src": "react_prop"
+  },
+  {
+    "en": "Download request content",
+    "src": "react_prop"
+  },
+  {
+    "en": "Tail row is not mounted",
+    "src": "react_prop"
+  },
+  {
+    "en": "Mounted top while away from bottom",
+    "src": "react_prop"
+  },
+  {
+    "en": "Visible row has unloaded bubble data",
+    "src": "react_prop"
+  },
+  {
+    "en": "Measured row height drift is large",
+    "src": "react_prop"
+  },
+  {
+    "en": "Rendered row height differs from virtualizer size",
+    "src": "react_prop"
+  },
+  {
+    "en": "React-owned row height differs from virtualizer size",
+    "src": "react_prop"
+  },
+  {
+    "en": "Rendered rows overlap in the DOM",
+    "src": "react_prop"
+  },
+  {
+    "en": "A row measurement was rejected as stale or oscillating",
+    "src": "react_prop"
+  },
+  {
+    "en": "Conversation switch scroll gate is active",
+    "src": "react_prop"
+  },
+  {
+    "en": "Fork Chat",
+    "src": "react_prop"
+  },
+  {
+    "en": "Fork this chat",
+    "src": "react_prop"
+  },
+  {
+    "en": "Open in New Tab",
+    "src": "react_prop"
+  },
+  {
+    "en": "Open chat in a new tab",
+    "src": "react_prop"
+  },
+  {
+    "en": "Keep all pending changes",
+    "src": "react_prop"
+  },
+  {
+    "en": "Undo All",
+    "src": "react_prop"
+  },
+  {
+    "en": "Undo all pending changes",
+    "src": "react_prop"
+  },
+  {
+    "en": "Mark as Read",
+    "src": "react_prop"
+  },
+  {
+    "en": "Mark chat as read",
+    "src": "react_prop"
+  },
+  {
+    "en": "Mark as Unread",
+    "src": "react_prop"
+  },
+  {
+    "en": "Mark chat as unread",
+    "src": "react_prop"
+  },
+  {
+    "en": "Delete chat",
+    "src": "react_prop"
+  },
+  {
+    "en": "Rename chat",
+    "src": "react_prop"
+  },
+  {
+    "en": "Show More",
+    "src": "react_prop"
+  },
+  {
+    "en": "Show Less",
+    "src": "react_prop"
+  },
+  {
+    "en": "No agents yet",
+    "src": "react_prop"
+  },
+  {
+    "en": "Create an agent to start working on tasks",
+    "src": "react_prop"
+  },
+  {
+    "en": "Your branches",
+    "src": "react_prop"
+  },
+  {
+    "en": "Use commit hash",
+    "src": "react_prop"
+  },
+  {
+    "en": "New worktree",
+    "src": "react_prop"
+  },
+  {
+    "en": "Use development environment",
+    "src": "react_prop"
+  },
+  {
+    "en": "Production",
+    "src": "react_prop"
+  },
+  {
+    "en": "Use production environment",
+    "src": "react_prop"
+  },
+  {
+    "en": "Full Local",
+    "src": "react_prop"
+  },
+  {
+    "en": "Use full local environment (non-VM running locally)",
+    "src": "react_prop"
+  },
+  {
+    "en": "Applying changes locally…",
+    "src": "react_prop"
+  },
+  {
+    "en": "Checking out branch…",
+    "src": "react_prop"
+  },
+  {
+    "en": "Incorrect Repository",
+    "src": "react_prop"
+  },
+  {
+    "en": "Ask follow-ups to the Cloud Agent...",
+    "src": "react_prop"
+  },
+  {
+    "en": "Apply changes locally",
+    "src": "react_prop"
+  },
+  {
+    "en": "Checkout Branch",
+    "src": "react_prop"
+  },
+  {
+    "en": "Checkout branch locally",
+    "src": "react_prop"
+  },
+  {
+    "en": "Checkout & Move to Local",
+    "src": "react_prop"
+  },
+  {
+    "en": "Checkout branch and convert agent to local mode",
+    "src": "react_prop"
+  },
+  {
+    "en": "View PR",
+    "src": "react_prop"
+  },
+  {
+    "en": "Open pull request in browser",
+    "src": "react_prop"
+  },
+  {
+    "en": "Mark ready for review",
+    "src": "react_prop"
+  },
+  {
+    "en": "Convert draft PR to open PR",
+    "src": "react_prop"
+  },
+  {
+    "en": "Squash merge",
+    "src": "react_prop"
+  },
+  {
+    "en": "Squash all commits into one",
+    "src": "react_prop"
+  },
+  {
+    "en": "Rebase merge",
+    "src": "react_prop"
+  },
+  {
+    "en": "Rebase and merge commits",
+    "src": "react_prop"
+  },
+  {
+    "en": "Merge commit",
+    "src": "react_prop"
+  },
+  {
+    "en": "Create a merge commit",
+    "src": "react_prop"
+  },
+  {
+    "en": "Create a new pull request",
+    "src": "react_prop"
+  },
+  {
+    "en": "Review",
+    "src": "react_prop"
+  },
+  {
+    "en": "Open in Web",
+    "src": "react_prop"
+  },
+  {
+    "en": "Open Virtual Machine",
+    "src": "react_prop"
+  },
+  {
+    "en": "Copy Base Branch Name",
+    "src": "react_prop"
+  },
+  {
+    "en": "Open Prompt Quality",
+    "src": "react_prop"
+  },
+  {
+    "en": "Open Datadog Logs",
+    "src": "react_prop"
+  },
+  {
+    "en": "Open Request Logs",
+    "src": "react_prop"
+  },
+  {
+    "en": "More actions",
+    "src": "react_prop"
+  },
+  {
+    "en": "Pin",
+    "src": "react_prop"
+  },
+  {
+    "en": "Unpin",
+    "src": "react_prop"
+  },
+  {
+    "en": "Find with Agent",
+    "src": "react_prop"
+  },
+  {
+    "en": "Search Agents...",
+    "src": "react_prop"
+  },
+  {
+    "en": "Restore",
+    "src": "react_prop"
+  },
+  {
+    "en": "Restore chat",
+    "src": "react_prop"
+  },
+  {
+    "en": "Rename cloud agent",
+    "src": "react_prop"
+  },
+  {
+    "en": "Copy worktree path",
+    "src": "react_prop"
+  },
+  {
+    "en": "Open terminal in worktree",
+    "src": "react_prop"
+  },
+  {
+    "en": "Open new window in worktree",
+    "src": "react_prop"
+  },
+  {
+    "en": "Export Transcript",
+    "src": "react_prop"
+  },
+  {
+    "en": "Give Feedback",
+    "src": "react_prop"
+  },
+  {
+    "en": "Open in Datadog",
+    "src": "react_prop"
+  },
+  {
+    "en": "Export Chat (Developer)",
+    "src": "react_prop"
+  },
+  {
+    "en": "Still running locally?",
+    "src": "react_prop"
+  },
+  {
+    "en": "Move to Cloud to keep running longer without your computer open.",
+    "src": "react_prop"
+  },
+  {
+    "en": "Connection looks slow",
+    "src": "react_prop"
+  },
+  {
+    "en": "Move to Cloud so the agent can keep running even if you disconnect.",
+    "src": "react_prop"
+  },
+  {
+    "en": "Continue running in Cloud?",
+    "src": "react_prop"
+  },
+  {
+    "en": "Move this agent to the Cloud to run longer without your computer open.",
+    "src": "react_prop"
+  },
+  {
+    "en": "Export Chat",
+    "src": "react_prop"
+  },
+  {
+    "en": "All team members can access",
+    "src": "react_prop"
+  },
+  {
+    "en": "Public",
+    "src": "react_prop"
+  },
+  {
+    "en": "Anyone with the link can access",
+    "src": "react_prop"
+  },
+  {
+    "en": "Create Chat",
+    "src": "react_prop"
+  },
+  {
+    "en": "MCP Notification",
+    "src": "react_prop"
+  },
+  {
+    "en": "Network Access Notification",
+    "src": "react_prop"
+  },
+  {
+    "en": "GitHub Auth Notification",
+    "src": "react_prop"
+  },
+  {
+    "en": "Mode Nudge - Plan",
+    "src": "react_prop"
+  },
+  {
+    "en": "Mode Nudge - Debug",
+    "src": "react_prop"
+  },
+  {
+    "en": "Clear Notification",
+    "src": "react_prop"
+  },
+  {
+    "en": "This is a test MCP notification for development",
+    "src": "react_prop"
+  },
+  {
+    "en": "Open exported chat",
+    "src": "react_prop"
+  },
+  {
+    "en": "Stop sharing",
+    "src": "react_prop"
+  },
+  {
+    "en": "Replace Chat",
+    "src": "react_prop"
+  },
+  {
+    "en": "Toggle Chat Pane",
+    "src": "react_prop"
+  },
+  {
+    "en": "Maximize Chat",
+    "src": "react_prop"
+  },
+  {
+    "en": "Replace Agent",
+    "src": "react_prop"
+  },
+  {
+    "en": "Show Chat History",
+    "src": "react_prop"
+  },
+  {
+    "en": "Investigate Error in Chat",
+    "src": "react_prop"
+  },
+  {
+    "en": "Import Chat",
+    "src": "react_prop"
+  },
+  {
+    "en": "Bulk Import Chats — pick directory of exported chats",
+    "src": "react_prop"
+  },
+  {
+    "en": "Close Running Tab?",
+    "src": "react_prop"
+  },
+  {
+    "en": "Close Tab",
+    "src": "react_prop"
+  },
+  {
+    "en": "Reset Chat Mode to Default",
+    "src": "react_prop"
+  },
+  {
+    "en": "Agent Settings",
+    "src": "react_prop"
+  },
+  {
+    "en": "Rename Chat",
+    "src": "react_prop"
+  },
+  {
+    "en": "Move into New Window",
+    "src": "react_prop"
+  },
+  {
+    "en": "Add to Home",
+    "src": "react_prop"
+  },
+  {
+    "en": "Decline",
+    "src": "react_prop"
+  },
+  {
+    "en": "Open Debug Directory",
+    "src": "react_prop"
+  },
+  {
+    "en": "Close Chat",
+    "src": "react_prop"
+  },
+  {
+    "en": "Close Other Chats",
+    "src": "react_prop"
+  },
+  {
+    "en": "More",
+    "src": "react_prop"
+  },
+  {
+    "en": "Focus Options",
+    "src": "react_prop"
+  },
+  {
+    "en": "View changelog",
+    "src": "react_prop"
+  },
+  {
+    "en": "Stop Bisect",
+    "src": "react_prop"
+  },
+  {
+    "en": "Review Changes",
+    "src": "react_prop"
+  },
+  {
+    "en": "Push local branch to remote",
+    "src": "react_prop"
+  },
+  {
+    "en": "Push branch to remote",
+    "src": "react_prop"
+  },
+  {
+    "en": "Failed to push branch",
+    "src": "react_prop"
+  },
+  {
+    "en": "Failed to start Cloud Agent",
+    "src": "react_prop"
+  },
+  {
+    "en": "Failed to switch to Cloud Agent",
+    "src": "react_prop"
+  },
+  {
+    "en": "Cloud Agent requires code storage",
+    "src": "react_prop"
+  },
+  {
+    "en": "Disable Privacy Mode",
+    "src": "react_prop"
+  },
+  {
+    "en": "Enable Storage",
+    "src": "react_prop"
+  },
+  {
+    "en": "Upgrade to use Cloud Agents",
+    "src": "react_prop"
+  },
+  {
+    "en": "Failed to collect conversation history",
+    "src": "react_prop"
+  },
+  {
+    "en": "Refresh Status",
+    "src": "react_prop"
+  },
+  {
+    "en": "Continue Locally",
+    "src": "react_prop"
+  },
+  {
+    "en": "Retry cloud agent request",
+    "src": "react_prop"
+  },
+  {
+    "en": "Failed to retry Cloud Agent",
+    "src": "react_prop"
+  },
+  {
+    "en": "Failed to enqueue follow-up",
+    "src": "react_prop"
+  },
+  {
+    "en": "Cloud Agents require a Git repo",
+    "src": "react_prop"
+  },
+  {
+    "en": "Git Not Initialized",
+    "src": "react_prop"
+  },
+  {
+    "en": "No Git Remote",
+    "src": "react_prop"
+  },
+  {
+    "en": "Workspace Not at Git Root",
+    "src": "react_prop"
+  },
+  {
+    "en": "Send Feedback",
+    "src": "react_prop"
+  },
+  {
+    "en": "Sending feedback…",
+    "src": "react_prop"
+  },
+  {
+    "en": "Open setup guide",
+    "src": "react_prop"
+  },
+  {
+    "en": "Copy session ID",
+    "src": "react_prop"
+  },
+  {
+    "en": "Terminal",
+    "src": "react_prop"
+  },
+  {
+    "en": "Example migration",
+    "src": "react_prop"
+  },
+  {
+    "en": "Migrate legacy isWebSearchToolEnabled and isWebSearchToolEnabled2 to isWebSearchToolEnabled3",
+    "src": "react_prop"
+  },
+  {
+    "en": "Migrate all max models to the new max mode",
+    "src": "react_prop"
+  },
+  {
+    "en": "Add background mode to composer modes",
+    "src": "react_prop"
+  },
+  {
+    "en": "Remove review mode from composer modes",
+    "src": "react_prop"
+  },
+  {
+    "en": "Add review-edits mode to composer modes",
+    "src": "react_prop"
+  },
+  {
+    "en": "Rename manual mode to review mode for review-edits",
+    "src": "react_prop"
+  },
+  {
+    "en": "Rename review mode to careful for review-edits",
+    "src": "react_prop"
+  },
+  {
+    "en": "Migrate codeBlockDisplayPreference from expanded to collapsed (compact mode as default)",
+    "src": "react_prop"
+  },
+  {
+    "en": "Add plan mode to composer modes",
+    "src": "react_prop"
+  },
+  {
+    "en": "Reorder composer modes to: agent, plan, background, chat",
+    "src": "react_prop"
+  },
+  {
+    "en": "Add spec mode to composer modes",
+    "src": "react_prop"
+  },
+  {
+    "en": "Migrate MCP Tools Protection setting to Playwright Protection",
+    "src": "react_prop"
+  },
+  {
+    "en": "Add triage mode to composer modes",
+    "src": "react_prop"
+  },
+  {
+    "en": "Reset auto format on agent finish override",
+    "src": "react_prop"
+  },
+  {
+    "en": "Migrate auto-approved mode transitions allowlist to a global toggle",
+    "src": "react_prop"
+  },
+  {
+    "en": "Composer Session End Hooks",
+    "src": "react_prop"
+  },
+  {
+    "en": "Create Pull Request",
+    "src": "react_prop"
+  },
+  {
+    "en": "Open from this branch",
+    "src": "react_prop"
+  },
+  {
+    "en": "Open from new branch",
+    "src": "react_prop"
+  },
+  {
+    "en": "Workspace Not Found",
+    "src": "react_prop"
+  },
+  {
+    "en": "Incorrect Branch",
+    "src": "react_prop"
+  },
+  {
+    "en": "Continue Anyway",
+    "src": "react_prop"
+  },
+  {
+    "en": "Merge manually",
+    "src": "react_prop"
+  },
+  {
+    "en": "Merge",
+    "src": "react_prop"
+  },
+  {
+    "en": "Stash changes",
+    "src": "react_prop"
+  },
+  {
+    "en": "Analytics Events",
+    "src": "react_prop"
+  },
+  {
+    "en": "Flushing analytics events",
+    "src": "react_prop"
+  },
+  {
+    "en": "Score Commit for AI Content",
+    "src": "react_prop"
+  },
+  {
+    "en": "Yes",
+    "src": "react_prop"
+  },
+  {
+    "en": "Recent commits - Select Repositories",
+    "src": "react_prop"
+  },
+  {
+    "en": "Recent commits - Select Commits",
+    "src": "react_prop"
+  },
+  {
+    "en": "Recent commits",
+    "src": "react_prop"
+  },
+  {
+    "en": "No commit has been scored yet",
+    "src": "react_prop"
+  },
+  {
+    "en": "Testers only: shows the Grok Build card again and opens its flow.",
+    "src": "react_prop"
+  },
+  {
+    "en": "Screenshot",
+    "src": "react_prop"
+  },
+  {
+    "en": "Retake Screenshot",
+    "src": "react_prop"
+  },
+  {
+    "en": "Choose Image",
+    "src": "react_prop"
+  },
+  {
+    "en": "Remove Screenshot",
+    "src": "react_prop"
+  },
+  {
+    "en": "Drop or click to attach an image",
+    "src": "react_prop"
+  },
+  {
+    "en": "Report Bug",
+    "src": "react_prop"
+  },
+  {
+    "en": "Describe the bug...",
+    "src": "react_prop"
+  },
+  {
+    "en": "Slack channel",
+    "src": "react_prop"
+  },
+  {
+    "en": "Include Application Logs",
+    "src": "react_prop"
+  },
+  {
+    "en": "Submit",
+    "src": "react_prop"
+  },
+  {
+    "en": "View Hooks",
+    "src": "react_prop"
+  },
+  {
+    "en": "Choose a folder for your new project",
+    "src": "react_prop"
+  },
+  {
+    "en": "The language for the cell",
+    "src": "react_prop"
+  },
+  {
+    "en": "The cell range options",
+    "src": "react_prop"
+  },
+  {
+    "en": "The document uri",
+    "src": "react_prop"
+  },
+  {
+    "en": "Whether the cell should be revealed into view automatically",
+    "src": "react_prop"
+  },
+  {
+    "en": "The cell index",
+    "src": "react_prop"
+  },
+  {
+    "en": "The cell range",
+    "src": "react_prop"
+  },
+  {
+    "en": "The target cell language",
+    "src": "react_prop"
+  },
+  {
+    "en": "The kernel info",
+    "src": "react_prop"
+  },
+  {
+    "en": "Multi Cursor Edit",
+    "src": "react_prop"
+  },
+  {
+    "en": "Search Extensions",
+    "src": "react_prop"
+  },
+  {
+    "en": "Undo Notebook",
+    "src": "react_prop"
+  },
+  {
+    "en": "Keep Notebook",
+    "src": "react_prop"
+  },
+  {
+    "en": "Interactive Editor",
+    "src": "react_prop"
+  },
+  {
+    "en": "Show Options",
+    "src": "react_prop"
+  },
+  {
+    "en": "Interactive resource Uri",
+    "src": "react_prop"
+  },
+  {
+    "en": "Notebook controller Id",
+    "src": "react_prop"
+  },
+  {
+    "en": "Notebook editor title",
+    "src": "react_prop"
+  },
+  {
+    "en": "Execute the Contents of the Input Box",
+    "src": "react_prop"
+  },
+  {
+    "en": "Build Locally",
+    "src": "react_prop"
+  },
+  {
+    "en": "Build in Cloud",
+    "src": "react_prop"
+  },
+  {
+    "en": "Editor Mode",
+    "src": "react_prop"
+  },
+  {
+    "en": "Markdown",
+    "src": "react_prop"
+  },
+  {
+    "en": "Save to Workspace",
+    "src": "react_prop"
+  },
+  {
+    "en": "Markdown Plan Editor",
+    "src": "react_prop"
+  },
+  {
+    "en": "Text",
+    "src": "react_prop"
+  },
+  {
+    "en": "Checkbox",
+    "src": "react_prop"
+  },
+  {
+    "en": "Tags",
+    "src": "react_prop"
+  },
+  {
+    "en": "Date",
+    "src": "react_prop"
+  },
+  {
+    "en": "Date with time",
+    "src": "react_prop"
+  },
+  {
+    "en": "The current value cannot be preserved and the field will be empty.",
+    "src": "react_prop"
+  },
+  {
+    "en": "Convert",
+    "src": "react_prop"
+  },
+  {
+    "en": "Skill name",
+    "src": "react_prop"
+  },
+  {
+    "en": "Property already exists",
+    "src": "react_prop"
+  },
+  {
+    "en": "Change type",
+    "src": "react_prop"
+  },
+  {
+    "en": "Empty",
+    "src": "react_prop"
+  },
+  {
+    "en": "Unsupported type. Exit preview to edit.",
+    "src": "react_prop"
+  },
+  {
+    "en": "Add property",
+    "src": "react_prop"
+  },
+  {
+    "en": "Custom property",
+    "src": "react_prop"
+  },
+  {
+    "en": "Tells the agent when to use this skill",
+    "src": "react_prop"
+  },
+  {
+    "en": "Attach when files matching these patterns are read",
+    "src": "react_prop"
+  },
+  {
+    "en": "Only runs when you invoke it explicitly",
+    "src": "react_prop"
+  },
+  {
+    "en": "Grouping Options",
+    "src": "react_prop"
+  },
+  {
+    "en": "Grouping",
+    "src": "react_prop"
+  },
+  {
+    "en": "Grouping property",
+    "src": "react_prop"
+  },
+  {
+    "en": "Ordering Options",
+    "src": "react_prop"
+  },
+  {
+    "en": "Ordering",
+    "src": "react_prop"
+  },
+  {
+    "en": "Property",
+    "src": "react_prop"
+  },
+  {
+    "en": "No Ordering",
+    "src": "react_prop"
+  },
+  {
+    "en": "Direction",
+    "src": "react_prop"
+  },
+  {
+    "en": "Filter Properties",
+    "src": "react_prop"
+  },
+  {
+    "en": "Filter",
+    "src": "react_prop"
+  },
+  {
+    "en": "No Filter",
+    "src": "react_prop"
+  },
+  {
+    "en": "Filter Operators",
+    "src": "react_prop"
+  },
+  {
+    "en": "Filter Operator",
+    "src": "react_prop"
+  },
+  {
+    "en": "Filter Values",
+    "src": "react_prop"
+  },
+  {
+    "en": "Filter Value",
+    "src": "react_prop"
+  },
+  {
+    "en": "Project Database Could Not Be Rendered",
+    "src": "react_prop"
+  },
+  {
+    "en": "Loading project tasks…",
+    "src": "react_prop"
+  },
+  {
+    "en": "Ask Sidechat",
+    "src": "react_prop"
+  },
+  {
+    "en": "Start writing...",
+    "src": "react_prop"
+  },
+  {
+    "en": "Unable to render",
+    "src": "react_prop"
+  },
+  {
+    "en": "Rendering Mermaid preview...",
+    "src": "react_prop"
+  },
+  {
+    "en": "Markdown Editor",
+    "src": "react_prop"
+  },
+  {
+    "en": "Mermaid Editor",
+    "src": "react_prop"
+  },
+  {
+    "en": "Unpublish",
+    "src": "react_prop"
+  },
+  {
+    "en": "Copy link",
+    "src": "react_prop"
+  },
+  {
+    "en": "All team members can view",
+    "src": "react_prop"
+  },
+  {
+    "en": "Publish",
+    "src": "react_prop"
+  },
+  {
+    "en": "Recent",
+    "src": "react_prop"
+  },
+  {
+    "en": "Create new canvas",
+    "src": "react_prop"
+  },
+  {
+    "en": "Find in page",
+    "src": "react_prop"
+  },
+  {
+    "en": "Resize canvas list",
+    "src": "react_prop"
+  },
+  {
+    "en": "Loading Canvases",
+    "src": "react_prop"
+  },
+  {
+    "en": "Local Canvases couldn't load",
+    "src": "react_prop"
+  },
+  {
+    "en": "This Canvas isn't available on this machine",
+    "src": "react_prop"
+  },
+  {
+    "en": "Browse Canvases",
+    "src": "react_prop"
+  },
+  {
+    "en": "Loading Canvas",
+    "src": "react_prop"
+  },
+  {
+    "en": "Canvas couldn't load",
+    "src": "react_prop"
+  },
+  {
+    "en": "Select a Canvas from the sidebar",
+    "src": "react_prop"
+  },
+  {
+    "en": "Open full page",
+    "src": "react_prop"
+  },
+  {
+    "en": "Page address",
+    "src": "react_prop"
+  },
+  {
+    "en": "Address",
+    "src": "react_prop"
+  },
+  {
+    "en": "Share",
+    "src": "react_prop"
+  },
+  {
+    "en": "Private",
+    "src": "react_prop"
+  },
+  {
+    "en": "Members can view",
+    "src": "react_prop"
+  },
+  {
+    "en": "Anyone with the page link can view",
+    "src": "react_prop"
+  },
+  {
+    "en": "Members of the Project can view",
+    "src": "react_prop"
+  },
+  {
+    "en": "Viewer",
+    "src": "react_prop"
+  },
+  {
+    "en": "Open in browser",
+    "src": "react_prop"
+  },
+  {
+    "en": "Save Error",
+    "src": "react_prop"
+  },
+  {
+    "en": "Replace Skill",
+    "src": "react_prop"
+  },
+  {
+    "en": "Fuzzy Match",
+    "src": "react_prop"
+  },
+  {
+    "en": "The editor view type or language ID if known",
+    "src": "react_prop"
+  },
+  {
+    "en": "Review Again",
+    "src": "react_prop"
+  },
+  {
+    "en": "Fix",
+    "src": "react_prop"
+  },
+  {
+    "en": "Merge Editor",
+    "src": "react_prop"
+  },
+  {
+    "en": "Result Diff",
+    "src": "react_prop"
+  },
+  {
+    "en": "Input 1",
+    "src": "react_prop"
+  },
+  {
+    "en": "Input 2",
+    "src": "react_prop"
+  },
+  {
+    "en": "Controls if deletions in base or one of the inputs should be indicated by a vertical bar.",
+    "src": "react_prop"
+  },
+  {
+    "en": "Enable experimental multi diff editor.",
+    "src": "react_prop"
+  },
+  {
+    "en": "Import VS Code Configuration",
+    "src": "react_prop"
+  },
+  {
+    "en": "Fuzzy search",
+    "src": "react_prop"
+  },
+  {
+    "en": "A regular expression or string to test the command line against",
+    "src": "react_prop"
+  },
+  {
+    "en": "Where the search should begin in the buffer",
+    "src": "react_prop"
+  },
+  {
+    "en": "The number of lines vertically from the anchor in the buffer to start matching against",
+    "src": "react_prop"
+  },
+  {
+    "en": "The number of rows to match against, this should be as small as possible for performance reasons",
+    "src": "react_prop"
+  },
+  {
+    "en": "My Task",
+    "src": "react_prop"
+  },
+  {
+    "en": "Others",
+    "src": "react_prop"
+  },
+  {
+    "en": "Show Output",
+    "src": "react_prop"
+  },
+  {
+    "en": "Run Task",
+    "src": "react_prop"
+  },
+  {
+    "en": "Task definition file",
+    "src": "react_prop"
+  },
+  {
+    "en": "Fix in Agent",
+    "src": "react_prop"
+  },
+  {
+    "en": "Write your instructions for the agent here...",
+    "src": "react_prop"
+  },
+  {
+    "en": "Insert Snippet",
+    "src": "react_prop"
+  },
+  {
+    "en": "Automatically index repositories locally to speed up Grep searches. Reload the window after changing this setting.",
+    "src": "react_prop"
+  },
+  {
+    "en": "AI-based Terminal Completion Detection. ",
+    "src": "react_prop"
+  },
+  {
+    "en": "Use themed background colors for inline diffs",
+    "src": "react_prop"
+  },
+  {
+    "en": "Enable performance protection for inline diffs. When enabled, inline diff decorations will be suppressed if there are too many changes to prevent editor unresponsiveness.",
+    "src": "react_prop"
+  },
+  {
+    "en": "Disable HTTP/2 for all requests, and use HTTP/1.1 instead. This increases resource utilization and latency, but is useful if you're behind a corporate proxy that blocks HTTP/2.",
+    "src": "react_prop"
+  },
+  {
+    "en": "Disable HTTP/1.1 SSE",
+    "src": "react_prop"
+  },
+  {
+    "en": "Disable HTTP/1.1 SSE for agent chat. This increases resource utilization and latency, but is useful if you're behind a corporate proxy that does not support HTTP/1.1 SSE streaming responses.",
+    "src": "react_prop"
+  },
+  {
+    "en": "Show notification toasts in the same location as the chat",
+    "src": "react_prop"
+  },
+  {
+    "en": "Show markdown hover participant actions",
+    "src": "react_prop"
+  },
+  {
+    "en": "Enable hover-expanded state for the Cloud Agents sidebar. When disabled, the sidebar will not expand on hover and will be completely hidden when collapsed.",
+    "src": "react_prop"
+  },
+  {
+    "en": "Interval in hours for periodic worktree cleanup. Default is 6 hours.",
+    "src": "react_prop"
+  },
+  {
+    "en": "Maximum number of local Agent Window workspaces that can run language servers.",
+    "src": "react_prop"
+  },
+  {
+    "en": "Maximum number of remote Agent Window workspaces that can run language servers.",
+    "src": "react_prop"
+  },
+  {
+    "en": "List of action IDs to always show in the editor title bar. These actions will be pinned and visible regardless of the default visibility settings.",
+    "src": "react_prop"
+  },
+  {
+    "en": "When enabled, translucent surfaces and vibrancy effects are replaced with opaque backgrounds for improved readability.",
+    "src": "react_prop"
+  },
+  {
+    "en": "When enabled, uses grayscale antialiasing for thinner, crisper text that matches native macOS rendering.",
+    "src": "react_prop"
+  },
+  {
+    "en": "Show notifications for less urgent issues. Errors and informational notifications are always shown.",
+    "src": "react_prop"
+  },
+  {
+    "en": "Composer",
+    "src": "react_prop"
+  },
+  {
+    "en": "Enable Cmd+P / Ctrl+P shortcut for file picker in Composer",
+    "src": "react_prop"
+  },
+  {
+    "en": "Model to use for subagent tasks",
+    "src": "react_prop"
+  },
+  {
+    "en": "Automatically save files in normal composers",
+    "src": "react_prop"
+  },
+  {
+    "en": "Play a sound when a chat response is completed",
+    "src": "react_prop"
+  },
+  {
+    "en": "Path to a custom sound file (mp3, wav, ogg) to play when Agent finishes responding. Leave empty to use the default sound.",
+    "src": "react_prop"
+  },
+  {
+    "en": "Wrap long lines in Agent chat code blocks.",
+    "src": "react_prop"
+  },
+  {
+    "en": "Adjust the default behavior of sending a message while Agent is streaming",
+    "src": "react_prop"
+  },
+  {
+    "en": "Choose the default behavior of messages sent manually from the queue while Agent is streaming",
+    "src": "react_prop"
+  },
+  {
+    "en": "Include commits with files results",
+    "src": "react_prop"
+  },
+  {
+    "en": "Controls the text size scale (relative to base 12px) of AI chat messages.",
+    "src": "react_prop"
+  },
+  {
+    "en": "Controls how shell and edit-file tool calls are displayed and grouped in Glass Agent conversations.",
+    "src": "react_prop"
+  },
+  {
+    "en": "Controls how shell and edit-file tool calls are displayed and grouped in Editor Agent conversations.",
+    "src": "react_prop"
+  },
+  {
+    "en": "Controls the maximum width in pixels of chat content.",
+    "src": "react_prop"
+  },
+  {
+    "en": "When to display the usage summary at the bottom of the chat pane: automatically when approaching limits, always, or never.",
+    "src": "react_prop"
+  },
+  {
+    "en": "Show rotating tips on the empty screen.",
+    "src": "react_prop"
+  },
+  {
+    "en": "Enable logging of extension host RPC messages to JSON files viewable in Perfetto. Requires restart.",
+    "src": "react_prop"
+  },
+  {
+    "en": "Optional folder for RPC trace files. Defaults to logs/exthost.",
+    "src": "react_prop"
+  },
+  {
+    "en": "Local Only",
+    "src": "react_prop"
+  },
+  {
+    "en": "Highlighted line",
+    "src": "react_prop"
+  },
+  {
+    "en": "Code Block Word Wrap",
+    "src": "react_prop"
+  },
+  {
+    "en": "Wrap long lines in Agent conversation code blocks",
+    "src": "react_prop"
+  },
+  {
+    "en": "Themed Diff Backgrounds",
+    "src": "react_prop"
+  },
+  {
+    "en": "Use themed background colors for inline code diffs",
+    "src": "react_prop"
+  },
+  {
+    "en": "Chat Width",
+    "src": "react_prop"
+  },
+  {
+    "en": "Set the maximum width of Agent conversations",
+    "src": "react_prop"
+  },
+  {
+    "en": "Configure browser automation",
+    "src": "react_prop"
+  },
+  {
+    "en": "Play a sound when Agent finishes responding",
+    "src": "react_prop"
+  },
+  {
+    "en": "Follow System Color Scheme",
+    "src": "react_prop"
+  },
+  {
+    "en": "Match the active theme to your OS dark/light setting",
+    "src": "react_prop"
+  },
+  {
+    "en": "Theme",
+    "src": "react_prop"
+  },
+  {
+    "en": "Choose which theme to use",
+    "src": "react_prop"
+  },
+  {
+    "en": "Light Theme",
+    "src": "react_prop"
+  },
+  {
+    "en": "Choose the theme used when your system is in light mode",
+    "src": "react_prop"
+  },
+  {
+    "en": "Dark Theme",
+    "src": "react_prop"
+  },
+  {
+    "en": "Choose the theme used when your system is in dark mode",
+    "src": "react_prop"
+  },
+  {
+    "en": "Follow System High Contrast",
+    "src": "react_prop"
+  },
+  {
+    "en": "No results found.",
+    "src": "react_prop"
+  },
+  {
+    "en": "View referral history",
+    "src": "react_prop"
+  },
+  {
+    "en": "File-Deletion Protection",
+    "src": "react_prop"
+  },
+  {
+    "en": "External-File Protection",
+    "src": "react_prop"
+  },
+  {
+    "en": "Deprecated Feature:",
+    "src": "react_prop"
+  },
+  {
+    "en": "Open Statsig config",
+    "src": "react_prop"
+  },
+  {
+    "en": "Select Custom Chime Sound",
+    "src": "react_prop"
+  },
+  {
+    "en": "Extension Security",
+    "src": "react_prop"
+  },
+  {
+    "en": "No Hidden Dialogs Yet",
+    "src": "react_prop"
+  },
+  {
+    "en": "Reset All",
+    "src": "react_prop"
+  },
+  {
+    "en": "Your code data will not be trained on or used to improve the product. Code may be stored to provide features such as Background Agent.",
+    "src": "react_prop"
+  },
+  {
+    "en": "Your code data will not be trained on or used to improve the product. We will not store your code.",
+    "src": "react_prop"
+  },
+  {
+    "en": "Unify dashboard",
+    "src": "react_prop"
+  },
+  {
+    "en": "Switch to Privacy Mode",
+    "src": "react_prop"
+  },
+  {
+    "en": "Data Sharing is paused for your first day of usage.",
+    "src": "react_prop"
+  },
+  {
+    "en": "Share Now",
+    "src": "react_prop"
+  },
+  {
+    "en": "Agent Window",
+    "src": "react_prop"
+  },
+  {
+    "en": "Last Used Windows",
+    "src": "react_prop"
+  },
+  {
+    "en": "No linked agents",
+    "src": "react_prop"
+  },
+  {
+    "en": "View included files.",
+    "src": "react_prop"
+  },
+  {
+    "en": "Dev Only",
+    "src": "react_prop"
+  },
+  {
+    "en": "MAX Only",
+    "src": "react_prop"
+  },
+  {
+    "en": "(Blocked by admin)",
+    "src": "react_prop"
+  },
+  {
+    "en": "Choose a model or use the cost- and availability-aware default",
+    "src": "react_prop"
+  },
+  {
+    "en": "Low",
+    "src": "react_prop"
+  },
+  {
+    "en": "Medium",
+    "src": "react_prop"
+  },
+  {
+    "en": "High",
+    "src": "react_prop"
+  },
+  {
+    "en": "Projects",
+    "src": "react_prop"
+  },
+  {
+    "en": "A new Project's coordinator starts at this effort. You can change it in the chat's model picker.",
+    "src": "react_prop"
+  },
+  {
+    "en": "OpenAI API Key",
+    "src": "react_prop"
+  },
+  {
+    "en": "OpenAI API key",
+    "src": "react_prop"
+  },
+  {
+    "en": "Enter API key",
+    "src": "react_prop"
+  },
+  {
+    "en": "Use OpenAI API Key",
+    "src": "react_prop"
+  },
+  {
+    "en": "Secret saved",
+    "src": "react_prop"
+  },
+  {
+    "en": "Override OpenAI Base URL",
+    "src": "react_prop"
+  },
+  {
+    "en": "Change the base URL for OpenAI API requests.",
+    "src": "react_prop"
+  },
+  {
+    "en": "OpenAI base URL",
+    "src": "react_prop"
+  },
+  {
+    "en": "Deployment Name",
+    "src": "react_prop"
+  },
+  {
+    "en": "Azure OpenAI deployment name",
+    "src": "react_prop"
+  },
+  {
+    "en": "Azure OpenAI API key",
+    "src": "react_prop"
+  },
+  {
+    "en": "Use AWS Bedrock",
+    "src": "react_prop"
+  },
+  {
+    "en": "Access Key ID",
+    "src": "react_prop"
+  },
+  {
+    "en": "AWS Bedrock access key ID",
+    "src": "react_prop"
+  },
+  {
+    "en": "AWS Access Key ID",
+    "src": "react_prop"
+  },
+  {
+    "en": "Secret Access Key",
+    "src": "react_prop"
+  },
+  {
+    "en": "AWS Bedrock secret access key",
+    "src": "react_prop"
+  },
+  {
+    "en": "AWS Secret Access Key",
+    "src": "react_prop"
+  },
+  {
+    "en": "Test Model",
+    "src": "react_prop"
+  },
+  {
+    "en": "AWS Bedrock test model",
+    "src": "react_prop"
+  },
+  {
+    "en": "API key used for requests to your gateway.",
+    "src": "react_prop"
+  },
+  {
+    "en": "Daily usage charts are only available for billing periods starting on or after Nov 20, 2025.",
+    "src": "react_prop"
+  },
+  {
+    "en": "Upgrade Available",
+    "src": "react_prop"
+  },
+  {
+    "en": "Plan & Usage",
+    "src": "settings_tab"
+  },
+  {
+    "en": "Use the account version",
+    "src": "react_prop"
+  },
+  {
+    "en": "Replace the account version",
+    "src": "react_prop"
+  },
+  {
+    "en": "Add MCP server to your account",
+    "src": "react_prop"
+  },
+  {
+    "en": "Delete Rule",
+    "src": "react_prop"
+  },
+  {
+    "en": "Select a local marketplace folder",
+    "src": "react_prop"
+  },
+  {
+    "en": "AI teammates you can give real work to",
+    "src": "react_prop"
+  },
+  {
+    "en": "Archive Prior Chats",
+    "src": "react_prop"
+  },
+  {
+    "en": "Archive all chats older than this one",
+    "src": "react_prop"
+  },
+  {
+    "en": "VSCode static command line definition file",
+    "src": "react_prop"
+  },
+  {
+    "en": "Copy to Clipboard",
+    "src": "react_prop"
+  },
+  {
+    "en": "Set Anyrun Cluster",
+    "src": "react_prop"
+  },
+  {
+    "en": "Private Inference Mode",
+    "src": "react_prop"
+  },
+  {
+    "en": "Registers a new title variable",
+    "src": "react_prop"
+  },
+  {
+    "en": "The name of the variable to register",
+    "src": "react_prop"
+  },
+  {
+    "en": "The context key to use for the value of the variable",
+    "src": "react_prop"
+  },
+  {
+    "en": "Lint error",
+    "src": "react_prop"
+  },
+  {
+    "en": "Crash Reporting",
+    "src": "react_prop"
+  },
+  {
+    "en": "Stop profiler and show results",
+    "src": "react_prop"
+  },
+  {
+    "en": "Extension host CPU/resource/memory counters selected at T-1s, T+0, and T+5s around unresponsive detection. Missing target samples mean the extension host stopped sending updates.",
+    "src": "react_prop"
+  },
+  {
+    "en": "Renderer health at the moment the renderer declared the extension host unresponsive. Use this to distinguish extension-host stalls from renderer stalls.",
+    "src": "react_prop"
+  },
+  {
+    "en": "Most recent event-loop delay history snapshot received by the renderer before declaring the extension host unresponsive. This is available even if the extension host cannot answer new RPCs.",
+    "src": "react_prop"
+  },
+  {
+    "en": "Most recent sanitized active resource and handle inventory received by the renderer before declaring the extension host unresponsive. This is available even if the extension host cannot answer new RPCs.",
+    "src": "react_prop"
+  },
+  {
+    "en": "Most recent active ChildProcess inventory received by the renderer before declaring the extension host unresponsive. This is available even if the extension host cannot answer new RPCs.",
+    "src": "react_prop"
+  },
+  {
+    "en": "Best-effort event-loop delay history snapshot requested when the renderer declared the extension host unresponsive. Missing if the extension host could not answer quickly.",
+    "src": "react_prop"
+  },
+  {
+    "en": "Best-effort sanitized active resource and handle inventory requested when the renderer declared the extension host unresponsive. Missing if the extension host could not answer quickly.",
+    "src": "react_prop"
+  },
+  {
+    "en": "Best-effort active ChildProcess inventory requested when the renderer declared the extension host unresponsive. Missing if the extension host could not answer quickly.",
+    "src": "react_prop"
+  },
+  {
+    "en": "Data Sharing",
+    "src": "react_prop"
+  },
+  {
+    "en": "You’re in control of how your data is used",
+    "src": "react_prop"
+  },
+  {
+    "en": "I do not want to enable data sharing.",
+    "src": "react_prop"
+  },
+  {
+    "en": "With Privacy Mode enabled, none of your questions or code will ever be stored or learned from by us or any third-party.",
+    "src": "react_prop"
+  },
+  {
+    "en": "If you enable Privacy Mode, none of your questions or code will ever be stored by us or any third-party.",
+    "src": "react_prop"
+  },
+  {
+    "en": "Plugins give your agents important context",
+    "src": "react_prop"
+  },
+  {
+    "en": "The best way to code with AI",
+    "src": "react_prop"
+  },
+  {
+    "en": "Skip For Now",
+    "src": "react_prop"
+  },
+  {
+    "en": "Import without extensions",
+    "src": "react_prop"
+  },
+  {
+    "en": "Install 'code'",
+    "src": "react_prop"
+  },
+  {
+    "en": "Never show again",
+    "src": "react_prop"
+  },
+  {
+    "en": "Opening background composer in external window...",
+    "src": "react_prop"
+  },
+  {
+    "en": "Cloud Agents Not Supported in Privacy Mode (Legacy)",
+    "src": "react_prop"
+  },
+  {
+    "en": "Go to Settings",
+    "src": "react_prop"
+  },
+  {
+    "en": "Loading cloud agent data...",
+    "src": "react_prop"
+  },
+  {
+    "en": "Undo & Apply",
+    "src": "react_prop"
+  },
+  {
+    "en": "Stashing changes...",
+    "src": "react_prop"
+  },
+  {
+    "en": "Recommended to ensure correct base for changes",
+    "src": "react_prop"
+  },
+  {
+    "en": "Ignore branch difference",
+    "src": "react_prop"
+  },
+  {
+    "en": "Proceed anyway (changes might not apply correctly)",
+    "src": "react_prop"
+  },
+  {
+    "en": "Abort the operation",
+    "src": "react_prop"
+  },
+  {
+    "en": "Save your changes and restore them later",
+    "src": "react_prop"
+  },
+  {
+    "en": "Pending import decoration",
+    "src": "react_prop"
+  },
+  {
+    "en": "1 minute",
+    "src": "react_prop"
+  },
+  {
+    "en": "5 minutes",
+    "src": "react_prop"
+  },
+  {
+    "en": "15 minutes",
+    "src": "react_prop"
+  },
+  {
+    "en": "30 minutes",
+    "src": "react_prop"
+  },
+  {
+    "en": "1 hour",
+    "src": "react_prop"
+  },
+  {
+    "en": "3 hours",
+    "src": "react_prop"
+  },
+  {
+    "en": "Open settings",
+    "src": "react_prop"
+  },
+  {
+    "en": "Verify Dockerfile in Chat",
+    "src": "react_prop"
+  },
+  {
+    "en": "Describe the tasks this rule is helpful for...",
+    "src": "react_prop"
+  },
+  {
+    "en": "Always Apply",
+    "src": "react_prop"
+  },
+  {
+    "en": "Apply to every chat and cmd-k session",
+    "src": "react_prop"
+  },
+  {
+    "en": "Apply Intelligently",
+    "src": "react_prop"
+  },
+  {
+    "en": "When Agent decides it's relevant based on description",
+    "src": "react_prop"
+  },
+  {
+    "en": "Apply to Specific Files",
+    "src": "react_prop"
+  },
+  {
+    "en": "When file matches a specified pattern",
+    "src": "react_prop"
+  },
+  {
+    "en": "Apply Manually",
+    "src": "react_prop"
+  },
+  {
+    "en": "When @-mentioned",
+    "src": "react_prop"
+  },
+  {
+    "en": "Send invite",
+    "src": "react_prop"
+  },
+  {
+    "en": "Great for individual developers",
+    "src": "react_prop"
+  },
+  {
+    "en": "More power for demanding projects",
+    "src": "react_prop"
+  },
+  {
+    "en": "Maximum power and flexibility",
+    "src": "react_prop"
+  },
+  {
+    "en": "Enter your API key",
+    "src": "react_prop"
+  },
+  {
+    "en": "Continue Update",
+    "src": "react_prop"
+  },
+  {
+    "en": "Maybe Later",
+    "src": "react_prop"
+  },
+  {
+    "en": "Enable usage-based pricing",
+    "src": "react_prop"
+  },
+  {
+    "en": "Enable usage-based pricing for premium models",
+    "src": "react_prop"
+  },
+  {
+    "en": "English",
+    "src": "react_prop"
+  },
+  {
+    "en": "Legacy issue-reporter options (ignored).",
+    "src": "react_prop"
+  },
+  {
+    "en": "The extension id (ignored).",
+    "src": "react_prop"
+  },
+  {
+    "en": "Capture Snapshot",
+    "src": "react_prop"
+  },
+  {
+    "en": "Capturing snapshot. The window may briefly freeze.",
+    "src": "react_prop"
+  },
+  {
+    "en": "Uploading snapshot to Cursor...",
+    "src": "react_prop"
+  },
+  {
+    "en": "Reveal in File Explorer",
+    "src": "react_prop"
+  },
+  {
+    "en": "Capturing process snapshot...",
+    "src": "react_prop"
+  },
+  {
+    "en": "Uploading process snapshot to Cursor...",
+    "src": "react_prop"
+  },
+  {
+    "en": "Most recent workbench search invocations (ripgrep-backed) recorded on the renderer before the storm threshold was crossed. No raw query text or paths are included.",
+    "src": "react_prop"
+  },
+  {
+    "en": "New Agents Window (Glass)",
+    "src": "react_prop"
+  },
+  {
+    "en": "Switch to Agents Window (Glass)",
+    "src": "react_prop"
+  },
+  {
+    "en": "Developer: open an additional Agents window while running --glass.",
+    "src": "react_prop"
+  },
+  {
+    "en": "Open or Focus Agents Window (Glass)",
+    "src": "react_prop"
+  },
+  {
+    "en": "Open or focus the editor (IDE) window from the Agents window.",
+    "src": "react_prop"
+  },
+  {
+    "en": "Opens or focuses the Glass window, then runs switch-to-model there.",
+    "src": "react_prop"
+  },
+  {
+    "en": "Opens or focuses the Glass window, then selects Multitask mode there.",
+    "src": "react_prop"
+  },
+  {
+    "en": "Opens or focuses the Agents Window, then starts Create Project there.",
+    "src": "react_prop"
+  },
+  {
+    "en": "Opens or focuses the Agents Window, then starts a new agent in the Cloud runtime.",
+    "src": "react_prop"
+  },
+  {
+    "en": "Cleaning up browser views",
+    "src": "react_prop"
+  },
+  {
+    "en": "VS Code Settings",
+    "src": "settings_tab"
+  },
+  {
+    "en": "Appearance",
+    "src": "settings_tab"
+  },
+  {
+    "en": "Remote Control",
+    "src": "settings_tab"
+  },
+  {
+    "en": "Browser & Network",
+    "src": "settings_tab"
+  },
+  {
+    "en": "Rules, Skills, Subagents",
+    "src": "settings_tab"
+  },
+  {
+    "en": "Plugins",
+    "src": "settings_tab"
+  },
+  {
+    "en": "Code Intelligence",
+    "src": "settings_tab"
+  },
+  {
+    "en": "Tools & MCPs",
+    "src": "settings_tab"
+  },
+  {
+    "en": "Worktrees",
+    "src": "settings_tab"
+  },
+  {
+    "en": "Developer",
+    "src": "settings_tab"
+  },
+  {
+    "en": "Docs",
+    "src": "settings_tab"
+  },
+  {
+    "en": "Contact",
+    "src": "settings_tab"
+  },
+  {
+    "en": "Cursor Settings",
+    "src": "settings_tab"
+  },
+  {
+    "en": "Grok Build Settings",
+    "src": "settings_tab"
+  }
+]

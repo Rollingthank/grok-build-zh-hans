@@ -1,0 +1,28 @@
+{
+  "name": "grok-build-language-pack-zh-hans",
+  "displayName": "Grok Build 中文(简体) 全局语言包",
+  "description": "Grok Build 3.33.23 (VS Code 1.147.0) 完整简体中文语言包，覆盖全部菜单、设置与 Glass/Agent 界面",
+  "version": "3.33.23",
+  "publisher": "grok-build-local",
+  "engines": {
+    "vscode": "^1.100.0"
+  },
+  "categories": [
+    "Language Packs"
+  ],
+  "contributes": {
+    "localizations": [
+      {
+        "languageId": "zh-cn",
+        "languageName": "Chinese Simplified",
+        "localizedLanguageName": "中文(简体)",
+        "translations": [
+          {
+            "id": "vscode",
+            "path": "./translations/main.i18n.json"
+          }
+        ]
+      }
+    ]
+  }
+}
