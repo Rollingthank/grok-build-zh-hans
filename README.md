@@ -1,10 +1,15 @@
-# Grok Build 简体中文完全汉化包 (v3.33.23)
+<div align="center">
+  <img src="assets/logo.png" width="96" height="96" alt="Grok Build 简体中文完全汉化包 Logo" />
+  <h1>Grok Build 简体中文完全汉化包 (v3.33.23)</h1>
 
-[![Version](https://img.shields.io/badge/version-v3.33.23-2563EB.svg)](https://github.com/Rollingthank/grok-build-zh-hans/releases/latest)
-[![Grok Build](https://img.shields.io/badge/Grok%20Build-3.33.23%20(VS%20Code%201.147)-0F766E.svg)](https://github.com/Rollingthank/grok-build-zh-hans)
-[![Coverage](https://img.shields.io/badge/NLS%20Coverage-100%25%20(14%2C680)-16A34A.svg)](https://github.com/Rollingthank/grok-build-zh-hans)
-[![Platform](https://img.shields.io/badge/platform-Windows-lightgrey.svg)](https://github.com/Rollingthank/grok-build-zh-hans)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+  <p>
+    <a href="https://github.com/Rollingthank/grok-build-zh-hans/releases/latest"><img src="https://img.shields.io/badge/version-v3.33.23-2563EB.svg" alt="Version" /></a>
+    <a href="https://github.com/Rollingthank/grok-build-zh-hans"><img src="https://img.shields.io/badge/Grok%20Build-3.33.23%20(VS%20Code%201.147)-0F766E.svg" alt="Grok Build" /></a>
+    <a href="https://github.com/Rollingthank/grok-build-zh-hans"><img src="https://img.shields.io/badge/NLS%20Coverage-100%25%20(14%2C680)-16A34A.svg" alt="Coverage" /></a>
+    <a href="https://github.com/Rollingthank/grok-build-zh-hans"><img src="https://img.shields.io/badge/platform-Windows-lightgrey.svg" alt="Platform" /></a>
+    <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License: MIT" /></a>
+  </p>
+</div>
 
 专为 **Grok Build**（当前适配 **v3.33.23**，基于 Cursor / VS Code 1.147.0 架构）打造的双引擎全局简体中文汉化方案，采用 **Skill 引导自部署** 方式：既可复制一段话交给任意 AI Agent 全自动部署、验真与维护，也支持下载压缩包双击一键安装与 100% 无痕还原。
 
