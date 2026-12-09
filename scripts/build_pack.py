@@ -3,6 +3,7 @@ import os
 import re
 import glob
 import sys
+from datetime import datetime
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from themes_data import THEMES, build_vscode_theme_json
@@ -401,9 +402,68 @@ runtime_js_template = r'''/* Grok Build Global Simplified Chinese Runtime Locali
   window.__GROK_ZH_HANS_ACTIVE__ = true;
 
   const DICT = __DICT_JSON__;
-  const THEMES = __THEMES_JSON__;
+  let THEMES = __THEMES_JSON__;
+  const BUILTIN_VERSION = '3.33.38';
+  const GITHUB_REPO = 'Rollingthank/grok-build-zh-hans';
   const THEME_STORAGE_KEY = 'grok-zh-hans:theme';
   const LANG_STORAGE_KEY = 'grok-zh-hans:lang';
+  const HOT_PATCH_KEY = 'grok-zh-hans:hot-patch';
+  const LAST_CHECK_KEY = 'grok-zh-hans:last-check';
+
+  let activeVersion = BUILTIN_VERSION;
+  let latestRemoteVersion = null;
+  let latestRemoteUrl = null;
+  let updateState = 'idle'; // idle | checking | latest | available | updating | updated | error
+  let updateMessage = '';
+  let lastCheckedAt = '';
+
+  function compareVersions(a, b) {
+    const pa = String(a || '').replace(/^v/i, '').split(/[.-]/).map((x) => (/^\d+$/.test(x) ? parseInt(x, 10) : x));
+    const pb = String(b || '').replace(/^v/i, '').split(/[.-]/).map((x) => (/^\d+$/.test(x) ? parseInt(x, 10) : x));
+    const len = Math.max(pa.length, pb.length);
+    for (let i = 0; i < len; i++) {
+      const va = pa[i] === undefined ? 0 : pa[i];
+      const vb = pb[i] === undefined ? 0 : pb[i];
+      if (va === vb) continue;
+      if (typeof va === 'number' && typeof vb === 'number') return va > vb ? 1 : -1;
+      return String(va) > String(vb) ? 1 : -1;
+    }
+    return 0;
+  }
+
+  function formatNow() {
+    const d = new Date();
+    const pad = (n) => String(n).padStart(2, '0');
+    return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+  }
+
+  function mergeHotPatchObject(patch) {
+    if (!patch || typeof patch !== 'object') return false;
+    if (patch.dict && typeof patch.dict === 'object') {
+      Object.assign(DICT, patch.dict);
+    }
+    if (Array.isArray(patch.themes) && patch.themes.length > 0) {
+      THEMES = patch.themes;
+    }
+    if (patch.version) {
+      activeVersion = String(patch.version).replace(/^v/i, '');
+    }
+    return true;
+  }
+
+  // Hydrate persisted hot-patch on startup if >= builtin version
+  try {
+    lastCheckedAt = localStorage.getItem(LAST_CHECK_KEY) || '';
+    const cachedRaw = localStorage.getItem(HOT_PATCH_KEY);
+    if (cachedRaw) {
+      const cached = JSON.parse(cachedRaw);
+      if (cached && cached.version && compareVersions(cached.version, BUILTIN_VERSION) >= 0) {
+        mergeHotPatchObject(cached);
+      } else {
+        localStorage.removeItem(HOT_PATCH_KEY);
+      }
+    }
+  } catch (_) {}
 
   let currentLang = 'zh';
   let currentTheme = 'native';
@@ -646,10 +706,60 @@ runtime_js_template = r'''/* Grok Build Global Simplified Chinese Runtime Locali
   --cursor-text-secondary: ${p.fgSecondary} !important;
   --cursor-text-tertiary: ${p.fgTertiary} !important;
   --cursor-text-quaternary: ${p.fgMuted} !important;
+  --cursor-text-active: ${p.fg} !important;
+  --cursor-text-focused: ${p.fg} !important;
+  --cursor-text-gray-primary: ${p.fg} !important;
+  --cursor-text-gray-primary-hover: ${p.fg} !important;
+  --cursor-text-gray-secondary: ${p.fgSecondary} !important;
+  --cursor-text-gray-tertiary: ${p.fgTertiary} !important;
+  --cursor-text-gray-quaternary: ${p.fgMuted} !important;
+  --cursor-text-invert: ${p.bg} !important;
+  --cursor-text-on-gray: ${p.fg} !important;
   --cursor-text-link: ${p.accent} !important;
   --cursor-text-link-active: ${p.accentHover} !important;
   --cursor-text-on-primary: ${p.onAccent} !important;
+  --cursor-text-on-primary-secondary: ${p.onAccent} !important;
   --cursor-text-code-block-background: ${p.codeBg} !important;
+  --cursor-icon-primary: ${p.fg} !important;
+  --cursor-icon-secondary: ${p.fgSecondary} !important;
+  --cursor-icon-tertiary: ${p.fgTertiary} !important;
+  --cursor-icon-quaternary: ${p.fgMuted} !important;
+  --cursor-icon-content: ${p.fgSecondary} !important;
+  --cursor-icon-gray-primary: ${p.fg} !important;
+  --cursor-icon-gray-secondary: ${p.fgSecondary} !important;
+  --cursor-icon-gray-tertiary: ${p.fgTertiary} !important;
+  --cursor-icon-gray-quaternary: ${p.fgMuted} !important;
+  --cursor-icon-luminous-primary: ${p.fg} !important;
+  --cursor-icon-luminous-tertiary: ${p.fgSecondary} !important;
+  --cursor-icon-on-primary: ${p.onAccent} !important;
+  --cursor-icon-on-primary-secondary: ${p.onAccent} !important;
+  --cursor-icon-accent-primary: ${p.accent} !important;
+  --cursor-icon-accent-secondary: ${p.accent} !important;
+  --cursor-icon-accent-tertiary: ${p.accentHover} !important;
+  --cursor-icon-accent-quaternary: ${p.accentBorder} !important;
+  --cursor-stroke-primary: ${p.border} !important;
+  --cursor-stroke-secondary: ${p.border} !important;
+  --cursor-stroke-tertiary: ${p.borderSubtle} !important;
+  --cursor-stroke-tertiary-opaque: ${p.borderSubtle} !important;
+  --cursor-stroke-quaternary: ${p.borderSubtle} !important;
+  --cursor-stroke-gray-primary: ${p.border} !important;
+  --cursor-stroke-gray-secondary: ${p.border} !important;
+  --cursor-stroke-gray-tertiary: ${p.borderSubtle} !important;
+  --cursor-stroke-gray-quaternary: ${p.borderSubtle} !important;
+  --cursor-stroke-control-divider: ${p.borderSubtle} !important;
+  --cursor-stroke-control-divider-monochrome: ${p.borderSubtle} !important;
+  --cursor-stroke-focus-ring: ${p.accent} !important;
+  --cursor-stroke-focused: ${p.accent} !important;
+  --cursor-stroke-high-contrast: ${p.fgSecondary} !important;
+  --cursor-stroke-high-contrast-tertiary: ${p.border} !important;
+  --cursor-bg-neutral-primary: ${p.hover} !important;
+  --cursor-bg-gray-primary: ${p.active} !important;
+  --cursor-bg-gray-primary-hover: ${p.hover} !important;
+  --cursor-bg-gray-primary-pressed: ${p.active} !important;
+  --cursor-bg-gray-secondary: ${p.hover} !important;
+  --cursor-bg-gray-tertiary: ${p.card} !important;
+  --cursor-bg-gray-quaternary: ${p.chrome} !important;
+  --cursor-bg-gray-quinary: ${p.bg} !important;
   --cursor-accent: ${p.accent} !important;
   --cursor-accent-primary: ${p.accent} !important;
   --cursor-accent-fill: ${p.accent} !important;
@@ -673,7 +783,19 @@ runtime_js_template = r'''/* Grok Build Global Simplified Chinese Runtime Locali
   --cursor-text-accent: ${p.accent} !important;
   --cursor-text-accent-primary: ${p.accent} !important;
   --cursor-stroke-accent: ${p.accentBorder} !important;
-  --cursor-icon-accent-primary: ${p.accent} !important;
+  --glass-surface-background: ${p.bg} !important;
+  --glass-sidebar-surface-background: ${p.sidebar} !important;
+  --glass-pane-surface-background: ${p.bg} !important;
+  --glass-tab-surface-background: ${p.chrome} !important;
+  --glass-editor-surface-background: ${p.bg} !important;
+  --glass-project-pane-background: ${p.bg} !important;
+  --glass-project-elevated-background: ${p.elevated} !important;
+  --glass-project-chat-surface-background: ${p.chatSurface} !important;
+  --glass-project-chat-bubble-background: ${p.chatBubble} !important;
+  --glass-editor-placeholder-foreground: ${p.fgMuted} !important;
+  --glass-window-border-color: ${p.borderSubtle} !important;
+  --glass-focus-ring-color: ${p.accent} !important;
+  --glass-sidebar-row-highlight-ring: ${p.accentBorder} !important;
   --glass-chat-backdrop: ${p.chatSurface} !important;
   --glass-chat-surface-background: ${p.chatSurface} !important;
   --glass-chat-bubble-background: ${p.chatBubble} !important;
@@ -724,14 +846,16 @@ body, body[data-surface="fill"], #root, .monaco-workbench {
     st.id = 'grok-zh-ui-style';
     st.textContent = `
 .grok-theme-panel {
-  border: 1px solid var(--cursor-input-border, rgba(128,128,128,0.25));
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid var(--cursor-stroke-tertiary, var(--cursor-input-border, rgba(128,128,128,0.22)));
   background: var(--cursor-bg-card, var(--vscode-sideBar-background, rgba(128,128,128,0.06)));
-  border-radius: 10px;
-  padding: 12px 14px;
-  margin: 10px 0 16px 0;
+  border-radius: 14px;
+  padding: 14px 18px;
+  margin: 0 0 16px 0;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
   font-family: inherit;
 }
 .grok-theme-row {
@@ -801,6 +925,49 @@ body, body[data-surface="fill"], #root, .monaco-workbench {
   font-size: 11px;
   color: var(--cursor-text-tertiary, #888);
   line-height: 1.4;
+}
+.grok-theme-divider {
+  height: 1px;
+  background: var(--cursor-stroke-tertiary, var(--cursor-input-border, rgba(128,128,128,0.18)));
+  margin: 2px 0;
+}
+.grok-version-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 500;
+  background: var(--cursor-bg-accent-secondary, rgba(56,189,248,0.14));
+  color: var(--cursor-text-accent, var(--cursor-accent, #2563eb));
+  border: 1px solid var(--cursor-stroke-accent, rgba(56,189,248,0.32));
+}
+.grok-action-btn {
+  appearance: none;
+  border: 1px solid var(--cursor-input-border, rgba(128,128,128,0.28));
+  background: var(--cursor-bg-elevated, var(--vscode-editor-background, #fff));
+  color: var(--cursor-text-primary, var(--vscode-foreground, inherit));
+  font-size: 12px;
+  padding: 5px 12px;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: background 0.12s ease, border-color 0.12s ease, opacity 0.12s ease;
+}
+.grok-action-btn:hover:not(:disabled) {
+  background: var(--cursor-bg-hover, rgba(128,128,128,0.14));
+}
+.grok-action-btn.primary {
+  background: var(--cursor-accent, #2563eb);
+  color: var(--cursor-text-on-primary, #fff);
+  border-color: transparent;
+  font-weight: 600;
+}
+.grok-action-btn.primary:hover:not(:disabled) {
+  background: var(--cursor-bg-accent-primary-hover, #1d4ed8);
+}
+.grok-action-btn:disabled {
+  opacity: 0.6;
+  cursor: wait;
 }
 #grok-floating-bar {
   position: fixed;
@@ -902,6 +1069,95 @@ body, body[data-surface="fill"], #root, .monaco-workbench {
     return lbl;
   }
 
+  async function checkForUpdate() {
+    if (updateState === 'checking' || updateState === 'updating') return;
+    updateState = 'checking';
+    updateMessage = '';
+    syncAllControlBars();
+    const ts = Date.now();
+    const sources = [
+      {
+        url: `https://raw.githubusercontent.com/${GITHUB_REPO}/main/dist/version.json?t=${ts}`,
+        parse: (d) => String(d.version || '').replace(/^v/i, ''),
+      },
+      {
+        url: `https://raw.githubusercontent.com/${GITHUB_REPO}/main/dist/extension/package.json?t=${ts}`,
+        parse: (d) => String(d.version || '').replace(/^v/i, ''),
+      },
+      {
+        url: `https://api.github.com/repos/${GITHUB_REPO}/releases/latest`,
+        headers: { Accept: 'application/vnd.github+json' },
+        parse: (d) => String(d.tag_name || '').replace(/^v/i, ''),
+      },
+    ];
+    let lastErr = '';
+    for (let i = 0; i < sources.length; i++) {
+      const src = sources[i];
+      try {
+        const resp = await fetch(src.url, { headers: src.headers || {}, cache: 'no-store' });
+        if (!resp.ok) {
+          lastErr = `HTTP ${resp.status}`;
+          continue;
+        }
+        const data = await resp.json();
+        const tag = src.parse(data);
+        if (!tag) continue;
+        lastCheckedAt = formatNow();
+        try { localStorage.setItem(LAST_CHECK_KEY, lastCheckedAt); } catch (_) {}
+        latestRemoteUrl = `https://github.com/${GITHUB_REPO}/releases/latest`;
+        if (compareVersions(tag, activeVersion) > 0) {
+          latestRemoteVersion = tag;
+          updateState = 'available';
+          updateMessage = `发现新版本 v${tag}，点击右侧按钮可免重启热更新词典与主题`;
+        } else {
+          latestRemoteVersion = tag;
+          updateState = 'latest';
+          updateMessage = '';
+        }
+        syncAllControlBars();
+        return;
+      } catch (err) {
+        lastErr = err && err.message ? err.message : '网络不可达';
+      }
+    }
+    updateState = 'error';
+    updateMessage = `检查失败 (${lastErr || '网络不可达'})，请确认网络可访问 GitHub`;
+    syncAllControlBars();
+  }
+
+  async function applyHotUpdate(overrideUrl) {
+    if (updateState === 'updating') return;
+    updateState = 'updating';
+    updateMessage = '正在拉取最新热更新包...';
+    syncAllControlBars();
+    try {
+      const targetUrl = overrideUrl || `https://raw.githubusercontent.com/${GITHUB_REPO}/main/dist/hot-patch.json?t=${Date.now()}`;
+      const resp = await fetch(targetUrl, { cache: 'no-store' });
+      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+      const patch = await resp.json();
+      if (!patch || !patch.version || !patch.dict) {
+        throw new Error('热更新包格式校验失败');
+      }
+      mergeHotPatchObject(patch);
+      try {
+        localStorage.setItem(HOT_PATCH_KEY, JSON.stringify(patch));
+        lastCheckedAt = formatNow();
+        localStorage.setItem(LAST_CHECK_KEY, lastCheckedAt);
+      } catch (_) {}
+      // Hot-apply theme & DOM translations immediately without restarting
+      applyTheme(currentTheme, false);
+      if (currentLang === 'zh') {
+        walkSubtree(document.body);
+      }
+      updateState = 'updated';
+      updateMessage = `已热更新至 v${activeVersion}（词典 ${Object.keys(DICT).length} 条 · 无需重启已生效）`;
+    } catch (err) {
+      updateState = 'error';
+      updateMessage = `热更新失败 (${err && err.message ? err.message : '拉取异常'})`;
+    }
+    syncAllControlBars();
+  }
+
   function buildControlCard(isFloating) {
     ensureBaseUiStyle();
     const wrap = document.createElement('div');
@@ -964,11 +1220,57 @@ body, body[data-surface="fill"], #root, .monaco-workbench {
     row2.appendChild(lbl2);
     row2.appendChild(pills2);
 
+    // Divider + Row 3: Patch Version & Hot Update
+    const divLine = document.createElement('div');
+    divLine.className = 'grok-theme-divider';
+
+    const row3 = document.createElement('div');
+    row3.className = 'grok-theme-row';
+    const verLeft = document.createElement('div');
+    verLeft.style.cssText = 'display:flex;flex-direction:column;gap:3px;';
+    const verTop = document.createElement('div');
+    verTop.className = 'grok-theme-label';
+    const verTitle = document.createElement('span');
+    verTitle.textContent = '汉化与主题版本';
+    const verBadge = document.createElement('span');
+    verBadge.className = 'grok-version-badge';
+    verBadge.setAttribute('data-role', 'ver-badge');
+    verTop.appendChild(verTitle);
+    verTop.appendChild(verBadge);
+
+    const verSub = document.createElement('div');
+    verSub.className = 'grok-theme-sub';
+    verSub.setAttribute('data-role', 'ver-sub');
+    verLeft.appendChild(verTop);
+    verLeft.appendChild(verSub);
+
+    const verActions = document.createElement('div');
+    verActions.style.cssText = 'display:inline-flex;align-items:center;gap:6px;';
+    const updBtn = document.createElement('button');
+    updBtn.type = 'button';
+    updBtn.className = 'grok-action-btn';
+    updBtn.setAttribute('data-role', 'upd-btn');
+    updBtn.textContent = '检查更新';
+    updBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (updateState === 'available') {
+        applyHotUpdate();
+      } else {
+        checkForUpdate();
+      }
+    });
+    verActions.appendChild(updBtn);
+
+    row3.appendChild(verLeft);
+    row3.appendChild(verActions);
+
     const hint = document.createElement('div');
     hint.className = 'grok-theme-hint';
 
     wrap.appendChild(row1);
     wrap.appendChild(row2);
+    wrap.appendChild(divLine);
+    wrap.appendChild(row3);
     wrap.appendChild(hint);
     return wrap;
   }
@@ -983,6 +1285,31 @@ body, body[data-surface="fill"], #root, .monaco-workbench {
       bar.querySelectorAll('[data-lang-id]').forEach((btn) => {
         btn.classList.toggle('active', btn.getAttribute('data-lang-id') === currentLang);
       });
+      const badge = bar.querySelector('[data-role="ver-badge"]');
+      if (badge) {
+        if (updateState === 'available' && latestRemoteVersion) {
+          badge.textContent = `v${activeVersion} → 有新版 v${latestRemoteVersion}`;
+        } else if (updateState === 'updated') {
+          badge.textContent = `v${activeVersion} · 热更新已生效`;
+        } else if (updateState === 'latest') {
+          badge.textContent = `v${activeVersion} · 已是最新`;
+        } else {
+          badge.textContent = `v${activeVersion}`;
+        }
+      }
+      const sub = bar.querySelector('[data-role="ver-sub"]');
+      if (sub) {
+        sub.textContent = updateMessage || (lastCheckedAt ? `上次检查：${lastCheckedAt}` : '点击右侧按钮检查 GitHub 最新版本');
+      }
+      const updBtn = bar.querySelector('[data-role="upd-btn"]');
+      if (updBtn) {
+        updBtn.disabled = (updateState === 'checking' || updateState === 'updating');
+        updBtn.classList.toggle('primary', updateState === 'available');
+        if (updateState === 'checking') updBtn.textContent = '检查中...';
+        else if (updateState === 'updating') updBtn.textContent = '热更新中...';
+        else if (updateState === 'available') updBtn.textContent = '立即热更新';
+        else updBtn.textContent = '检查更新';
+      }
       const h = bar.querySelector('.grok-theme-hint');
       if (h) {
         h.textContent = hintText;
@@ -1006,6 +1333,7 @@ body, body[data-surface="fill"], #root, .monaco-workbench {
   function tryMountAppearancePanel() {
     if (document.getElementById('grok-appearance-card')) return;
     const candidates = document.querySelectorAll('h1, h2, h3, [role="heading"], div, span');
+    let headingEl = null;
     for (let i = 0; i < candidates.length; i++) {
       const el = candidates[i];
       if (el.childElementCount > 0) continue;
@@ -1014,17 +1342,51 @@ body, body[data-surface="fill"], #root, .monaco-workbench {
       if (txt === '外观' || txt === 'Appearance') {
         const rect = el.getBoundingClientRect();
         if (rect.width === 0 || rect.height === 0) continue;
-        // Must be in settings content area (not left nav rail) and heading-sized
         if (rect.left < 180) continue;
         const fs = parseFloat(window.getComputedStyle(el).fontSize || '0');
         if (fs < 15) continue;
-        const card = buildControlCard(false);
-        card.id = 'grok-appearance-card';
-        el.insertAdjacentElement('afterend', card);
-        syncAllControlBars();
-        return;
+        headingEl = el;
+        break;
       }
     }
+    if (!headingEl) return;
+
+    // Walk up from headingEl to find the main settings column whose children include the native cards
+    let mountParent = headingEl.parentElement;
+    let insertAfterEl = headingEl;
+    let cur = headingEl;
+    for (let depth = 0; depth < 6 && cur && cur.parentElement; depth++) {
+      const parent = cur.parentElement;
+      const nextSib = cur.nextElementSibling;
+      if (nextSib) {
+        const sibRect = nextSib.getBoundingClientRect();
+        const curRect = cur.getBoundingClientRect();
+        // If next sibling is a wide settings card/section (>= 360px), mount directly into this shared column
+        if (sibRect.width >= 360 && Math.abs(sibRect.left - curRect.left) <= 24) {
+          mountParent = parent;
+          insertAfterEl = cur;
+          break;
+        }
+      }
+      cur = parent;
+    }
+
+    const card = buildControlCard(false);
+    card.id = 'grok-appearance-card';
+    if (mountParent && insertAfterEl && insertAfterEl.parentElement === mountParent) {
+      // Match native card border-radius & horizontal alignment if next sibling is a card
+      const refCard = insertAfterEl.nextElementSibling;
+      if (refCard) {
+        const cs = window.getComputedStyle(refCard);
+        if (cs.borderRadius && cs.borderRadius !== '0px') {
+          card.style.borderRadius = cs.borderRadius;
+        }
+      }
+      insertAfterEl.insertAdjacentElement('afterend', card);
+    } else {
+      headingEl.insertAdjacentElement('afterend', card);
+    }
+    syncAllControlBars();
   }
 
   function ensureStatusBarTrigger() {
@@ -1189,7 +1551,8 @@ body, body[data-surface="fill"], #root, .monaco-workbench {
 
     // Expose debug/toggle helper on window
     window.__GROK_ZH_HANS__ = {
-      version: '3.33.38',
+      version: activeVersion,
+      getVersion: () => activeVersion,
       dictSize: Object.keys(DICT).length,
       themes: THEMES.map((t) => ({ id: t.id, name: t.name, en: t.en, mode: t.mode, label: t.label })),
       getTheme: () => currentTheme,
@@ -1197,6 +1560,9 @@ body, body[data-surface="fill"], #root, .monaco-workbench {
       getLang: () => currentLang,
       setLang: (lg) => setLang(lg, true),
       toggleBar: (state) => toggleFloatingBar(state),
+      checkUpdate: () => checkForUpdate(),
+      applyHotUpdate: (url) => applyHotUpdate(url),
+      clearHotPatch: () => { try { localStorage.removeItem(HOT_PATCH_KEY); } catch (_) {} },
       rescan: () => { if (currentLang === 'zh') walkSubtree(document.body); tryMountAppearancePanel(); },
     };
   }
@@ -1215,3 +1581,24 @@ runtime_js = runtime_js_template.replace('__DICT_JSON__', dict_json).replace('__
 out_runtime_js = os.path.join(RUNTIME_DIR, 'grok-zh-hans-runtime.js')
 open(out_runtime_js, 'w', encoding='utf-8').write(runtime_js)
 print(f'Generated runtime script: {out_runtime_js} ({len(runtime_js):,} bytes)')
+
+# 5. Generate lightweight dist/hot-patch.json for zero-restart in-app hot updates
+hot_patch = {
+    "version": "3.33.38",
+    "builtAt": datetime.now().strftime('%Y-%m-%d %H:%M'),
+    "dict": runtime_dict,
+    "themes": THEMES,
+}
+out_hot_patch = os.path.join(DIST, 'hot-patch.json')
+json.dump(hot_patch, open(out_hot_patch, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+print(f'Generated hot-patch.json: {out_hot_patch} ({os.path.getsize(out_hot_patch):,} bytes)')
+
+version_meta = {
+    "version": "3.33.38",
+    "builtAt": hot_patch["builtAt"],
+    "dictSize": len(runtime_dict),
+    "themeCount": len(THEMES),
+}
+out_version = os.path.join(DIST, 'version.json')
+json.dump(version_meta, open(out_version, 'w', encoding='utf-8'), ensure_ascii=False, indent=2)
+print(f'Generated version.json: {out_version}')

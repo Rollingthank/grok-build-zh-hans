@@ -1,9 +1,36 @@
 ﻿param(
-    [string]$AppDir = ""
+    [string]$AppDir = "",
+    [switch]$Upgrade
 )
 
 $ErrorActionPreference = "Stop"
 $Utf8NoBom = New-Object System.Text.UTF8Encoding $false
+
+if ($Upgrade) {
+    $ScriptDirTmp = Split-Path -Parent $MyInvocation.MyCommand.Path
+    Write-Host "====================================================" -ForegroundColor Cyan
+    Write-Host "  Grok Build 汉化包 - 正在从 GitHub 检查并拉取最新版本..." -ForegroundColor Cyan
+    Write-Host "====================================================" -ForegroundColor Cyan
+    [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+    $rel = Invoke-RestMethod -Uri "https://api.github.com/repos/Rollingthank/grok-build-zh-hans/releases/latest" -Headers @{ "User-Agent" = "grok-build-zh-hans-updater" }
+    $asset = $rel.assets | Where-Object { $_.name -like "*.zip" } | Select-Object -First 1
+    if (-not $asset) { throw "未在最新 Release 中找到安装包 (.zip)" }
+    Write-Host "  [发现] 最新版本: $($rel.tag_name) ($($asset.name))" -ForegroundColor Green
+    $tmpZip = Join-Path $env:TEMP ("grok-zh-upgrade-" + [Guid]::NewGuid().ToString("N") + ".zip")
+    $tmpDir = Join-Path $env:TEMP ("grok-zh-upgrade-" + [Guid]::NewGuid().ToString("N"))
+    try {
+        Invoke-WebRequest -Uri $asset.browser_download_url -OutFile $tmpZip -UseBasicParsing
+        Add-Type -AssemblyName System.IO.Compression.FileSystem
+        [System.IO.Compression.ZipFile]::ExtractToDirectory($tmpZip, $tmpDir)
+        Get-ChildItem -LiteralPath $tmpDir | Where-Object { $_.Name -ne "backup" } | ForEach-Object {
+            Copy-Item -LiteralPath $_.FullName -Destination $ScriptDirTmp -Recurse -Force
+        }
+        Write-Host "  [更新] 已原地更新本地汉化包（已完整保留 backup 目录）" -ForegroundColor Green
+    } finally {
+        if (Test-Path $tmpZip) { Remove-Item -LiteralPath $tmpZip -Force -ErrorAction SilentlyContinue }
+        if (Test-Path $tmpDir) { Remove-Item -LiteralPath $tmpDir -Recurse -Force -ErrorAction SilentlyContinue }
+    }
+}
 
 function Resolve-GrokAppDir([string]$ExplicitDir) {
     if ($ExplicitDir) {
@@ -211,13 +238,27 @@ if (Test-Path $MoltenIndexPath) {
     }
     $MoltenRuntimeDst = Join-Path $MoltenRendererDir "grok-zh-hans-runtime.js"
     Copy-Item -LiteralPath $RuntimeJsSrc -Destination $MoltenRuntimeDst -Force
+    $moltenChanged = $false
+    if ($moltenHtml -notmatch 'https://api\.github\.com') {
+        $moltenHtml = [regex]::Replace(
+            $moltenHtml,
+            '(connect-src\s+[^;]+)(;)',
+            '$1 https://api.github.com https://raw.githubusercontent.com$2',
+            1
+        )
+        $moltenChanged = $true
+        Write-Host "  [权限] 已在 Molten CSP connect-src 放行 GitHub 只读热更新域名" -ForegroundColor Gray
+    }
     if ($moltenFresh) {
         $moltenInject = '    <script type="module" src="./grok-zh-hans-runtime.js"></script>'
         $moltenHtml = $moltenHtml -replace '(</body>)', ($moltenInject + "`n  `$1")
-        [System.IO.File]::WriteAllText($MoltenIndexPath, $moltenHtml, $Utf8NoBom)
+        $moltenChanged = $true
         Write-Host "  [注入] Molten/Glass 主界面 (molten\dist\renderer\index.html) 已启用汉化与主题引擎" -ForegroundColor Gray
     } else {
         Write-Host "  [更新] Molten/Glass 主界面运行时脚本已更新" -ForegroundColor Gray
+    }
+    if ($moltenChanged) {
+        [System.IO.File]::WriteAllText($MoltenIndexPath, $moltenHtml, $Utf8NoBom)
     }
 }
 
