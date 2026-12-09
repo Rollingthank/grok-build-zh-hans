@@ -2,6 +2,10 @@ import json
 import os
 import re
 import glob
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from themes_data import THEMES, build_vscode_theme_json
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(BASE, 'source_snapshot')
@@ -9,9 +13,12 @@ WORK = os.path.join(BASE, 'work')
 DIST = os.path.join(BASE, 'dist')
 EXT_DIR = os.path.join(DIST, 'extension')
 EXT_TRANS_DIR = os.path.join(EXT_DIR, 'translations')
+THEMES_EXT_DIR = os.path.join(DIST, 'themes-extension')
+THEMES_JSON_DIR = os.path.join(THEMES_EXT_DIR, 'themes')
 RUNTIME_DIR = os.path.join(DIST, 'runtime')
 
 os.makedirs(EXT_TRANS_DIR, exist_ok=True)
+os.makedirs(THEMES_JSON_DIR, exist_ok=True)
 os.makedirs(RUNTIME_DIR, exist_ok=True)
 
 # 1. Load all translated chunks and reconstruct en -> zh master dictionary
@@ -310,6 +317,37 @@ ext_pkg = {
 }
 json.dump(ext_pkg, open(os.path.join(EXT_DIR, 'package.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=2)
 
+# Write standalone original themes extension (5 native VS Code Color Themes)
+theme_contributes = []
+for th in THEMES:
+    rel_path = f"./themes/grok-build-{th['id']}.json"
+    out_theme_path = os.path.join(THEMES_JSON_DIR, f"grok-build-{th['id']}.json")
+    json.dump(build_vscode_theme_json(th), open(out_theme_path, 'w', encoding='utf-8'), ensure_ascii=False, indent=2)
+    theme_contributes.append({
+        "label": th["label"],
+        "uiTheme": th["uiTheme"],
+        "path": rel_path,
+    })
+
+themes_ext_pkg = {
+    "name": "grok-build-themes",
+    "displayName": "Grok Build 原创主题套件 (素笺/星雾/青岚/深空/暮炭)",
+    "description": "Grok Build 原创 5 套配色主题（素笺、星雾、青岚、深空、暮炭），完整支持代码高亮与界面语义配色",
+    "version": "3.33.38",
+    "publisher": "grok-build-local",
+    "engines": {
+        "vscode": "^1.100.0"
+    },
+    "categories": [
+        "Themes"
+    ],
+    "contributes": {
+        "themes": theme_contributes
+    }
+}
+json.dump(themes_ext_pkg, open(os.path.join(THEMES_EXT_DIR, 'package.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=2)
+print(f'Native VS Code themes built: {len(theme_contributes)} presets -> {THEMES_EXT_DIR}')
+
 # 3. Build Runtime DOM UI Dictionary (Hardcoded React/Glass UI + Curated + clean short NLS menu/button labels)
 hardcoded_ui = json.load(open(os.path.join(WORK, 'hardcoded_ui.json'), encoding='utf-8'))
 
@@ -363,6 +401,20 @@ runtime_js_template = r'''/* Grok Build Global Simplified Chinese Runtime Locali
   window.__GROK_ZH_HANS_ACTIVE__ = true;
 
   const DICT = __DICT_JSON__;
+  const THEMES = __THEMES_JSON__;
+  const THEME_STORAGE_KEY = 'grok-zh-hans:theme';
+  const LANG_STORAGE_KEY = 'grok-zh-hans:lang';
+
+  let currentLang = 'zh';
+  let currentTheme = 'native';
+  try {
+    const savedLang = localStorage.getItem(LANG_STORAGE_KEY);
+    if (savedLang === 'en' || savedLang === 'zh') currentLang = savedLang;
+    const savedTheme = localStorage.getItem(THEME_STORAGE_KEY);
+    if (savedTheme && (savedTheme === 'native' || THEMES.some((t) => t.id === savedTheme))) {
+      currentTheme = savedTheme;
+    }
+  } catch (_) {}
 
   // Dynamic template patterns for parameterized UI labels
   const PATTERNS = [
@@ -419,6 +471,7 @@ runtime_js_template = r'''/* Grok Build Global Simplified Chinese Runtime Locali
     'textarea',
     '[contenteditable="true"]',
     '[data-grok-i18n-skip="1"]',
+    '[data-grok-theme-ui="1"]',
   ].join(',');
 
   function shouldSkipElement(el) {
@@ -476,8 +529,11 @@ runtime_js_template = r'''/* Grok Build Global Simplified Chinese Runtime Locali
   }
 
   const translatedTextCache = new WeakMap();
+  const originalTextMap = new WeakMap();
+  const originalAttrMap = new WeakMap();
 
   function translateTextNode(node) {
+    if (currentLang !== 'zh') return;
     const val = node.nodeValue;
     if (!val) return;
     if (translatedTextCache.get(node) === val) return;
@@ -486,6 +542,9 @@ runtime_js_template = r'''/* Grok Build Global Simplified Chinese Runtime Locali
 
     const translated = lookup(val);
     if (translated && translated !== val) {
+      if (!originalTextMap.has(node)) {
+        originalTextMap.set(node, val);
+      }
       translatedTextCache.set(node, translated);
       node.nodeValue = translated;
     } else {
@@ -495,6 +554,7 @@ runtime_js_template = r'''/* Grok Build Global Simplified Chinese Runtime Locali
 
   const ATTRS = ['placeholder', 'title', 'aria-label'];
   function translateAttributes(el) {
+    if (currentLang !== 'zh') return;
     if (!el || el.nodeType !== 1) return;
     if (shouldSkipElement(el)) return;
     for (let i = 0; i < ATTRS.length; i++) {
@@ -504,10 +564,418 @@ runtime_js_template = r'''/* Grok Build Global Simplified Chinese Runtime Locali
         if (val) {
           const translated = lookup(val);
           if (translated && translated !== val) {
+            let map = originalAttrMap.get(el);
+            if (!map) {
+              map = {};
+              originalAttrMap.set(el, map);
+            }
+            if (!(attr in map)) map[attr] = val;
             el.setAttribute(attr, translated);
           }
         }
       }
+    }
+  }
+
+  function restoreSubtreeToEnglish(root) {
+    if (!root) return;
+    const walker = document.createTreeWalker(
+      root,
+      NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT,
+      {
+        acceptNode(node) {
+          if (node.nodeType === 1 && shouldSkipElement(node)) {
+            return NodeFilter.FILTER_REJECT;
+          }
+          return NodeFilter.FILTER_ACCEPT;
+        },
+      }
+    );
+    let curr;
+    while ((curr = walker.nextNode())) {
+      if (curr.nodeType === 3) {
+        const orig = originalTextMap.get(curr);
+        if (orig !== undefined && curr.nodeValue !== orig) {
+          curr.nodeValue = orig;
+          translatedTextCache.delete(curr);
+        }
+      } else if (curr.nodeType === 1) {
+        const map = originalAttrMap.get(curr);
+        if (map) {
+          for (const attr of Object.keys(map)) {
+            if (curr.getAttribute(attr) !== map[attr]) {
+              curr.setAttribute(attr, map[attr]);
+            }
+          }
+        }
+      }
+    }
+  }
+
+  // ===== Original 5-Theme Engine (素笺 / 星雾 / 青岚 / 深空 / 暮炭) =====
+  function buildThemeCss(themeId) {
+    if (!themeId || themeId === 'native') return '';
+    const th = THEMES.find((t) => t.id === themeId);
+    if (!th) return '';
+    const p = th.p;
+    return `
+:root, html, body, .monaco-workbench {
+  color-scheme: ${th.mode} !important;
+  --cursor-base: ${p.bg} !important;
+  --cursor-chrome: ${p.chrome} !important;
+  --cursor-sidebar: ${p.sidebar} !important;
+  --cursor-elevated: ${p.elevated} !important;
+  --cursor-bg-primary: ${p.bg} !important;
+  --cursor-bg-editor: ${p.bg} !important;
+  --cursor-bg-chrome: ${p.chrome} !important;
+  --cursor-bg-sidebar: ${p.sidebar} !important;
+  --cursor-bg-card: ${p.card} !important;
+  --cursor-bg-elevated: ${p.elevated} !important;
+  --cursor-bg-secondary: ${p.chrome} !important;
+  --cursor-bg-tertiary: ${p.hover} !important;
+  --cursor-bg-quaternary: ${p.active} !important;
+  --cursor-bg-input: ${p.input} !important;
+  --cursor-bg-input-field: ${p.input} !important;
+  --cursor-bg-input-surface: ${p.input} !important;
+  --cursor-bg-hover: ${p.hover} !important;
+  --cursor-bg-active: ${p.active} !important;
+  --cursor-bg-focused: ${p.hover} !important;
+  --cursor-input-border: ${p.border} !important;
+  --cursor-text-primary: ${p.fg} !important;
+  --cursor-text-secondary: ${p.fgSecondary} !important;
+  --cursor-text-tertiary: ${p.fgTertiary} !important;
+  --cursor-text-quaternary: ${p.fgMuted} !important;
+  --cursor-text-link: ${p.accent} !important;
+  --cursor-text-link-active: ${p.accentHover} !important;
+  --cursor-text-on-primary: ${p.onAccent} !important;
+  --cursor-text-code-block-background: ${p.codeBg} !important;
+  --cursor-accent: ${p.accent} !important;
+  --cursor-accent-fill: ${p.accent} !important;
+  --cursor-bg-accent: ${p.accent} !important;
+  --cursor-bg-accent-primary: ${p.accent} !important;
+  --cursor-bg-accent-primary-hover: ${p.accentHover} !important;
+  --cursor-bg-accent-primary-pressed: ${p.accentHover} !important;
+  --cursor-bg-accent-secondary: ${p.accentSoft} !important;
+  --cursor-bg-accent-tertiary: ${p.accentSoft} !important;
+  --cursor-text-accent: ${p.accent} !important;
+  --cursor-text-accent-primary: ${p.accent} !important;
+  --cursor-stroke-accent: ${p.accentBorder} !important;
+  --cursor-icon-accent-primary: ${p.accent} !important;
+  --glass-chat-backdrop: ${p.chatSurface} !important;
+  --glass-chat-surface-background: ${p.chatSurface} !important;
+  --glass-chat-bubble-background: ${p.chatBubble} !important;
+  --glass-empty-state-background: ${p.chatSurface} !important;
+  --glass-subagent-breadcrumb-border-bottom: ${p.borderSubtle} !important;
+  --vscode-foreground: ${p.fg} !important;
+  --vscode-descriptionForeground: ${p.fgSecondary} !important;
+  --vscode-focusBorder: ${p.accent} !important;
+  --vscode-editor-background: ${p.bg} !important;
+  --vscode-editor-foreground: ${p.fg} !important;
+  --vscode-sideBar-background: ${p.sidebar} !important;
+  --vscode-sideBar-foreground: ${p.fg} !important;
+  --vscode-sideBar-border: ${p.borderSubtle} !important;
+  --vscode-activityBar-background: ${p.chrome} !important;
+  --vscode-activityBar-foreground: ${p.fg} !important;
+  --vscode-titleBar-activeBackground: ${p.chrome} !important;
+  --vscode-titleBar-activeForeground: ${p.fg} !important;
+  --vscode-titleBar-inactiveBackground: ${p.chrome} !important;
+  --vscode-statusBar-background: ${p.chrome} !important;
+  --vscode-statusBar-foreground: ${p.fgSecondary} !important;
+  --vscode-panel-background: ${p.sidebar} !important;
+  --vscode-panel-border: ${p.borderSubtle} !important;
+  --vscode-editorGroupHeader-tabsBackground: ${p.chrome} !important;
+  --vscode-tab-activeBackground: ${p.bg} !important;
+  --vscode-tab-inactiveBackground: ${p.chrome} !important;
+  --vscode-input-background: ${p.input} !important;
+  --vscode-input-foreground: ${p.fg} !important;
+  --vscode-input-border: ${p.border} !important;
+  --vscode-button-background: ${p.accent} !important;
+  --vscode-button-foreground: ${p.onAccent} !important;
+  --vscode-button-hoverBackground: ${p.accentHover} !important;
+  --vscode-list-hoverBackground: ${p.hover} !important;
+  --vscode-list-activeSelectionBackground: ${p.active} !important;
+  --vscode-menu-background: ${p.elevated} !important;
+  --vscode-menu-foreground: ${p.fg} !important;
+  --vscode-quickInput-background: ${p.elevated} !important;
+}
+body, .monaco-workbench {
+  background-color: ${p.bg} !important;
+  color: ${p.fg} !important;
+}
+`;
+  }
+
+  function ensureBaseUiStyle() {
+    if (document.getElementById('grok-zh-ui-style')) return;
+    const st = document.createElement('style');
+    st.id = 'grok-zh-ui-style';
+    st.textContent = `
+.grok-theme-panel {
+  border: 1px solid var(--cursor-input-border, rgba(128,128,128,0.25));
+  background: var(--cursor-bg-card, var(--vscode-sideBar-background, rgba(128,128,128,0.06)));
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin: 10px 0 16px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-family: inherit;
+}
+.grok-theme-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.grok-theme-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--cursor-text-primary, var(--vscode-foreground, inherit));
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.grok-theme-sub {
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--cursor-text-tertiary, var(--vscode-descriptionForeground, #888));
+}
+.grok-pill-group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 3px;
+  border-radius: 8px;
+  background: var(--cursor-bg-secondary, rgba(128,128,128,0.10));
+  border: 1px solid var(--cursor-input-border, rgba(128,128,128,0.18));
+}
+.grok-pill-btn {
+  appearance: none;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--cursor-text-secondary, var(--vscode-foreground, inherit));
+  font-size: 12px;
+  line-height: 1.2;
+  padding: 5px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+}
+.grok-pill-btn:hover {
+  background: var(--cursor-bg-hover, rgba(128,128,128,0.16));
+  color: var(--cursor-text-primary, inherit);
+}
+.grok-pill-btn.active {
+  background: var(--cursor-bg-elevated, var(--vscode-editor-background, #fff));
+  color: var(--cursor-text-primary, var(--vscode-foreground, inherit));
+  border-color: var(--cursor-stroke-accent, var(--cursor-accent, rgba(128,128,128,0.35)));
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+}
+.grok-swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1px solid rgba(128,128,128,0.38);
+  display: inline-block;
+  flex-shrink: 0;
+}
+.grok-theme-hint {
+  font-size: 11px;
+  color: var(--cursor-text-tertiary, #888);
+  line-height: 1.4;
+}
+#grok-floating-bar {
+  position: fixed;
+  top: 44px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 999999;
+  min-width: 440px;
+  max-width: 92vw;
+  box-shadow: 0 12px 32px rgba(0,0,0,0.28);
+  backdrop-filter: blur(12px);
+}
+`;
+    (document.head || document.documentElement).appendChild(st);
+  }
+
+  function applyTheme(themeId, persist = true) {
+    if (themeId !== 'native' && !THEMES.some((t) => t.id === themeId)) {
+      themeId = 'native';
+    }
+    currentTheme = themeId;
+    if (persist) {
+      try { localStorage.setItem(THEME_STORAGE_KEY, themeId); } catch (_) {}
+    }
+    let st = document.getElementById('grok-zh-theme-style');
+    if (!st) {
+      st = document.createElement('style');
+      st.id = 'grok-zh-theme-style';
+      (document.head || document.documentElement).appendChild(st);
+    }
+    st.textContent = buildThemeCss(themeId);
+    document.documentElement.setAttribute('data-grok-theme', themeId);
+    syncAllControlBars();
+  }
+
+  function setLang(lang, persist = true) {
+    if (lang !== 'zh' && lang !== 'en') return;
+    currentLang = lang;
+    if (persist) {
+      try { localStorage.setItem(LANG_STORAGE_KEY, lang); } catch (_) {}
+    }
+    if (lang === 'en') {
+      restoreSubtreeToEnglish(document.body);
+    } else {
+      walkSubtree(document.body);
+    }
+    syncAllControlBars();
+  }
+
+  function getPolarityHint() {
+    if (currentTheme === 'native') return '';
+    const th = THEMES.find((t) => t.id === currentTheme);
+    if (!th) return '';
+    const wb = document.querySelector('.monaco-workbench');
+    const isWbDark = wb ? (wb.classList.contains('vs-dark') || wb.classList.contains('hc-black')) : false;
+    const isWbLight = wb ? (wb.classList.contains('vs') || wb.classList.contains('hc-light')) : false;
+    if ((th.mode === 'light' && isWbDark) || (th.mode === 'dark' && isWbLight)) {
+      return `提示：当前代码区为${isWbDark ? '深色' : '浅色'}高亮，按 Ctrl+K Ctrl+T 选择「${th.label}」即可同步代码语法高亮。`;
+    }
+    return `当前预设：${th.name} (${th.en}) — ${th.desc}`;
+  }
+
+  function buildControlCard(isFloating) {
+    ensureBaseUiStyle();
+    const wrap = document.createElement('div');
+    wrap.className = 'grok-theme-panel';
+    wrap.setAttribute('data-grok-theme-ui', '1');
+    if (isFloating) wrap.id = 'grok-floating-bar';
+
+    // Row 1: Theme switcher
+    const row1 = document.createElement('div');
+    row1.className = 'grok-theme-row';
+    const lbl1 = document.createElement('div');
+    lbl1.className = 'grok-theme-label';
+    lbl1.innerHTML = '<span>🎨 主题风格</span><span class="grok-theme-sub">Alt+Shift+T 随时切换</span>';
+    const pills1 = document.createElement('div');
+    pills1.className = 'grok-pill-group';
+
+    const items = [{ id: 'native', name: '原版', swatch: 'linear-gradient(135deg,#fff 50%,#18181b 50%)', dot: '' }]
+      .concat(THEMES.map((t) => ({ id: t.id, name: t.name, swatch: t.swatch, dot: t.dot })));
+
+    items.forEach((it) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'grok-pill-btn';
+      btn.setAttribute('data-theme-id', it.id);
+      const sw = document.createElement('span');
+      sw.className = 'grok-swatch';
+      sw.style.background = it.dot
+        ? `radial-gradient(circle at 68% 68%, ${it.dot} 0 42%, ${it.swatch} 44% 100%)`
+        : it.swatch;
+      btn.appendChild(sw);
+      btn.appendChild(document.createTextNode(it.name));
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        applyTheme(it.id, true);
+      });
+      pills1.appendChild(btn);
+    });
+    row1.appendChild(lbl1);
+    row1.appendChild(pills1);
+
+    // Row 2: Language hot-toggle
+    const row2 = document.createElement('div');
+    row2.className = 'grok-theme-row';
+    const lbl2 = document.createElement('div');
+    lbl2.className = 'grok-theme-label';
+    lbl2.innerHTML = '<span>🌐 界面语言</span><span class="grok-theme-sub">运行时零重刷双切</span>';
+    const pills2 = document.createElement('div');
+    pills2.className = 'grok-pill-group';
+    [
+      { id: 'zh', label: '中文' },
+      { id: 'en', label: 'EN' },
+    ].forEach((lg) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'grok-pill-btn';
+      btn.setAttribute('data-lang-id', lg.id);
+      btn.textContent = lg.label;
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        setLang(lg.id, true);
+      });
+      pills2.appendChild(btn);
+    });
+    row2.appendChild(lbl2);
+    row2.appendChild(pills2);
+
+    const hint = document.createElement('div');
+    hint.className = 'grok-theme-hint';
+
+    wrap.appendChild(row1);
+    wrap.appendChild(row2);
+    wrap.appendChild(hint);
+    return wrap;
+  }
+
+  function syncAllControlBars() {
+    const bars = document.querySelectorAll('[data-grok-theme-ui="1"]');
+    const hintText = getPolarityHint();
+    bars.forEach((bar) => {
+      bar.querySelectorAll('[data-theme-id]').forEach((btn) => {
+        btn.classList.toggle('active', btn.getAttribute('data-theme-id') === currentTheme);
+      });
+      bar.querySelectorAll('[data-lang-id]').forEach((btn) => {
+        btn.classList.toggle('active', btn.getAttribute('data-lang-id') === currentLang);
+      });
+      const h = bar.querySelector('.grok-theme-hint');
+      if (h) {
+        h.textContent = hintText;
+        h.style.display = hintText ? 'block' : 'none';
+      }
+    });
+  }
+
+  function tryMountAppearancePanel() {
+    if (document.getElementById('grok-appearance-card')) return;
+    const headings = document.querySelectorAll('h1, h2, h3, [role="heading"]');
+    for (let i = 0; i < headings.length; i++) {
+      const el = headings[i];
+      if (el.closest('[data-grok-theme-ui="1"]')) continue;
+      const txt = (el.textContent || '').trim();
+      if (txt === '外观' || txt === 'Appearance') {
+        const container = el.parentElement;
+        if (!container) continue;
+        // Confirm it is inside Settings content area (not sidebar nav item)
+        const rect = el.getBoundingClientRect();
+        if (rect.width < 120 && rect.left < 240) continue;
+        const card = buildControlCard(false);
+        card.id = 'grok-appearance-card';
+        el.insertAdjacentElement('afterend', card);
+        syncAllControlBars();
+        return;
+      }
+    }
+  }
+
+  function toggleFloatingBar(forceState) {
+    const existing = document.getElementById('grok-floating-bar');
+    const shouldShow = typeof forceState === 'boolean' ? forceState : !existing;
+    if (!shouldShow) {
+      if (existing) existing.remove();
+      return;
+    }
+    if (!existing) {
+      const bar = buildControlCard(true);
+      document.body.appendChild(bar);
+      syncAllControlBars();
     }
   }
 
@@ -555,12 +1023,15 @@ runtime_js_template = r'''/* Grok Build Global Simplified Chinese Runtime Locali
     rafScheduled = false;
     const batch = Array.from(pendingNodes);
     pendingNodes.clear();
-    for (let i = 0; i < batch.length; i++) {
-      const node = batch[i];
-      if (node.isConnected) {
-        walkSubtree(node);
+    if (currentLang === 'zh') {
+      for (let i = 0; i < batch.length; i++) {
+        const node = batch[i];
+        if (node.isConnected) {
+          walkSubtree(node);
+        }
       }
     }
+    tryMountAppearancePanel();
   }
 
   function scheduleNode(node) {
@@ -577,7 +1048,28 @@ runtime_js_template = r'''/* Grok Build Global Simplified Chinese Runtime Locali
       document.addEventListener('DOMContentLoaded', start, { once: true });
       return;
     }
-    walkSubtree(document.body);
+    ensureBaseUiStyle();
+    applyTheme(currentTheme, false);
+    if (currentLang === 'zh') {
+      walkSubtree(document.body);
+    }
+    tryMountAppearancePanel();
+
+    // Global shortcut: Alt+Shift+T to toggle floating theme/language bar
+    window.addEventListener('keydown', (e) => {
+      if (e.altKey && e.shiftKey && (e.key === 'T' || e.key === 't')) {
+        e.preventDefault();
+        toggleFloatingBar();
+      } else if (e.key === 'Escape') {
+        toggleFloatingBar(false);
+      }
+    });
+    document.addEventListener('mousedown', (e) => {
+      const fb = document.getElementById('grok-floating-bar');
+      if (fb && !fb.contains(e.target)) {
+        fb.remove();
+      }
+    });
 
     const observer = new MutationObserver((mutations) => {
       for (let i = 0; i < mutations.length; i++) {
@@ -606,7 +1098,13 @@ runtime_js_template = r'''/* Grok Build Global Simplified Chinese Runtime Locali
     window.__GROK_ZH_HANS__ = {
       version: '3.33.38',
       dictSize: Object.keys(DICT).length,
-      rescan: () => walkSubtree(document.body),
+      themes: THEMES.map((t) => ({ id: t.id, name: t.name, en: t.en, mode: t.mode, label: t.label })),
+      getTheme: () => currentTheme,
+      setTheme: (id) => applyTheme(id, true),
+      getLang: () => currentLang,
+      setLang: (lg) => setLang(lg, true),
+      toggleBar: (state) => toggleFloatingBar(state),
+      rescan: () => { if (currentLang === 'zh') walkSubtree(document.body); tryMountAppearancePanel(); },
     };
   }
 
@@ -619,7 +1117,8 @@ runtime_js_template = r'''/* Grok Build Global Simplified Chinese Runtime Locali
 '''
 
 dict_json = json.dumps(runtime_dict, ensure_ascii=False, separators=(',', ':'))
-runtime_js = runtime_js_template.replace('__DICT_JSON__', dict_json)
+themes_json = json.dumps(THEMES, ensure_ascii=False, separators=(',', ':'))
+runtime_js = runtime_js_template.replace('__DICT_JSON__', dict_json).replace('__THEMES_JSON__', themes_json)
 out_runtime_js = os.path.join(RUNTIME_DIR, 'grok-zh-hans-runtime.js')
 open(out_runtime_js, 'w', encoding='utf-8').write(runtime_js)
 print(f'Generated runtime script: {out_runtime_js} ({len(runtime_js):,} bytes)')

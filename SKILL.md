@@ -10,7 +10,8 @@ description: Grok Build 简体中文完全汉化包（当前适配 v3.33.38 / VS
 > - **当前适配版本**：Grok Build `v3.33.38`（基于 Cursor / VS Code `1.147.0` 架构，支持 Windows）
 > - **双引擎架构**：
 >   1. **原生 NLS 语言包层 (`dist/extension/translations/main.i18n.json`)**：100% 覆盖全部 `14,684` 条 `nls.messages.json` 词条，0 占位符错误；自动更新已有中文语言包或安装独立语言包，写入 `%USERPROFILE%\.cursor\argv.json` 的 `"locale": "zh-cn"` 并清理 `%APPDATA%\Cursor\clp` 编译缓存。
->   2. **运行时无侵入 UI 汉化层 (`dist/runtime/grok-zh-hans-runtime.js`)**：覆盖 `3,711` 条未走 NLS 的 React/Glass 硬编码界面文案与 `26` 条动态模板正则（完整覆盖多级设置与菜单，严格跳过 `.monaco-editor`、`.xterm`、`pre`/`code`、文件树文件名与用户输入区）；部署至 `resources\app\out\vs\code\electron-sandbox\workbench\`，向 `workbench.html` 幂等注入 `<script>` 标签，并自动重算同步 `resources\app\product.json` 的 SHA-256 校验和，消除“安装似乎已损坏”弹窗。
+>   2. **运行时无侵入 UI 汉化与主题引擎 (`dist/runtime/grok-zh-hans-runtime.js`)**：覆盖 `3,711` 条未走 NLS 的 React/Glass 硬编码界面文案与 `26` 条动态模板正则（严格跳过 `.monaco-editor`、`.xterm`、`pre`/`code`、文件树文件名与用户输入区）；内置 **5 套原创主题（素笺 / 星雾 / 青岚 / 深空 / 暮炭）+ 原版** 秒切引擎与 **`[ 中文 | EN ]`** 零重刷热切换（自动嵌入「设置 → 外观」顶部，亦支持全局快捷键 `Alt+Shift+T` 呼出）；部署至 `resources\app\out\vs\code\electron-sandbox\workbench\`，向 `workbench.html` 幂等注入 `<script>` 标签，并自动重算同步 `resources\app\product.json` 的 SHA-256 校验和，消除“安装似乎已损坏”弹窗。
+>   3. **原生 VS Code 配色主题扩展 (`dist/themes-extension/`)**：自动安装至 `%USERPROFILE%\.cursor\extensions\grok-build-local.grok-build-themes-*`，支持在原生 `Ctrl+K Ctrl+T` 颜色主题列表中同步切换代码语法高亮。
 > - **安全红线**：
 >   - **绝不强杀正在承载当前对话的客户端**：如果当前 Agent 正运行在 Grok Build / Cursor 内部对话中，**禁止**执行 `Stop-Process -Name Cursor` 强行关闭或重启客户端（会直接中断当前对话），安装完成后提示用户手动完全退出并重启即可。
 >   - **必须使用固定本地目录保留 `backup/`**：切勿将汉化包下载到临时目录后删除，否则会丢失首次安装时自动备份的 `dist/backup/`（包含原版 `workbench.html`、`product.json`、`argv.json` 与原语言包），影响日后一键无痕还原。

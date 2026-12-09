@@ -58,6 +58,7 @@ function Resolve-GrokAppDir([string]$ExplicitDir) {
 $ScriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path
 $BackupDir = Join-Path $ScriptDir "backup"
 $ExtSrcDir = Join-Path $ScriptDir "extension"
+$ThemesExtSrcDir = Join-Path $ScriptDir "themes-extension"
 $MainI18nSrc = Join-Path $ExtSrcDir "translations\main.i18n.json"
 $RuntimeJsSrc = Join-Path $ScriptDir "runtime\grok-zh-hans-runtime.js"
 
@@ -124,6 +125,14 @@ if ($existingZhPacks) {
     Copy-Item -LiteralPath (Join-Path $ExtSrcDir "package.json") -Destination (Join-Path $customPackDir "package.json") -Force
     Copy-Item -LiteralPath $MainI18nSrc -Destination (Join-Path $customPackDir "translations\main.i18n.json") -Force
     Write-Host "  [安装] 已安装独立语言包: $customPackDir" -ForegroundColor Gray
+}
+
+# Install standalone original themes extension (素笺 / 星雾 / 青岚 / 深空 / 暮炭)
+if (Test-Path (Join-Path $ThemesExtSrcDir "package.json")) {
+    Get-ChildItem -Path $ExtRoot -Directory -Filter "grok-build-local.grok-build-themes-*" -ErrorAction SilentlyContinue | Remove-Item -Recurse -Force -ErrorAction SilentlyContinue
+    $themesDstDir = Join-Path $ExtRoot "grok-build-local.grok-build-themes-3.33.38"
+    Copy-Item -LiteralPath $ThemesExtSrcDir -Destination $themesDstDir -Recurse -Force
+    Write-Host "  [主题] 已安装 5 套原创原生配色主题 (素笺/星雾/青岚/深空/暮炭)" -ForegroundColor Gray
 }
 
 # Ensure locale is set to zh-cn in ~/.cursor/argv.json

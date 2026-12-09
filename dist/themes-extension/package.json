@@ -1,0 +1,42 @@
+{
+  "name": "grok-build-themes",
+  "displayName": "Grok Build 原创主题套件 (素笺/星雾/青岚/深空/暮炭)",
+  "description": "Grok Build 原创 5 套配色主题（素笺、星雾、青岚、深空、暮炭），完整支持代码高亮与界面语义配色",
+  "version": "3.33.38",
+  "publisher": "grok-build-local",
+  "engines": {
+    "vscode": "^1.100.0"
+  },
+  "categories": [
+    "Themes"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "Grok Build 素笺 (Ivory)",
+        "uiTheme": "vs",
+        "path": "./themes/grok-build-sujian.json"
+      },
+      {
+        "label": "Grok Build 星雾 (Silver)",
+        "uiTheme": "vs",
+        "path": "./themes/grok-build-xingwu.json"
+      },
+      {
+        "label": "Grok Build 青岚 (Sage)",
+        "uiTheme": "vs",
+        "path": "./themes/grok-build-qinglan.json"
+      },
+      {
+        "label": "Grok Build 深空 (Orbit)",
+        "uiTheme": "vs-dark",
+        "path": "./themes/grok-build-shenkong.json"
+      },
+      {
+        "label": "Grok Build 暮炭 (Ash)",
+        "uiTheme": "vs-dark",
+        "path": "./themes/grok-build-mutan.json"
+      }
+    ]
+  }
+}

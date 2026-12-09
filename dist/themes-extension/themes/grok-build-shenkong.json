@@ -1,0 +1,163 @@
+{
+  "$schema": "vscode://schemas/color-theme",
+  "name": "Grok Build 深空 (Orbit)",
+  "type": "dark",
+  "colors": {
+    "foreground": "#E6EDF7",
+    "descriptionForeground": "#9FB0C8",
+    "focusBorder": "#38BDF8",
+    "selection.background": "#1F3B5C",
+    "textLink.foreground": "#38BDF8",
+    "textLink.activeForeground": "#0EA5E9",
+    "editor.background": "#0F131A",
+    "editor.foreground": "#E6EDF7",
+    "editor.lineHighlightBackground": "#151C28",
+    "editor.selectionBackground": "#1F3B5C",
+    "editorCursor.foreground": "#38BDF8",
+    "editorLineNumber.foreground": "#52627A",
+    "editorLineNumber.activeForeground": "#9FB0C8",
+    "editorGroupHeader.tabsBackground": "#0B0E14",
+    "editorWidget.background": "#1A2230",
+    "editorWidget.border": "#232E40",
+    "sideBar.background": "#0C1017",
+    "sideBar.foreground": "#E6EDF7",
+    "sideBar.border": "#1B2332",
+    "sideBarSectionHeader.background": "#0B0E14",
+    "activityBar.background": "#0B0E14",
+    "activityBar.foreground": "#E6EDF7",
+    "activityBar.inactiveForeground": "#72849E",
+    "activityBar.border": "#1B2332",
+    "activityBarBadge.background": "#38BDF8",
+    "activityBarBadge.foreground": "#07131D",
+    "titleBar.activeBackground": "#0B0E14",
+    "titleBar.activeForeground": "#E6EDF7",
+    "titleBar.inactiveBackground": "#0B0E14",
+    "titleBar.inactiveForeground": "#72849E",
+    "titleBar.border": "#1B2332",
+    "statusBar.background": "#0B0E14",
+    "statusBar.foreground": "#9FB0C8",
+    "statusBar.border": "#1B2332",
+    "tab.activeBackground": "#0F131A",
+    "tab.activeForeground": "#E6EDF7",
+    "tab.inactiveBackground": "#0B0E14",
+    "tab.inactiveForeground": "#72849E",
+    "tab.border": "#1B2332",
+    "tab.activeBorderTop": "#38BDF8",
+    "panel.background": "#0C1017",
+    "panel.border": "#1B2332",
+    "input.background": "#131922",
+    "input.foreground": "#E6EDF7",
+    "input.border": "#232E40",
+    "input.placeholderForeground": "#52627A",
+    "dropdown.background": "#131922",
+    "dropdown.foreground": "#E6EDF7",
+    "dropdown.border": "#232E40",
+    "button.background": "#38BDF8",
+    "button.foreground": "#07131D",
+    "button.hoverBackground": "#0EA5E9",
+    "list.hoverBackground": "#1D2636",
+    "list.activeSelectionBackground": "#243044",
+    "list.activeSelectionForeground": "#E6EDF7",
+    "list.inactiveSelectionBackground": "#1D2636",
+    "menu.background": "#1A2230",
+    "menu.foreground": "#E6EDF7",
+    "menu.selectionBackground": "#1D2636",
+    "menu.border": "#232E40",
+    "quickInput.background": "#1A2230",
+    "quickInput.foreground": "#E6EDF7",
+    "terminal.background": "#0F131A",
+    "terminal.foreground": "#E6EDF7"
+  },
+  "tokenColors": [
+    {
+      "scope": [
+        "comment",
+        "punctuation.definition.comment"
+      ],
+      "settings": {
+        "foreground": "#5F728C",
+        "fontStyle": "italic"
+      }
+    },
+    {
+      "scope": [
+        "keyword",
+        "storage.type",
+        "storage.modifier"
+      ],
+      "settings": {
+        "foreground": "#7DD3FC"
+      }
+    },
+    {
+      "scope": [
+        "string",
+        "string.quoted",
+        "string.template"
+      ],
+      "settings": {
+        "foreground": "#86EFAC"
+      }
+    },
+    {
+      "scope": [
+        "constant.numeric",
+        "constant.language",
+        "constant.character"
+      ],
+      "settings": {
+        "foreground": "#FBBF24"
+      }
+    },
+    {
+      "scope": [
+        "entity.name.function",
+        "support.function",
+        "meta.function-call"
+      ],
+      "settings": {
+        "foreground": "#93C5FD"
+      }
+    },
+    {
+      "scope": [
+        "entity.name.type",
+        "entity.name.class",
+        "support.type",
+        "support.class"
+      ],
+      "settings": {
+        "foreground": "#C4B5FD"
+      }
+    },
+    {
+      "scope": [
+        "variable",
+        "variable.other",
+        "variable.parameter"
+      ],
+      "settings": {
+        "foreground": "#E6EDF7"
+      }
+    },
+    {
+      "scope": [
+        "variable.other.property",
+        "entity.name.tag",
+        "support.type.property-name"
+      ],
+      "settings": {
+        "foreground": "#BAE6FD"
+      }
+    },
+    {
+      "scope": [
+        "keyword.operator",
+        "punctuation"
+      ],
+      "settings": {
+        "foreground": "#94A3B8"
+      }
+    }
+  ]
+}

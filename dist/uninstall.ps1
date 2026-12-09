@@ -105,6 +105,10 @@ Get-ChildItem -Path $ExtRoot -Directory -Filter "grok-build-local.grok-build-lan
     Remove-Item -LiteralPath $_.FullName -Recurse -Force
     Write-Host "  [移除] $($_.FullName)" -ForegroundColor Green
 }
+Get-ChildItem -Path $ExtRoot -Directory -Filter "grok-build-local.grok-build-themes-*" -ErrorAction SilentlyContinue | ForEach-Object {
+    Remove-Item -LiteralPath $_.FullName -Recurse -Force
+    Write-Host "  [移除] $($_.FullName)" -ForegroundColor Green
+}
 
 # 4. Restore argv.json
 $ArgvPath = Join-Path $env:USERPROFILE ".cursor\argv.json"
