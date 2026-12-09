@@ -7,7 +7,7 @@ description: Grok Build 简体中文完全汉化包（当前适配 v3.33.38 / VS
 
 > **核心摘要（致执行端 AI Agent）**：
 > - **仓库地址**：`https://github.com/Rollingthank/grok-build-zh-hans`
-> - **当前适配版本**：Grok Build `v3.33.38`（基于 Cursor / VS Code `1.147.0` 架构，支持 Windows）
+> - **当前适配版本**：Grok Build `v3.33.38`（基于 Cursor / VS Code `1.147.0` 架构，支持 **Windows / macOS / Linux**）
 > - **双引擎架构**：
 >   1. **原生 NLS 语言包层 (`dist/extension/translations/main.i18n.json`)**：100% 覆盖全部 `14,684` 条 `nls.messages.json` 词条，0 占位符错误；自动更新已有中文语言包或安装独立语言包，写入 `%USERPROFILE%\.cursor\argv.json` 的 `"locale": "zh-cn"` 并清理 `%APPDATA%\Cursor\clp` 编译缓存。
 >   2. **运行时无侵入 UI 汉化与主题热更新引擎 (`dist/runtime/grok-zh-hans-runtime.js`)**：覆盖 `3,711` 条未走 NLS 的 React/Glass 硬编码界面文案与 `26` 条动态模板正则（严格跳过 `.monaco-editor`、`.xterm`、`pre`/`code`、文件树文件名与用户输入区）；内置 **5 套原创主题（素笺 / 星雾 / 青岚 / 深空 / 暮炭）+ 原版** 秒切引擎、**`[ 中文 | EN ]`** 零重刷热切换与 **应用内手动检查/免重启热更新**（优先通过 `raw.githubusercontent.com` 静态直链拉取 `dist/version.json` 与 `dist/hot-patch.json`，0 后台守护进程）；同时部署至传统 `workbench.html` 与 Molten/Glass 主渲染器 `resources\app\molten\dist\renderer\index.html`（幂等放行 CSP `connect-src` 只读 GitHub 域名，并自动重算同步 `product.json` 的 SHA-256 校验和）。
@@ -21,7 +21,9 @@ description: Grok Build 简体中文完全汉化包（当前适配 v3.33.38 / VS
 ## 一、推荐本地部署目录
 
 统一推荐使用固定目录（避免误删备份）：
-- **默认本地路径**：`%USERPROFILE%\grok-build-zh-hans`（PowerShell：`$HOME\grok-build-zh-hans`）
+- **默认本地路径**：
+  - Windows：`%USERPROFILE%\grok-build-zh-hans`（PowerShell：`$HOME\grok-build-zh-hans`）
+  - macOS / Linux：`~/grok-build-zh-hans`
 
 ### 获取或更新汉化包
 - **若本机已安装 `git`**：
@@ -49,13 +51,16 @@ description: Grok Build 简体中文完全汉化包（当前适配 v3.33.38 / VS
    如果用户将 Grok Build 安装在自定义目录，Agent 应先在本地搜索 `resources\app\product.json`（确认其 `nameShort` / `applicationName` 对应目标客户端），再通过 `-AppDir` 显式传入。
 
 2. **执行安装脚本**：
-   ```powershell
-   powershell -NoProfile -ExecutionPolicy Bypass -File "$HOME\grok-build-zh-hans\dist\install.ps1"
-   ```
-   或指定目录：
-   ```powershell
-   powershell -NoProfile -ExecutionPolicy Bypass -File "$HOME\grok-build-zh-hans\dist\install.ps1" -AppDir "<Grok Build 安装目录>"
-   ```
+   - **Windows**：
+     ```powershell
+     powershell -NoProfile -ExecutionPolicy Bypass -File "$HOME\grok-build-zh-hans\dist\install.ps1"
+     ```
+     或指定目录：`... -AppDir "<Grok Build 安装目录>"`
+   - **macOS / Linux**：
+     ```bash
+     bash "$HOME/grok-build-zh-hans/dist/install.sh"
+     ```
+     或指定目录：`bash "$HOME/grok-build-zh-hans/dist/install.sh" --app-dir "/Applications/Cursor.app"`（macOS 修改 `.app` 后会自动执行 ad-hoc 自签名 `codesign --force --deep --sign -`，如无权限则提示用户执行 `sudo codesign`）。
 
 3. **权限处理（UAC）**：
    - 若目标安装目录位于 `C:\Program Files` 或 `C:\Program Files (x86)` 等受系统保护目录，写入 `workbench.html` / `product.json` 时可能出现 `Access to the path ... is denied`。
@@ -87,10 +92,15 @@ description: Grok Build 简体中文完全汉化包（当前适配 v3.33.38 / VS
 
 ## 五、一键无痕还原英文
 
-运行同一目录下的 `uninstall.ps1`：
-```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File "$HOME\grok-build-zh-hans\dist\uninstall.ps1"
-```
+运行同一目录下的还原脚本：
+- **Windows**：
+  ```powershell
+  powershell -NoProfile -ExecutionPolicy Bypass -File "$HOME\grok-build-zh-hans\dist\uninstall.ps1"
+  ```
+- **macOS / Linux**：
+  ```bash
+  bash "$HOME/grok-build-zh-hans/dist/uninstall.sh"
+  ```
 脚本会自动从 `dist\backup\` 还原：
 - `workbench.html` 与 `product.json`，并移除 `grok-zh-hans-runtime.js`
 - 原生语言包与 `%USERPROFILE%\.cursor\argv.json`

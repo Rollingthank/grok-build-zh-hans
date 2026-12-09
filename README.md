@@ -6,7 +6,7 @@
     <a href="https://github.com/Rollingthank/grok-build-zh-hans/releases/latest"><img src="https://img.shields.io/badge/version-v3.33.38-2563EB.svg" alt="Version" /></a>
     <a href="https://github.com/Rollingthank/grok-build-zh-hans"><img src="https://img.shields.io/badge/Grok%20Build-3.33.38%20(VS%20Code%201.147)-0F766E.svg" alt="Grok Build" /></a>
     <a href="https://github.com/Rollingthank/grok-build-zh-hans"><img src="https://img.shields.io/badge/NLS%20Coverage-100%25%20(14%2C684)-16A34A.svg" alt="Coverage" /></a>
-    <a href="https://github.com/Rollingthank/grok-build-zh-hans"><img src="https://img.shields.io/badge/platform-Windows-lightgrey.svg" alt="Platform" /></a>
+    <a href="https://github.com/Rollingthank/grok-build-zh-hans"><img src="https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-lightgrey.svg" alt="Platform" /></a>
     <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License: MIT" /></a>
   </p>
 </div>
@@ -43,28 +43,31 @@
 
 ---
 
-## 🚀 安装、升级与日常维护
+## 🚀 安装、升级与日常维护（Windows / macOS / Linux）
 
 ### 一、新用户首次安装（推荐：复制发给 AI Agent 自动部署）
 
 直接复制下面这段引导词，发送给你正在使用的任意 AI Agent（**Grok Build / Cursor / Claude Code / Antigravity / Codex** 等）：
 
 ```text
-请帮我克隆 https://github.com/Rollingthank/grok-build-zh-hans.git 到 %USERPROFILE%\grok-build-zh-hans（如果本机没有 git，请从该仓库最新 Release 下载压缩包并解压到 %USERPROFILE%\grok-build-zh-hans\dist，保留该目录以便保存 backup 备份）。
+请帮我克隆 https://github.com/Rollingthank/grok-build-zh-hans.git 到固定目录（Windows 为 %USERPROFILE%\grok-build-zh-hans，macOS/Linux 为 ~/grok-build-zh-hans；如果本机没有 git，请从该仓库最新 Release 下载压缩包并解压到该目录的 dist 下，保留该目录以便保存 backup 备份）。
 
 请先完整阅读仓库根目录的 SKILL.md，然后按其中的契约执行：
-1. 自动定位我本机的 Grok Build 安装目录（包含 resources\app\product.json）。
-2. 运行 dist\install.ps1 完成双引擎汉化安装（若目标目录受系统权限保护导致写入被拒，请提示我以管理员权限执行）。
-3. 按 SKILL.md 第三节逐项完成安装后验真（检查 argv.json、grok-zh-hans-runtime.js、workbench.html 注入及 product.json SHA-256 校验和一致性）。
-4. 重要：如果你当前正运行在 Grok Build 内部对话中，请勿强杀进程重启客户端以免中断对话，验收通过后提醒我手动完全退出并重启 Grok Build 即可。
+1. 自动定位我本机的 Grok Build 安装目录（包含 product.json）。
+2. 根据我当前操作系统运行对应安装脚本：
+   - Windows：运行 dist\install.ps1（若目标目录受系统权限保护导致写入被拒，请提示我以管理员权限执行）。
+   - macOS / Linux：运行 bash dist/install.sh（macOS 修改 .app 后脚本会自动尝试 ad-hoc 本地自签名，若需提权请提示我手动执行 sudo codesign）。
+3. 按 SKILL.md 第三节逐项完成安装后验真（检查 argv.json、grok-zh-hans-runtime.js、workbench.html 与 molten/dist/renderer/index.html 注入及 product.json SHA-256 校验和一致性）。
+4. 重要：如果你当前正运行在 Grok Build 内部对话中，请勿强杀进程重启客户端以免中断对话，验收通过后提醒我手动完全退出（macOS 按 Cmd+Q）并重启 Grok Build 即可。
 ```
 
 ### 二、客户端自动升级 / 汉化包版本更新（一键重装）
 
-当 Grok Build 客户端自动升级覆盖了 `workbench.html` 导致恢复英文，或本仓库发布了新版汉化词条时，直接复制发送给 AI Agent：
+- **小版本词条与主题更新（免重启热更新）**：直接在 Grok Build「设置 → 外观」顶部控制卡（或右下角悬浮胶囊）点击 **`[ 检查更新 ]` → `[ 立即热更新 ]`** 即可毫秒级生效。
+- **Grok Build 客户端自动升级后恢复汉化**：直接复制发送给 AI Agent：
 
 ```text
-请进入我本机的 %USERPROFILE%\grok-build-zh-hans 目录，拉取最新代码（git pull --ff-only，或从 https://github.com/Rollingthank/grok-build-zh-hans/releases/latest 更新 dist 目录但保留 backup），阅读 SKILL.md 后重新运行 dist\install.ps1 并完成验真；不要强杀当前客户端进程，完成后提醒我重启 Grok Build 生效。
+请进入我本机的 grok-build-zh-hans 目录（Windows 为 %USERPROFILE%\grok-build-zh-hans，macOS/Linux 为 ~/grok-build-zh-hans），拉取最新代码（git pull --ff-only），阅读 SKILL.md 后重新运行对应安装脚本（Windows 运行 dist\install.ps1，macOS/Linux 运行 bash dist/install.sh）并完成验真；不要强杀当前客户端进程，完成后提醒我重启 Grok Build 生效。
 ```
 
 ### 三、一键无痕还原英文
@@ -72,29 +75,28 @@
 想随时恢复英文原版，直接复制发送给 AI Agent：
 
 ```text
-请按 %USERPROFILE%\grok-build-zh-hans\SKILL.md 的还原说明，运行 dist\uninstall.ps1 将 Grok Build 100% 无痕还原为英文原版，完成后提醒我重启客户端。
+请按我本机 grok-build-zh-hans 目录中的 SKILL.md 还原说明，运行对应卸载脚本（Windows 运行 dist\uninstall.ps1，macOS/Linux 运行 bash dist/uninstall.sh）将 Grok Build 100% 无痕还原为英文原版，完成后提醒我重启客户端。
 ```
 
 ---
 
 ### 四、手动安装方式（不使用 AI Agent）
 
-#### 方式 A：下载 Release 压缩包（小白推荐）
-1. 前往 **[Releases](https://github.com/Rollingthank/grok-build-zh-hans/releases/latest)** 页面，下载最新版 `grok-build-zh-hans-v*.zip` 并解压到固定目录（请勿解压后删除，内部会存放 `backup/` 备份）。
+#### Windows
+1. 前往 **[Releases](https://github.com/Rollingthank/grok-build-zh-hans/releases/latest)** 下载最新版 `grok-build-zh-hans-v*.zip` 并解压到固定目录（请勿解压后删除，内部会存放 `backup/` 备份）。
 2. 双击运行 **`一键安装汉化.bat`**（若安装目录在 `C:\Program Files`，请右键选择 **以管理员身份运行**）。
-3. 完全退出并重新启动 **Grok Build** 即可生效。
-4. 如需还原英文，双击同目录下的 **`一键还原英文.bat`**。
+3. 完全退出并重新启动 **Grok Build** 即可生效；后续可双击 **`一键更新汉化.bat`** 全量更新，或双击 **`一键还原英文.bat`** 无痕还原。
 
-#### 方式 B：命令行手动安装
-```powershell
-git clone https://github.com/Rollingthank/grok-build-zh-hans.git "$HOME\grok-build-zh-hans"
-cd "$HOME\grok-build-zh-hans\dist"
-.\install.ps1
+#### macOS / Linux
+```bash
+git clone https://github.com/Rollingthank/grok-build-zh-hans.git ~/grok-build-zh-hans
+cd ~/grok-build-zh-hans/dist
+bash install.sh
 ```
-如需手动指定安装路径：
-```powershell
-.\install.ps1 -AppDir "C:\Path\To\cursor"
-```
+- 手动指定路径：`bash install.sh --app-dir "/Applications/Cursor.app"`
+- 从 GitHub Release 一键全量更新：`bash install.sh --upgrade`
+- 一键无痕还原英文：`bash uninstall.sh`
+- **macOS 签名提示**：由于注入 Molten/Glass 渲染入口会修改 `.app` 包内文件，`install.sh` 会在安装末尾自动执行本地自签名（`codesign --force --deep --sign -`）；若系统提示权限不足，按终端提示运行一次 `sudo codesign` 即可。
 
 ---
 
@@ -125,8 +127,10 @@ cd "$HOME\grok-build-zh-hans\dist"
 │   ├── runtime/            # 运行时无侵入 Molten/Glass 汉化、主题与热更新引擎
 │   ├── hot-patch.json      # 轻量热更新包（支持面板内免重启热更新词典与主题）
 │   ├── version.json        # 最新版本元数据（零限流静态检查更新）
-│   ├── install.ps1         # PowerShell 安装/升级脚本（支持 -Upgrade 参数）
-│   ├── uninstall.ps1       # PowerShell 一键无痕还原脚本
+│   ├── install.ps1         # Windows PowerShell 安装/升级脚本（支持 -Upgrade）
+│   ├── uninstall.ps1       # Windows PowerShell 一键无痕还原脚本
+│   ├── install.sh          # macOS / Linux 安装/升级脚本（支持 --upgrade & 自动自签名）
+│   ├── uninstall.sh        # macOS / Linux 一键无痕还原脚本
 │   ├── 一键安装汉化.bat
 │   ├── 一键更新汉化.bat
 │   └── 一键还原英文.bat
