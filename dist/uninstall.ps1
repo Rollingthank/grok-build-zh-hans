@@ -101,10 +101,9 @@ foreach ($bf in $bakI18nFiles) {
     }
 }
 
-$customPackDir = Join-Path $ExtRoot "grok-build-local.grok-build-language-pack-zh-hans-3.33.23"
-if (Test-Path $customPackDir) {
-    Remove-Item -LiteralPath $customPackDir -Recurse -Force
-    Write-Host "  [移除] $customPackDir" -ForegroundColor Green
+Get-ChildItem -Path $ExtRoot -Directory -Filter "grok-build-local.grok-build-language-pack-zh-hans-*" -ErrorAction SilentlyContinue | ForEach-Object {
+    Remove-Item -LiteralPath $_.FullName -Recurse -Force
+    Write-Host "  [移除] $($_.FullName)" -ForegroundColor Green
 }
 
 # 4. Restore argv.json

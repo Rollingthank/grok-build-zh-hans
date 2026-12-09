@@ -1,17 +1,17 @@
 <div align="center">
   <img src="assets/logo.png" width="96" height="96" alt="Grok Build 简体中文完全汉化包 Logo" />
-  <h1>Grok Build 简体中文完全汉化包 (v3.33.23)</h1>
+  <h1>Grok Build 简体中文完全汉化包 (v3.33.38)</h1>
 
   <p>
-    <a href="https://github.com/Rollingthank/grok-build-zh-hans/releases/latest"><img src="https://img.shields.io/badge/version-v3.33.23-2563EB.svg" alt="Version" /></a>
-    <a href="https://github.com/Rollingthank/grok-build-zh-hans"><img src="https://img.shields.io/badge/Grok%20Build-3.33.23%20(VS%20Code%201.147)-0F766E.svg" alt="Grok Build" /></a>
-    <a href="https://github.com/Rollingthank/grok-build-zh-hans"><img src="https://img.shields.io/badge/NLS%20Coverage-100%25%20(14%2C680)-16A34A.svg" alt="Coverage" /></a>
+    <a href="https://github.com/Rollingthank/grok-build-zh-hans/releases/latest"><img src="https://img.shields.io/badge/version-v3.33.38-2563EB.svg" alt="Version" /></a>
+    <a href="https://github.com/Rollingthank/grok-build-zh-hans"><img src="https://img.shields.io/badge/Grok%20Build-3.33.38%20(VS%20Code%201.147)-0F766E.svg" alt="Grok Build" /></a>
+    <a href="https://github.com/Rollingthank/grok-build-zh-hans"><img src="https://img.shields.io/badge/NLS%20Coverage-100%25%20(14%2C684)-16A34A.svg" alt="Coverage" /></a>
     <a href="https://github.com/Rollingthank/grok-build-zh-hans"><img src="https://img.shields.io/badge/platform-Windows-lightgrey.svg" alt="Platform" /></a>
     <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License: MIT" /></a>
   </p>
 </div>
 
-专为 **Grok Build**（当前适配 **v3.33.23**，基于 Cursor / VS Code 1.147.0 架构）打造的双引擎全局简体中文汉化方案，采用 **Skill 引导自部署** 方式：既可复制一段话交给任意 AI Agent 全自动部署、验真与维护，也支持下载压缩包双击一键安装与 100% 无痕还原。
+专为 **Grok Build**（当前适配 **v3.33.38**，基于 Cursor / VS Code 1.147.0 架构）打造的双引擎全局简体中文汉化方案，采用 **Skill 引导自部署** 方式：既可复制一段话交给任意 AI Agent 全自动部署、验真与维护，也支持下载压缩包双击一键安装与 100% 无痕还原。
 
 > 供 AI Agent 读取的完整部署、验真与排障契约见仓库根目录 [`SKILL.md`](./SKILL.md)。
 
@@ -20,11 +20,11 @@
 ## ✨ 核心特性
 
 1. **原生 NLS 语言包层 (`dist/extension/translations/main.i18n.json`)**
-   - 完整覆盖全部 **14,680 条** `nls.messages.json` 词条（覆盖率 **100.0%**），补齐官方语言包缺失的 2,887 条新增项（涵盖 `vs/glass/*`、顶部多级菜单栏、命令面板、Composer、Agents 与 VS Code 1.147 原生设置项）。
+   - 完整覆盖全部 **14,684 条** `nls.messages.json` 词条（覆盖率 **100.0%**），补齐官方语言包缺失的 2,923 条新增项（涵盖 `vs/glass/*`、顶部多级菜单栏、命令面板、Composer、Agents 与 VS Code 1.147 原生设置项）。
    - 0 个占位符错误，严格保留 `{0}`、`{1}`、`&&` 菜单助记符、`$(icon)` 图标与命令链接。
 
 2. **运行时无侵入 UI 汉化层 (`dist/runtime/grok-zh-hans-runtime.js`)**
-   - 专门汉化未走 NLS、直接硬编码在 React / Glass 组件中的 **3,708 条**界面文案 + **26 条**动态模板正则。
+   - 专门汉化未走 NLS、直接硬编码在 React / Glass 组件中的 **3,711 条**界面文案 + **26 条**动态模板正则。
    - 完整覆盖设置（Settings）内全部一级 / 二级 / 三级菜单及子选项：常规、VS Code 设置、外观、趣味功能、套餐与用量、智能体、远程控制、浏览器与网络、Tab 补全、模型、语音、源代码管理、规则/技能/子智能体、插件、自定义、代码智能、工具与 MCP、钩子、测试版功能、云端智能体、工作树、开发者等。
    - **安全隔离**：严格跳过代码编辑器（`.monaco-editor`）、终端（`.xterm`）、代码块（`pre`/`code`）、文件树文件名和用户输入区域，绝不误改代码、变量名或文件路径。
    - **无损坏弹窗**：安装时自动重算并同步 `product.json` 的 SHA-256 校验和，无“安装似乎已损坏”警告。
@@ -87,6 +87,21 @@ cd "$HOME\grok-build-zh-hans\dist"
 ```powershell
 .\install.ps1 -AppDir "C:\Path\To\cursor"
 ```
+
+---
+
+## 🔄 Grok Build 自动升级后，汉化会掉吗？需要重装吗？
+
+基于 `v3.33.23 → v3.33.38` 实测，双引擎在客户端自动更新后的表现如下：
+
+| 汉化层 | 存放位置 | 客户端升级后是否保留 | 说明 |
+| :--- | :--- | :---: | :--- |
+| **第一引擎：原生 NLS 语言包** | `%USERPROFILE%\.cursor\extensions\` 与 `argv.json` | ✅ **不掉** | 位于用户目录，升级不覆盖；顶部菜单栏、命令面板、右键菜单与原生设置依然保持中文 |
+| **第二引擎：运行时 React/Glass UI 汉化** | `<安装目录>\resources\app\...\workbench\` | ⚠️ **会掉** | 客户端更新会整包替换 `resources\app\`，清除 `grok-zh-hans-runtime.js` 并还原 `workbench.html`，设置页里的 React/Glass 面板会回到英文 |
+
+**结论：需要重新运行一次安装脚本（约 3 秒完成）。**
+- 直接双击本地保留的 **`一键安装汉化.bat`**（或复制上方「二、客户端自动升级」引导词发给 AI Agent）。
+- `install.ps1` 检测到新版纯净 `workbench.html` 时，会**自动刷新备份新版的原版 `workbench.html` 与 `product.json`**，既无缝恢复 100% 双引擎汉化，又保证日后一键还原与当前版本完全匹配。
 
 ---
 

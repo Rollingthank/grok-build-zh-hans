@@ -54,6 +54,10 @@ for iss in placeholder_issues[:10]:
 
 # Curated high-priority overrides for Settings multi-level menus, top menus, and common UI labels
 CURATED_OVERRIDES = {
+    'You have {0} in Projects credits waiting': '您有 {0} 的项目额度待使用',
+    'Use your credits to run parallel cloud agents in a Project.': '使用您的额度在项目中并行运行云端智能体。',
+    'Start a Project': '创建项目',
+    'Dismiss': '忽略',
     'General': '常规',
     'VS Code Settings': 'VS Code 设置',
     'Appearance': '外观',
@@ -279,8 +283,8 @@ print(f'NLS main.i18n.json built: total={idx}, newly_filled={filled_count}, stil
 ext_pkg = {
     "name": "grok-build-language-pack-zh-hans",
     "displayName": "Grok Build 中文(简体) 全局语言包",
-    "description": "Grok Build 3.33.23 (VS Code 1.147.0) 完整简体中文语言包，覆盖全部菜单、设置与 Glass/Agent 界面",
-    "version": "3.33.23",
+    "description": "Grok Build 3.33.38 (VS Code 1.147.0) 完整简体中文语言包，覆盖全部菜单、设置与 Glass/Agent 界面",
+    "version": "3.33.38",
     "publisher": "grok-build-local",
     "engines": {
         "vscode": "^1.100.0"
@@ -349,7 +353,7 @@ for risky in ['A', 'I', 'In', 'To', 'By', 'Or', 'At', 'Of', 'Up', 'Go', 'No', 'D
 print(f'Runtime DOM UI dictionary entries: {len(runtime_dict)}')
 
 # 4. Generate self-contained grok-zh-hans-runtime.js
-runtime_js_template = r'''/* Grok Build Global Simplified Chinese Runtime Localization Layer (v3.33.23)
+runtime_js_template = r'''/* Grok Build Global Simplified Chinese Runtime Localization Layer (v3.33.38)
  * Covers all hardcoded React/SolidJS UI (Settings multi-level menus, Customize, Agents, Models, Glass UI).
  * Strictly skips code editors, terminals, code blocks, file trees, and user input values.
  */
@@ -600,7 +604,7 @@ runtime_js_template = r'''/* Grok Build Global Simplified Chinese Runtime Locali
 
     // Expose debug/toggle helper on window
     window.__GROK_ZH_HANS__ = {
-      version: '3.33.23',
+      version: '3.33.38',
       dictSize: Object.keys(DICT).length,
       rescan: () => walkSubtree(document.body),
     };

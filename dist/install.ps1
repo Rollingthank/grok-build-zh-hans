@@ -62,7 +62,7 @@ $MainI18nSrc = Join-Path $ExtSrcDir "translations\main.i18n.json"
 $RuntimeJsSrc = Join-Path $ScriptDir "runtime\grok-zh-hans-runtime.js"
 
 Write-Host "====================================================" -ForegroundColor Cyan
-Write-Host "  Grok Build (v3.33.23) 全局简体中文汉化包 - 安装程序" -ForegroundColor Cyan
+Write-Host "  Grok Build (v3.33.38) 全局简体中文汉化包 - 安装程序" -ForegroundColor Cyan
 Write-Host "====================================================" -ForegroundColor Cyan
 
 $AppDir = Resolve-GrokAppDir $AppDir
@@ -79,11 +79,15 @@ if ($running) {
 
 New-Item -ItemType Directory -Force -Path $BackupDir | Out-Null
 
-function Backup-Once([string]$SourcePath, [string]$BackupName) {
+function Backup-File([string]$SourcePath, [string]$BackupName, [switch]$ForceRefresh) {
     $dst = Join-Path $BackupDir $BackupName
-    if ((Test-Path $SourcePath) -and (-not (Test-Path $dst))) {
+    if ((Test-Path $SourcePath) -and ($ForceRefresh -or (-not (Test-Path $dst)))) {
         Copy-Item -LiteralPath $SourcePath -Destination $dst -Force
-        Write-Host "  [备份] $BackupName" -ForegroundColor DarkGray
+        if ($ForceRefresh) {
+            Write-Host "  [更新备份] $BackupName (匹配当前新版本)" -ForegroundColor DarkGray
+        } else {
+            Write-Host "  [备份] $BackupName" -ForegroundColor DarkGray
+        }
     }
 }
 
@@ -99,7 +103,7 @@ function Get-VSCodeChecksum([string]$FilePath) {
 }
 
 # 1. Install / Upgrade NLS Language Pack (100% coverage of all 14,680 keys)
-Write-Host "`n[1/4] 正在部署完整原生 NLS 简体中文语言包 (14,680 条 100% 覆盖)..." -ForegroundColor Green
+Write-Host "`n[1/4] 正在部署完整原生 NLS 简体中文语言包 (14,684 条 100% 覆盖)..." -ForegroundColor Green
 $ExtRoot = Join-Path $env:USERPROFILE ".cursor\extensions"
 New-Item -ItemType Directory -Force -Path $ExtRoot | Out-Null
 
@@ -108,13 +112,14 @@ if ($existingZhPacks) {
     foreach ($pack in $existingZhPacks) {
         $targetI18n = Join-Path $pack.FullName "translations\main.i18n.json"
         if (Test-Path $targetI18n) {
-            Backup-Once $targetI18n ("existing_zh_main.i18n.json." + $pack.Name)
+            Backup-File $targetI18n ("existing_zh_main.i18n.json." + $pack.Name)
             Copy-Item -LiteralPath $MainI18nSrc -Destination $targetI18n -Force
             Write-Host "  [更新] 已升级语言包: $($pack.Name)" -ForegroundColor Gray
         }
     }
 } else {
-    $customPackDir = Join-Path $ExtRoot "grok-build-local.grok-build-language-pack-zh-hans-3.33.23"
+    Get-ChildItem -Path $ExtRoot -Directory -Filter "grok-build-local.grok-build-language-pack-zh-hans-*" -ErrorAction SilentlyContinue | Remove-Item -Recurse -Force -ErrorAction SilentlyContinue
+    $customPackDir = Join-Path $ExtRoot "grok-build-local.grok-build-language-pack-zh-hans-3.33.38"
     New-Item -ItemType Directory -Force -Path (Join-Path $customPackDir "translations") | Out-Null
     Copy-Item -LiteralPath (Join-Path $ExtSrcDir "package.json") -Destination (Join-Path $customPackDir "package.json") -Force
     Copy-Item -LiteralPath $MainI18nSrc -Destination (Join-Path $customPackDir "translations\main.i18n.json") -Force
@@ -124,7 +129,7 @@ if ($existingZhPacks) {
 # Ensure locale is set to zh-cn in ~/.cursor/argv.json
 $ArgvPath = Join-Path $env:USERPROFILE ".cursor\argv.json"
 if (Test-Path $ArgvPath) {
-    Backup-Once $ArgvPath "argv.json"
+    Backup-File $ArgvPath "argv.json"
     $argvRaw = [System.IO.File]::ReadAllText($ArgvPath, $Utf8NoBom)
     if ($argvRaw -notmatch '"locale"\s*:\s*"zh-cn"') {
         if ($argvRaw -match '"locale"\s*:\s*"[^"]*"') {
@@ -154,7 +159,13 @@ $WorkbenchDir = Join-Path $AppDir "resources\app\out\vs\code\electron-sandbox\wo
 $WorkbenchHtmlPath = Join-Path $WorkbenchDir "workbench.html"
 $RuntimeJsDst = Join-Path $WorkbenchDir "grok-zh-hans-runtime.js"
 
-Backup-Once $WorkbenchHtmlPath "workbench.html"
+$htmlBefore = [System.IO.File]::ReadAllText($WorkbenchHtmlPath, $Utf8NoBom)
+$isFreshOrUpgraded = ($htmlBefore -notmatch 'grok-zh-hans-runtime\.js')
+if ($isFreshOrUpgraded) {
+    Backup-File $WorkbenchHtmlPath "workbench.html" -ForceRefresh
+} else {
+    Backup-File $WorkbenchHtmlPath "workbench.html"
+}
 Copy-Item -LiteralPath $RuntimeJsSrc -Destination $RuntimeJsDst -Force
 Write-Host "  [部署] $RuntimeJsDst" -ForegroundColor Gray
 
@@ -173,7 +184,11 @@ if ($html -notmatch 'grok-zh-hans-runtime\.js') {
 # 4. Update product.json checksum to prevent "corrupt installation" warning
 Write-Host "`n[4/4] 正在同步更新 product.json 校验和 (避免损坏提示弹窗)..." -ForegroundColor Green
 $ProductJsonPath = Join-Path $AppDir "resources\app\product.json"
-Backup-Once $ProductJsonPath "product.json"
+if ($isFreshOrUpgraded) {
+    Backup-File $ProductJsonPath "product.json" -ForceRefresh
+} else {
+    Backup-File $ProductJsonPath "product.json"
+}
 
 $newChecksum = Get-VSCodeChecksum $WorkbenchHtmlPath
 $productRaw = [System.IO.File]::ReadAllText($ProductJsonPath, $Utf8NoBom)

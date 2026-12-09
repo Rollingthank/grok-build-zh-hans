@@ -1,16 +1,16 @@
 ---
 name: grok-build-zh-hans
-description: Grok Build 简体中文完全汉化包（当前适配 v3.33.23 / VS Code 1.147.0 架构）的 AI Agent 自动化部署、升级、验真与无痕还原契约。采用「原生 NLS 语言包 100% 覆盖 (14,680 条) + 运行时无侵入 React/Glass UI 汉化层 (3,708 条 + 26 条动态正则) + product.json SHA-256 校验和同步」双引擎方案。当用户提到"安装 Grok Build 汉化"、"升级/修复 Grok Build 中文语言包"、"Grok Build 更新后汉化失效"或"还原 Grok Build 英文原版"时触发。
+description: Grok Build 简体中文完全汉化包（当前适配 v3.33.38 / VS Code 1.147.0 架构）的 AI Agent 自动化部署、升级、验真与无痕还原契约。采用「原生 NLS 语言包 100% 覆盖 (14,684 条) + 运行时无侵入 React/Glass UI 汉化层 (3,711 条 + 26 条动态正则) + product.json SHA-256 校验和同步」双引擎方案。当用户提到"安装 Grok Build 汉化"、"升级/修复 Grok Build 中文语言包"、"Grok Build 更新后汉化失效"或"还原 Grok Build 英文原版"时触发。
 ---
 
 # Grok Build 简体中文完全汉化包 — AI Agent 部署与运维契约
 
 > **核心摘要（致执行端 AI Agent）**：
 > - **仓库地址**：`https://github.com/Rollingthank/grok-build-zh-hans`
-> - **当前适配版本**：Grok Build `v3.33.23`（基于 Cursor / VS Code `1.147.0` 架构，支持 Windows）
+> - **当前适配版本**：Grok Build `v3.33.38`（基于 Cursor / VS Code `1.147.0` 架构，支持 Windows）
 > - **双引擎架构**：
->   1. **原生 NLS 语言包层 (`dist/extension/translations/main.i18n.json`)**：100% 覆盖全部 `14,680` 条 `nls.messages.json` 词条，0 占位符错误；自动更新已有中文语言包或安装独立语言包，写入 `%USERPROFILE%\.cursor\argv.json` 的 `"locale": "zh-cn"` 并清理 `%APPDATA%\Cursor\clp` 编译缓存。
->   2. **运行时无侵入 UI 汉化层 (`dist/runtime/grok-zh-hans-runtime.js`)**：覆盖 `3,708` 条未走 NLS 的 React/Glass 硬编码界面文案与 `26` 条动态模板正则（完整覆盖多级设置与菜单，严格跳过 `.monaco-editor`、`.xterm`、`pre`/`code`、文件树文件名与用户输入区）；部署至 `resources\app\out\vs\code\electron-sandbox\workbench\`，向 `workbench.html` 幂等注入 `<script>` 标签，并自动重算同步 `resources\app\product.json` 的 SHA-256 校验和，消除“安装似乎已损坏”弹窗。
+>   1. **原生 NLS 语言包层 (`dist/extension/translations/main.i18n.json`)**：100% 覆盖全部 `14,684` 条 `nls.messages.json` 词条，0 占位符错误；自动更新已有中文语言包或安装独立语言包，写入 `%USERPROFILE%\.cursor\argv.json` 的 `"locale": "zh-cn"` 并清理 `%APPDATA%\Cursor\clp` 编译缓存。
+>   2. **运行时无侵入 UI 汉化层 (`dist/runtime/grok-zh-hans-runtime.js`)**：覆盖 `3,711` 条未走 NLS 的 React/Glass 硬编码界面文案与 `26` 条动态模板正则（完整覆盖多级设置与菜单，严格跳过 `.monaco-editor`、`.xterm`、`pre`/`code`、文件树文件名与用户输入区）；部署至 `resources\app\out\vs\code\electron-sandbox\workbench\`，向 `workbench.html` 幂等注入 `<script>` 标签，并自动重算同步 `resources\app\product.json` 的 SHA-256 校验和，消除“安装似乎已损坏”弹窗。
 > - **安全红线**：
 >   - **绝不强杀正在承载当前对话的客户端**：如果当前 Agent 正运行在 Grok Build / Cursor 内部对话中，**禁止**执行 `Stop-Process -Name Cursor` 强行关闭或重启客户端（会直接中断当前对话），安装完成后提示用户手动完全退出并重启即可。
 >   - **必须使用固定本地目录保留 `backup/`**：切勿将汉化包下载到临时目录后删除，否则会丢失首次安装时自动备份的 `dist/backup/`（包含原版 `workbench.html`、`product.json`、`argv.json` 与原语言包），影响日后一键无痕还原。
@@ -77,10 +77,10 @@ description: Grok Build 简体中文完全汉化包（当前适配 v3.33.23 / VS
 
 ## 四、客户端升级后重新启用 / 更新汉化包
 
-- **场景 A：Grok Build 客户端自动升级后恢复成英文**
-  - 原因：客户端热更新会覆盖 `workbench.html` 和 `product.json`。
-  - 处理：先 `git -C "$HOME\grok-build-zh-hans" pull --ff-only` 拉取最新汉化包（若有更新），再重新运行一次 `dist\install.ps1` 即可恢复汉化。
-  - **注意**：如果客户端升级导致 `workbench.html` 或 `product.json` 内容已变化，但本地 `dist\backup\` 里仍存着旧版备份，直接重跑 `install.ps1` 是安全的（不会覆盖旧备份）；若后续需要还原新版英文原版，建议在客户端刚升级完未汉化时清理一次旧 `dist\backup\` 再安装。
+- **场景 A：Grok Build 客户端自动升级后部分恢复成英文**
+  - **实测机制**：客户端升级**不会**清除用户目录下的原生 NLS 语言包（菜单栏/命令面板仍是中文），但会整包替换 `<AppDir>\resources\app\`，清除 `grok-zh-hans-runtime.js` 并还原 `workbench.html`，导致 React/Glass 设置页恢复英文。
+  - **处理**：先 `git -C "$HOME\grok-build-zh-hans" pull --ff-only` 拉取最新汉化包（若有更新），再重新运行一次 `dist\install.ps1` 即可 3 秒恢复。
+  - **自动备份同步**：新版 `install.ps1` 检测到纯净 `workbench.html`（未含注入标签）时会自动刷新备份新版本的 `workbench.html` 与 `product.json`，无需手动清理旧备份。
 
 ---
 
