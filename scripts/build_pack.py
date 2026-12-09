@@ -693,8 +693,8 @@ runtime_js_template = r'''/* Grok Build Global Simplified Chinese Runtime Locali
   --cursor-bg-card: ${p.card} !important;
   --cursor-bg-elevated: ${p.elevated} !important;
   --cursor-bg-secondary: ${p.chrome} !important;
-  --cursor-bg-tertiary: ${p.hover} !important;
-  --cursor-bg-quaternary: ${p.active} !important;
+  --cursor-bg-tertiary: ${p.controlTrack || p.active} !important;
+  --cursor-bg-quaternary: ${p.controlTrack || p.active} !important;
   --cursor-bg-input: ${p.input} !important;
   --cursor-bg-input-field: ${p.input} !important;
   --cursor-bg-input-surface: ${p.input} !important;
@@ -752,13 +752,13 @@ runtime_js_template = r'''/* Grok Build Global Simplified Chinese Runtime Locali
   --cursor-stroke-focused: ${p.accent} !important;
   --cursor-stroke-high-contrast: ${p.fgSecondary} !important;
   --cursor-stroke-high-contrast-tertiary: ${p.border} !important;
-  --cursor-bg-neutral-primary: ${p.hover} !important;
-  --cursor-bg-gray-primary: ${p.active} !important;
-  --cursor-bg-gray-primary-hover: ${p.hover} !important;
-  --cursor-bg-gray-primary-pressed: ${p.active} !important;
-  --cursor-bg-gray-secondary: ${p.hover} !important;
-  --cursor-bg-gray-tertiary: ${p.card} !important;
-  --cursor-bg-gray-quaternary: ${p.chrome} !important;
+  --cursor-bg-neutral-primary: ${p.controlTrack || p.active} !important;
+  --cursor-bg-gray-primary: ${p.controlTrack || p.active} !important;
+  --cursor-bg-gray-primary-hover: ${p.active} !important;
+  --cursor-bg-gray-primary-pressed: ${p.controlTrack || p.active} !important;
+  --cursor-bg-gray-secondary: ${p.controlTrack || p.active} !important;
+  --cursor-bg-gray-tertiary: ${p.hover} !important;
+  --cursor-bg-gray-quaternary: ${p.card} !important;
   --cursor-bg-gray-quinary: ${p.bg} !important;
   --cursor-accent: ${p.accent} !important;
   --cursor-accent-primary: ${p.accent} !important;
@@ -836,6 +836,20 @@ runtime_js_template = r'''/* Grok Build Global Simplified Chinese Runtime Locali
 body, body[data-surface="fill"], #root, .monaco-workbench {
   background-color: ${p.bg} !important;
   color: ${p.fg} !important;
+}
+input[type="range"]::-webkit-slider-runnable-track {
+  background: ${p.controlTrack || p.active} !important;
+}
+input[type="range"]::-webkit-slider-thumb {
+  background: ${p.fg} !important;
+  border: 2px solid ${p.bg} !important;
+}
+[role="switch"][aria-checked="false"] {
+  background-color: ${p.controlTrack || p.active} !important;
+  border: 1px solid ${p.border} !important;
+}
+[role="switch"][aria-checked="true"] {
+  background-color: ${p.accent} !important;
 }
 `;
   }
