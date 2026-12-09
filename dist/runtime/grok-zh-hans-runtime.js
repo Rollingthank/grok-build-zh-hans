@@ -580,10 +580,12 @@ body, body[data-surface="fill"], #root, .monaco-workbench {
   bottom: 52px;
   right: 16px;
   z-index: 2147483647;
-  min-width: 420px;
-  max-width: 92vw;
-  box-shadow: 0 12px 32px rgba(0,0,0,0.28);
-  backdrop-filter: blur(14px);
+  width: 540px;
+  max-width: calc(100vw - 32px);
+  margin: 0;
+  background: var(--cursor-bg-elevated, var(--vscode-editor-background, #ffffff));
+  box-shadow: 0 12px 36px rgba(0,0,0,0.22);
+  backdrop-filter: blur(16px);
 }
 #grok-fab-trigger {
   position: fixed;
