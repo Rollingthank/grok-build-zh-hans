@@ -182,16 +182,20 @@ if ($isFreshOrUpgraded) {
 Copy-Item -LiteralPath $RuntimeJsSrc -Destination $RuntimeJsDst -Force
 Write-Host "  [部署] $RuntimeJsDst" -ForegroundColor Gray
 
-# 3. Inject script tag into workbench.html (idempotent)
+# 3. Inject script tag into workbench.html (idempotent, ESM type="module")
 Write-Host "`n[3/4] 正在安全注入 workbench.html..." -ForegroundColor Green
 $html = [System.IO.File]::ReadAllText($WorkbenchHtmlPath, $Utf8NoBom)
-$injectTag = '<script src="./grok-zh-hans-runtime.js"></script>'
-if ($html -notmatch 'grok-zh-hans-runtime\.js') {
+$injectTag = '<script src="./grok-zh-hans-runtime.js" type="module"></script>'
+if ($html -match '<script\s+src="\./grok-zh-hans-runtime\.js"></script>') {
+    $html = $html -replace '<script\s+src="\./grok-zh-hans-runtime\.js"></script>', $injectTag
+    [System.IO.File]::WriteAllText($WorkbenchHtmlPath, $html, $Utf8NoBom)
+    Write-Host "  [升级] 已将运行时加载标签升级为 ES Module 模式" -ForegroundColor Gray
+} elseif ($html -notmatch 'grok-zh-hans-runtime\.js') {
     $html = $html -replace '(<script\s+src="\./workbench\.js"\s+type="module"></script>)', ("`$1`n`t" + $injectTag)
     [System.IO.File]::WriteAllText($WorkbenchHtmlPath, $html, $Utf8NoBom)
     Write-Host "  [注入] 已写入运行时加载标签" -ForegroundColor Gray
 } else {
-    Write-Host "  [跳过] workbench.html 已包含运行时加载标签" -ForegroundColor Gray
+    Write-Host "  [跳过] workbench.html 已包含 ES Module 运行时加载标签" -ForegroundColor Gray
 }
 
 # 4. Update product.json checksum to prevent "corrupt installation" warning

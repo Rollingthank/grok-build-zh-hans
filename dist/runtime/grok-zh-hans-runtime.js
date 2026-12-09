@@ -257,7 +257,19 @@
   --cursor-text-on-primary: ${p.onAccent} !important;
   --cursor-text-code-block-background: ${p.codeBg} !important;
   --cursor-accent: ${p.accent} !important;
+  --cursor-accent-primary: ${p.accent} !important;
   --cursor-accent-fill: ${p.accent} !important;
+  --cursor-button-primary-background: ${p.accent} !important;
+  --cursor-button-primary-foreground: ${p.onAccent} !important;
+  --cursor-button-primary-hover-background: ${p.accentHover} !important;
+  --cursor-foreground-muted: ${p.fgTertiary} !important;
+  --bg-elevated: ${p.elevated} !important;
+  --card-border-color: ${p.border} !important;
+  --border-secondary: ${p.border} !important;
+  --border-tertiary: ${p.borderSubtle} !important;
+  --border-quaternary: ${p.borderSubtle} !important;
+  --composer-pane-background: ${p.chatSurface} !important;
+  --conversation-filled-bubble-background: ${p.chatBubble} !important;
   --cursor-bg-accent: ${p.accent} !important;
   --cursor-bg-accent-primary: ${p.accent} !important;
   --cursor-bg-accent-primary-hover: ${p.accentHover} !important;
@@ -398,14 +410,39 @@ body, .monaco-workbench {
 }
 #grok-floating-bar {
   position: fixed;
-  top: 44px;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 999999;
-  min-width: 440px;
+  bottom: 52px;
+  right: 16px;
+  z-index: 2147483647;
+  min-width: 420px;
   max-width: 92vw;
   box-shadow: 0 12px 32px rgba(0,0,0,0.28);
-  backdrop-filter: blur(12px);
+  backdrop-filter: blur(14px);
+}
+#grok-fab-trigger {
+  position: fixed;
+  right: 16px;
+  bottom: 14px;
+  z-index: 2147483646;
+  appearance: none;
+  border: 1px solid var(--cursor-input-border, rgba(128,128,128,0.28));
+  background: var(--cursor-bg-elevated, var(--vscode-editor-background, rgba(255,255,255,0.88)));
+  color: var(--cursor-text-primary, var(--vscode-foreground, #222));
+  border-radius: 999px;
+  padding: 5px 11px;
+  font-size: 12px;
+  line-height: 1.2;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.14);
+  backdrop-filter: blur(10px);
+  opacity: 0.78;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+#grok-fab-trigger:hover {
+  opacity: 1;
+  transform: translateY(-1px);
 }
 `;
     (document.head || document.documentElement).appendChild(st);
@@ -562,6 +599,13 @@ body, .monaco-workbench {
       const th = THEMES.find((t) => t.id === currentTheme);
       sbLabel.textContent = th ? `主题: ${th.name}` : '主题: 原版';
     }
+    const fabDot = document.getElementById('grok-fab-dot');
+    if (fabDot) {
+      const th = THEMES.find((t) => t.id === currentTheme);
+      fabDot.style.background = th
+        ? `radial-gradient(circle at 68% 68%, ${th.dot} 0 42%, ${th.swatch} 44% 100%)`
+        : 'linear-gradient(135deg,#fff 50%,#18181b 50%)';
+    }
   }
 
   function tryMountAppearancePanel() {
@@ -589,24 +633,27 @@ body, .monaco-workbench {
   }
 
   function ensureStatusBarTrigger() {
-    if (document.getElementById('grok-theme-statusbar-btn')) return;
-    const rightItems = document.querySelector('.part.statusbar .right-items') || document.querySelector('.part.statusbar');
-    if (!rightItems) return;
-    const btn = document.createElement('div');
-    btn.id = 'grok-theme-statusbar-btn';
-    btn.className = 'statusbar-item right';
+    if (document.getElementById('grok-fab-trigger')) return;
+    if (!document.body) return;
+    ensureBaseUiStyle();
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.id = 'grok-fab-trigger';
     btn.setAttribute('data-grok-theme-ui', '1');
-    btn.style.cssText = 'cursor:pointer;padding:0 8px;display:inline-flex;align-items:center;gap:4px;font-size:12px;user-select:none;';
     btn.title = '切换 Grok Build 原创主题与界面语言 (Alt+Shift+T)';
+    const dot = document.createElement('span');
+    dot.id = 'grok-fab-dot';
+    dot.className = 'grok-swatch';
     const label = document.createElement('span');
     label.id = 'grok-theme-statusbar-label';
-    label.textContent = '主题';
+    label.textContent = '主题: 原版';
+    btn.appendChild(dot);
     btn.appendChild(label);
     btn.addEventListener('click', (e) => {
       e.stopPropagation();
       toggleFloatingBar();
     });
-    rightItems.prepend(btn);
+    document.body.appendChild(btn);
     syncAllControlBars();
   }
 
@@ -701,6 +748,10 @@ body, .monaco-workbench {
     }
     tryMountAppearancePanel();
     ensureStatusBarTrigger();
+    setInterval(() => {
+      tryMountAppearancePanel();
+      ensureStatusBarTrigger();
+    }, 800);
 
     // Global shortcut: Alt+Shift+T to toggle floating theme/language bar
     window.addEventListener('keydown', (e) => {
