@@ -226,8 +226,9 @@
     if (!th) return '';
     const p = th.p;
     return `
-:root, html, body, .monaco-workbench {
+:root, html, html[data-theme], html[data-theme-id], :root:not([data-reduce-transparency]), body, #root, .monaco-workbench {
   color-scheme: ${th.mode} !important;
+  --glass-surface-background: ${p.bg} !important;
   --cursor-base: ${p.bg} !important;
   --cursor-chrome: ${p.chrome} !important;
   --cursor-sidebar: ${p.sidebar} !important;
@@ -317,7 +318,7 @@
   --vscode-menu-foreground: ${p.fg} !important;
   --vscode-quickInput-background: ${p.elevated} !important;
 }
-body, .monaco-workbench {
+body, body[data-surface="fill"], #root, .monaco-workbench {
   background-color: ${p.bg} !important;
   color: ${p.fg} !important;
 }
@@ -486,8 +487,9 @@ body, .monaco-workbench {
     const th = THEMES.find((t) => t.id === currentTheme);
     if (!th) return '';
     const wb = document.querySelector('.monaco-workbench');
-    const isWbDark = wb ? (wb.classList.contains('vs-dark') || wb.classList.contains('hc-black')) : false;
-    const isWbLight = wb ? (wb.classList.contains('vs') || wb.classList.contains('hc-light')) : false;
+    const dt = (document.documentElement.getAttribute('data-theme') || '').toLowerCase();
+    const isWbDark = dt ? dt.includes('dark') : (wb ? (wb.classList.contains('vs-dark') || wb.classList.contains('hc-black')) : false);
+    const isWbLight = dt ? dt.includes('light') : (wb ? (wb.classList.contains('vs') || wb.classList.contains('hc-light')) : false);
     if ((th.mode === 'light' && isWbDark) || (th.mode === 'dark' && isWbLight)) {
       return `提示：当前代码区为${isWbDark ? '深色' : '浅色'}高亮，按 Ctrl+K Ctrl+T 选择「${th.label}」即可同步代码语法高亮。`;
     }

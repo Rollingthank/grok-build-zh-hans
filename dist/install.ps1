@@ -182,20 +182,43 @@ if ($isFreshOrUpgraded) {
 Copy-Item -LiteralPath $RuntimeJsSrc -Destination $RuntimeJsDst -Force
 Write-Host "  [部署] $RuntimeJsDst" -ForegroundColor Gray
 
-# 3. Inject script tag into workbench.html (idempotent, ESM type="module")
-Write-Host "`n[3/4] 正在安全注入 workbench.html..." -ForegroundColor Green
+# 3. Inject script tag into workbench.html & molten renderer index.html (idempotent, ESM type="module")
+Write-Host "`n[3/4] 正在安全注入 workbench.html 与 Molten/Glass 渲染入口..." -ForegroundColor Green
 $html = [System.IO.File]::ReadAllText($WorkbenchHtmlPath, $Utf8NoBom)
 $injectTag = '<script src="./grok-zh-hans-runtime.js" type="module"></script>'
 if ($html -match '<script\s+src="\./grok-zh-hans-runtime\.js"></script>') {
     $html = $html -replace '<script\s+src="\./grok-zh-hans-runtime\.js"></script>', $injectTag
     [System.IO.File]::WriteAllText($WorkbenchHtmlPath, $html, $Utf8NoBom)
-    Write-Host "  [升级] 已将运行时加载标签升级为 ES Module 模式" -ForegroundColor Gray
+    Write-Host "  [升级] 已将 workbench.html 运行时加载标签升级为 ES Module 模式" -ForegroundColor Gray
 } elseif ($html -notmatch 'grok-zh-hans-runtime\.js') {
     $html = $html -replace '(<script\s+src="\./workbench\.js"\s+type="module"></script>)', ("`$1`n`t" + $injectTag)
     [System.IO.File]::WriteAllText($WorkbenchHtmlPath, $html, $Utf8NoBom)
-    Write-Host "  [注入] 已写入运行时加载标签" -ForegroundColor Gray
+    Write-Host "  [注入] workbench.html 已写入运行时加载标签" -ForegroundColor Gray
 } else {
     Write-Host "  [跳过] workbench.html 已包含 ES Module 运行时加载标签" -ForegroundColor Gray
+}
+
+# Also deploy & inject into Grok Build Molten/Glass renderer (cursor-glass://renderer/index.html)
+$MoltenRendererDir = Join-Path $AppDir "resources\app\molten\dist\renderer"
+$MoltenIndexPath = Join-Path $MoltenRendererDir "index.html"
+if (Test-Path $MoltenIndexPath) {
+    $moltenHtml = [System.IO.File]::ReadAllText($MoltenIndexPath, $Utf8NoBom)
+    $moltenFresh = ($moltenHtml -notmatch 'grok-zh-hans-runtime\.js')
+    if ($moltenFresh) {
+        Backup-File $MoltenIndexPath "molten_index.html" -ForceRefresh
+    } else {
+        Backup-File $MoltenIndexPath "molten_index.html"
+    }
+    $MoltenRuntimeDst = Join-Path $MoltenRendererDir "grok-zh-hans-runtime.js"
+    Copy-Item -LiteralPath $RuntimeJsSrc -Destination $MoltenRuntimeDst -Force
+    if ($moltenFresh) {
+        $moltenInject = '    <script type="module" src="./grok-zh-hans-runtime.js"></script>'
+        $moltenHtml = $moltenHtml -replace '(</body>)', ($moltenInject + "`n  `$1")
+        [System.IO.File]::WriteAllText($MoltenIndexPath, $moltenHtml, $Utf8NoBom)
+        Write-Host "  [注入] Molten/Glass 主界面 (molten\dist\renderer\index.html) 已启用汉化与主题引擎" -ForegroundColor Gray
+    } else {
+        Write-Host "  [更新] Molten/Glass 主界面运行时脚本已更新" -ForegroundColor Gray
+    }
 }
 
 # 4. Update product.json checksum to prevent "corrupt installation" warning

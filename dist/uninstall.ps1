@@ -83,6 +83,19 @@ if (Test-Path $RuntimeJsDst) {
     Write-Host "  [移除] grok-zh-hans-runtime.js" -ForegroundColor Green
 }
 
+# 1b. Restore Molten/Glass renderer index.html & remove runtime js
+$MoltenRendererDir = Join-Path $AppDir "resources\app\molten\dist\renderer"
+$MoltenIndexPath = Join-Path $MoltenRendererDir "index.html"
+$MoltenRuntimeDst = Join-Path $MoltenRendererDir "grok-zh-hans-runtime.js"
+if (Test-Path (Join-Path $BackupDir "molten_index.html")) {
+    Copy-Item -LiteralPath (Join-Path $BackupDir "molten_index.html") -Destination $MoltenIndexPath -Force
+    Write-Host "  [还原] molten\dist\renderer\index.html" -ForegroundColor Green
+}
+if (Test-Path $MoltenRuntimeDst) {
+    Remove-Item -LiteralPath $MoltenRuntimeDst -Force
+    Write-Host "  [移除] molten\dist\renderer\grok-zh-hans-runtime.js" -ForegroundColor Green
+}
+
 # 2. Restore product.json
 if (Test-Path (Join-Path $BackupDir "product.json")) {
     Copy-Item -LiteralPath (Join-Path $BackupDir "product.json") -Destination $ProductJsonPath -Force
