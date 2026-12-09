@@ -850,6 +850,19 @@ body, .monaco-workbench {
     return `当前预设：${th.name} (${th.en}) — ${th.desc}`;
   }
 
+  function makeLabel(title, sub) {
+    const lbl = document.createElement('div');
+    lbl.className = 'grok-theme-label';
+    const s1 = document.createElement('span');
+    s1.textContent = title;
+    const s2 = document.createElement('span');
+    s2.className = 'grok-theme-sub';
+    s2.textContent = sub;
+    lbl.appendChild(s1);
+    lbl.appendChild(s2);
+    return lbl;
+  }
+
   function buildControlCard(isFloating) {
     ensureBaseUiStyle();
     const wrap = document.createElement('div');
@@ -860,9 +873,7 @@ body, .monaco-workbench {
     // Row 1: Theme switcher
     const row1 = document.createElement('div');
     row1.className = 'grok-theme-row';
-    const lbl1 = document.createElement('div');
-    lbl1.className = 'grok-theme-label';
-    lbl1.innerHTML = '<span>🎨 主题风格</span><span class="grok-theme-sub">Alt+Shift+T 随时切换</span>';
+    const lbl1 = makeLabel('主题风格', 'Alt+Shift+T 随时切换');
     const pills1 = document.createElement('div');
     pills1.className = 'grok-pill-group';
 
@@ -893,9 +904,7 @@ body, .monaco-workbench {
     // Row 2: Language hot-toggle
     const row2 = document.createElement('div');
     row2.className = 'grok-theme-row';
-    const lbl2 = document.createElement('div');
-    lbl2.className = 'grok-theme-label';
-    lbl2.innerHTML = '<span>🌐 界面语言</span><span class="grok-theme-sub">运行时零重刷双切</span>';
+    const lbl2 = makeLabel('界面语言', '运行时零重刷双切');
     const pills2 = document.createElement('div');
     pills2.className = 'grok-pill-group';
     [
@@ -941,21 +950,28 @@ body, .monaco-workbench {
         h.style.display = hintText ? 'block' : 'none';
       }
     });
+    const sbLabel = document.getElementById('grok-theme-statusbar-label');
+    if (sbLabel) {
+      const th = THEMES.find((t) => t.id === currentTheme);
+      sbLabel.textContent = th ? `主题: ${th.name}` : '主题: 原版';
+    }
   }
 
   function tryMountAppearancePanel() {
     if (document.getElementById('grok-appearance-card')) return;
-    const headings = document.querySelectorAll('h1, h2, h3, [role="heading"]');
-    for (let i = 0; i < headings.length; i++) {
-      const el = headings[i];
+    const candidates = document.querySelectorAll('h1, h2, h3, [role="heading"], div, span');
+    for (let i = 0; i < candidates.length; i++) {
+      const el = candidates[i];
+      if (el.childElementCount > 0) continue;
       if (el.closest('[data-grok-theme-ui="1"]')) continue;
       const txt = (el.textContent || '').trim();
       if (txt === '外观' || txt === 'Appearance') {
-        const container = el.parentElement;
-        if (!container) continue;
-        // Confirm it is inside Settings content area (not sidebar nav item)
         const rect = el.getBoundingClientRect();
-        if (rect.width < 120 && rect.left < 240) continue;
+        if (rect.width === 0 || rect.height === 0) continue;
+        // Must be in settings content area (not left nav rail) and heading-sized
+        if (rect.left < 180) continue;
+        const fs = parseFloat(window.getComputedStyle(el).fontSize || '0');
+        if (fs < 15) continue;
         const card = buildControlCard(false);
         card.id = 'grok-appearance-card';
         el.insertAdjacentElement('afterend', card);
@@ -963,6 +979,28 @@ body, .monaco-workbench {
         return;
       }
     }
+  }
+
+  function ensureStatusBarTrigger() {
+    if (document.getElementById('grok-theme-statusbar-btn')) return;
+    const rightItems = document.querySelector('.part.statusbar .right-items') || document.querySelector('.part.statusbar');
+    if (!rightItems) return;
+    const btn = document.createElement('div');
+    btn.id = 'grok-theme-statusbar-btn';
+    btn.className = 'statusbar-item right';
+    btn.setAttribute('data-grok-theme-ui', '1');
+    btn.style.cssText = 'cursor:pointer;padding:0 8px;display:inline-flex;align-items:center;gap:4px;font-size:12px;user-select:none;';
+    btn.title = '切换 Grok Build 原创主题与界面语言 (Alt+Shift+T)';
+    const label = document.createElement('span');
+    label.id = 'grok-theme-statusbar-label';
+    label.textContent = '主题';
+    btn.appendChild(label);
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      toggleFloatingBar();
+    });
+    rightItems.prepend(btn);
+    syncAllControlBars();
   }
 
   function toggleFloatingBar(forceState) {
@@ -1032,6 +1070,7 @@ body, .monaco-workbench {
       }
     }
     tryMountAppearancePanel();
+    ensureStatusBarTrigger();
   }
 
   function scheduleNode(node) {
@@ -1054,6 +1093,7 @@ body, .monaco-workbench {
       walkSubtree(document.body);
     }
     tryMountAppearancePanel();
+    ensureStatusBarTrigger();
 
     // Global shortcut: Alt+Shift+T to toggle floating theme/language bar
     window.addEventListener('keydown', (e) => {

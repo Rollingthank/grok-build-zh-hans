@@ -127,12 +127,16 @@ if ($existingZhPacks) {
     Write-Host "  [安装] 已安装独立语言包: $customPackDir" -ForegroundColor Gray
 }
 
-# Install standalone original themes extension (素笺 / 星雾 / 青岚 / 深空 / 暮炭)
+# Install standalone original themes into built-in extensions dir (auto-discovered without editing extensions.json)
 if (Test-Path (Join-Path $ThemesExtSrcDir "package.json")) {
+    # Clean up any legacy unregistered user-dir copy
     Get-ChildItem -Path $ExtRoot -Directory -Filter "grok-build-local.grok-build-themes-*" -ErrorAction SilentlyContinue | Remove-Item -Recurse -Force -ErrorAction SilentlyContinue
-    $themesDstDir = Join-Path $ExtRoot "grok-build-local.grok-build-themes-3.33.38"
-    Copy-Item -LiteralPath $ThemesExtSrcDir -Destination $themesDstDir -Recurse -Force
-    Write-Host "  [主题] 已安装 5 套原创原生配色主题 (素笺/星雾/青岚/深空/暮炭)" -ForegroundColor Gray
+    $builtinThemesDir = Join-Path $AppDir "resources\app\extensions\theme-grok-build-zh"
+    if (Test-Path $builtinThemesDir) {
+        Remove-Item -LiteralPath $builtinThemesDir -Recurse -Force
+    }
+    Copy-Item -LiteralPath $ThemesExtSrcDir -Destination $builtinThemesDir -Recurse -Force
+    Write-Host "  [主题] 已注册 5 套原创原生配色主题至内置扩展 (素笺/星雾/青岚/深空/暮炭)" -ForegroundColor Gray
 }
 
 # Ensure locale is set to zh-cn in ~/.cursor/argv.json

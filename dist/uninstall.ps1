@@ -109,6 +109,11 @@ Get-ChildItem -Path $ExtRoot -Directory -Filter "grok-build-local.grok-build-the
     Remove-Item -LiteralPath $_.FullName -Recurse -Force
     Write-Host "  [移除] $($_.FullName)" -ForegroundColor Green
 }
+$builtinThemesDir = Join-Path $AppDir "resources\app\extensions\theme-grok-build-zh"
+if (Test-Path $builtinThemesDir) {
+    Remove-Item -LiteralPath $builtinThemesDir -Recurse -Force
+    Write-Host "  [移除] $builtinThemesDir" -ForegroundColor Green
+}
 
 # 4. Restore argv.json
 $ArgvPath = Join-Path $env:USERPROFILE ".cursor\argv.json"
